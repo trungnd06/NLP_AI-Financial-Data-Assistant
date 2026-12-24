@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import time
+import threading
 import urllib.error
 import urllib.request
 from typing import Protocol
@@ -128,6 +129,7 @@ class GeminiClient:
         self._transport = transport or self._post
         self._sleep, self._last_call = sleep, 0.0
         self._keys, self._key_index = gemini_keys(), 0
+        self._live_lock = threading.Lock()
 
     def _next_key(self) -> bool:
         """Move to the next configured key; False when none is left."""
@@ -153,9 +155,14 @@ class GeminiClient:
         digest = hashlib.sha256(json.dumps([self.model, body], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         return self.cache_dir / f"{digest}.json"
 
-    def complete_json(self, system: str, messages: list[dict]) -> LLMReply:
+    def complete_json_live(self, system: str, messages: list[dict]) -> LLMReply:
+        """Web chat always contacts the API; serialize shared quota/key state across sessions."""
+        with self._live_lock:
+            return self.complete_json(system, messages, use_cache=False)
+
+    def complete_json(self, system: str, messages: list[dict], *, use_cache=True) -> LLMReply:
         body = self._body(system, messages)
-        path = self._cache_path(body)
+        path = self._cache_path(body) if use_cache else None
         if path is not None and path.is_file():
             stored = json.loads(path.read_text(encoding="utf-8"))
             return LLMReply(True, data=stored["data"], input_tokens=stored["input_tokens"],

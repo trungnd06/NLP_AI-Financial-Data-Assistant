@@ -251,7 +251,7 @@
   function renderAssistant() {
     const meta = state.meta;
     const sel = $("#chat-method");
-    sel.innerHTML = meta.methods.map((m) => `<option value="${m.id}" ${m.id === meta.default_method ? "selected" : ""} ${m.needs_llm && !meta.llm_available && m.id !== "hybrid" ? "disabled" : ""}>${esc(m.label)}</option>`).join("");
+    sel.innerHTML = meta.methods.map((m) => `<option value="${m.id}" ${m.id === meta.default_method ? "selected" : ""} ${m.needs_llm && !meta.llm_available && ! ["hybrid", "gemini"].includes(m.id) ? "disabled" : ""}>${esc(m.label)}</option>`).join("");
     $("#llm-status").innerHTML = meta.llm_available ? badge(`${llmName(meta)}: ${meta.llm_model}`, "good") : badge("Chưa có khóa LLM: dùng luật", "watch");
     $("#suggest-panel").innerHTML = `<div class="card-head"><div><h3>Câu hỏi gợi ý</h3><p>Nhấn để hỏi ngay</p></div></div>` + meta.suggestions.map((g) => `
       <div class="suggest-group"><h4>${esc(g.group)}</h4>${g.items.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`).join("");
@@ -357,6 +357,7 @@
     html += `<div class="meta">
       <span class="chip">${esc(methodLabel(r.method))}</span>
       ${r.source ? `<span class="chip">Nguồn trả lời: ${esc(({ rule: "luật", rules: "luật", knowledge: "từ điển chỉ số", llm: "Gemini", conversation: "hội thoại" })[r.source] || r.source)}</span>` : ""}
+      ${r.gemini_routed && r.source !== "llm" ? `<span class="chip">Đã gửi Gemini · kết quả từ dữ liệu dự án</span>` : ""}
       ${r.attempts > 1 ? `<span class="chip">${r.attempts} lần thử</span>` : ""}
       ${r.llm_tokens ? `<span class="chip">${nfmt(r.llm_tokens, 0)} token</span>` : ""}
       <span class="chip">${nfmt(r.latency_ms, 0)} ms</span></div>`;

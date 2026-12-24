@@ -7,7 +7,7 @@ Methods (registered in ``configs/nlp.yaml``):
 * ``llm_dict``    – + financial dictionary and formulas.
 * ``llm_full``    – + retrieved few-shot examples + up to 2 execution-feedback repairs.
 * ``hybrid``      – rule-based first; the LLM (``llm_full``) only when the parser cannot
-  confidently produce an executable answer. Product default when an LLM is configured.
+  confidently produce an executable answer. The web has a separate live ``gemini`` mode.
 """
 
 from dataclasses import asdict, dataclass, field

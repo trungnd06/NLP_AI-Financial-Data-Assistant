@@ -209,6 +209,8 @@ class FinancialAssistant:
     def ask(self, question: str, method: str | None = None) -> dict:
         started = time.perf_counter()
         method = method or self.config["nlp"]["default_method"]
+        if method == "gemini":
+            return self.ask_gemini(question)
         if method not in METHODS:
             method = "rule_based"
         if method != "rule_based" and not self.llm_available:
@@ -217,6 +219,13 @@ class FinancialAssistant:
         if frame.intent in ("risk", "risk_explain") and frame.action == "execute":
             return self._ask_risk(question, frame, started)
         answer = self.nlp.answer(question, method)
+        return self._answer_payload(question, answer, started, method)
+
+    def ask_gemini(self, question, *, resolution=None, history=()):
+        from .gemini import ask_gemini
+        return ask_gemini(self, question, resolution=resolution, history=history)
+
+    def _answer_payload(self, question, answer, started, method):
         value = answer.value
         payload = {
             "question": question, "type": "knowledge" if answer.action == "explain" else "analytics", "action": answer.action, "method": method,

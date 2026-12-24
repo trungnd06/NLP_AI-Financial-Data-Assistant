@@ -37,6 +37,7 @@ STATIC = Path(__file__).resolve().parent / "static"
 STATE: dict = {}
 
 METHOD_TEXT = {
+    "gemini": "Gemini — mọi câu hỏi",
     "rule_based": "Luật + schema linking (không dùng LLM)",
     "llm_schema": "LLM + schema",
     "llm_dict": "LLM + schema + từ điển dữ liệu",
@@ -138,7 +139,7 @@ class AskBody(BaseModel):
 @safe
 def meta():
     a = fa()
-    return {"methods": [{"id": m, "label": METHOD_TEXT[m], "needs_llm": m != "rule_based"} for m in METHODS],
+    return {"methods": [{"id": m, "label": METHOD_TEXT[m], "needs_llm": m != "rule_based"} for m in (("gemini",) if a.config["nlp"]["default_method"] == "gemini" else METHODS)],
             "default_method": a.config["nlp"]["default_method"], "llm_available": a.llm_available,
             "llm_model": a.llm_model, "llm_provider": a.llm_provider, "latest_period": a.catalog.latest_period,
             "metrics": [{"id": k, "label": v[0], "kind": v[1], "unit": v[2]} for k, v in METRICS.items()],

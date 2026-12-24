@@ -33,6 +33,14 @@ Lịch sử 8 quý của doanh nghiệp → mỗi quý 6 tín hiệu (1/0/x = th
 
 Sau khi bỏ các số 0 giả, CFO quý thiếu ở 31% doanh nghiệp–quý (nguồn không có LCTT, đặc biệt 2023Q3 và 2025Q2), nên số cửa sổ đủ tín hiệu giảm mạnh so với `risk_519_v1` (1.069 → 297 mẫu test); kết quả v1 dựa trên CFO bị làm sai nên đã bị loại khỏi repo. Kết quả rủi ro là **backtest hồi cứu**: ngày khả dụng ước tính bằng hạn công bố luật định (+45 ngày), không phải ngày công bố thật. Con số 100% trên test của benchmark sinh từ khuôn mẫu là cận trên; bộ câu viết tay cho ước lượng thực tế hơn. Chi tiết: tab **Đánh giá** trong web app, [notebook 09](notebooks/09_final_evaluation.ipynb), `reports/paper/tables/`.
 
+## Chế độ hội thoại trên web
+
+App mặc định dùng `gemini`: mọi câu hỏi đều đến Gemini, gồm cả trò chuyện ngoài tài chính.
+Cần `GEMINI_API_KEY` hoặc `GEMINI_API_KEYS`; thiếu khóa/API lỗi sẽ báo rõ.
+Số liệu doanh nghiệp vẫn tính từ dữ liệu dự án qua sandbox. Chế độ web này gọi API trực tiếp,
+không phát lại cache, nên dùng nhiều quota hơn `hybrid`. Các kết quả benchmark bên trên thuộc
+các phương pháp đánh giá cũ, chưa đánh giá chế độ mới. Xem [cách hoạt động](docs/conversation.md#gemini-cho-mọi-câu-hỏi-trên-web).
+
 ## Chạy nhanh
 
 Yêu cầu: Python 3.10–3.13 (đã kiểm chứng 3.13 trên Windows).
@@ -45,7 +53,7 @@ python -m pip install -e ".[all]"
 
 ### Chạy từ bản zip (không cần mạng, không cần API key)
 
-Bản zip nộp bài có sẵn toàn bộ `data/`: trang nguồn thô đã lưu, metadata kèm checksum, bảng đã chuẩn hóa, đặc trưng và bộ đệm câu trả lời Gemini (`data/llm_cache/`). Vì vậy mọi bước đều chạy offline và kết quả LLM được phát lại từ bộ đệm.
+Bản zip nộp bài có sẵn toàn bộ `data/`: trang nguồn thô đã lưu, metadata kèm checksum, bảng đã chuẩn hóa, đặc trưng và bộ đệm câu trả lời Gemini (`data/llm_cache/`). Các notebook đánh giá có thể phát lại kết quả LLM đã lưu từ bộ đệm. Riêng web mặc định `gemini` cần mạng và API key; muốn demo offline thì đổi `nlp.default_method` về `rule_based` trong `configs/app.yaml`.
 
 ```powershell
 python -m pytest -q                       # 482 tests
@@ -55,7 +63,7 @@ python scripts/normalize_data.py --config configs/normalization_market.yaml  # b
 python app/server.py                      # web app: http://127.0.0.1:8000
 ```
 
-Chỉ cần `.env` (sao chép từ `.env.example`) khi muốn hỏi LLM những câu **mới** chưa có trong bộ đệm. Không có khóa thì trợ lý vẫn chạy bằng parser luật (đường chính của hệ thống hybrid).
+Web mặc định cần `.env` (sao chép từ `.env.example`) chứa khóa Gemini. Khi chạy các phương pháp benchmark cũ, phản hồi đã lưu có thể được phát lại từ bộ đệm. Muốn dùng app không có khóa, chọn `nlp.default_method: rule_based`.
 
 Toàn bộ pipeline từ terminal (cùng module với notebook):
 
@@ -85,7 +93,7 @@ python scripts/package_reports.py                                 # gói báo c�
 
 Báo cáo ACL (`reports/paper/main.tex`), slide (`reports/slides_ipbeja/`, ≤20 trang) và kịch bản video (`reports/demo/demo_script.md`): xem [reports/paper/README.md](reports/paper/README.md).
 
-Hoặc dùng `make all` (xem [Makefile](Makefile)). Kiểm thử: `python -m pytest -q` (482 tests); chạy lại toàn bộ notebook 00–13 bằng kernel mới (01–02 offline, chặn HTTP): `python scripts/check_notebooks.py`.
+Hoặc dùng `make all` (xem [Makefile](Makefile)). Kiểm thử: `python -m pytest -q`; chạy lại toàn bộ notebook 00–13 bằng kernel mới (01–02 offline, chặn HTTP): `python scripts/check_notebooks.py`.
 
 ### Web app
 
@@ -139,15 +147,15 @@ Kiểm thử riêng: `python -m pytest tests/nlp/test_inclusive_comparisons.py t
 
 App tách câu hỏi **khái niệm** khỏi câu hỏi **tính số liệu doanh nghiệp**. “Giải thích các chỉ số” trả ngay phần tổng quan doanh thu, lợi nhuận, biên lợi nhuận, ROA, ROE, tỷ lệ nợ, CFO và dồn tích; không yêu cầu chọn mã/kỳ trước. Có thể hỏi “ROA và ROE khác nhau thế nào?”, “CFO âm có ý nghĩa gì?”, “EPS là gì?”. Khái niệm EPS/EBITDA/lợi nhuận gộp vẫn được giải thích, đồng thời nêu rõ dữ liệu hiện chưa có để tra cứu giá trị doanh nghiệp.
 
-Luồng này dùng `action=explain`, `intent=explain_metric`, trả nội dung văn bản và nguồn từ điển. Khi có Gemini (các phương pháp LLM hoặc hybrid), app gửi prompt giải thích gọn với các định nghĩa liên quan, không kèm toàn bộ schema/bảng mẫu của luồng Pandas. Thiếu khóa hoặc phản hồi không phù hợp thì dùng phần giải thích được biên soạn trong `nlp/knowledge.py`. Luồng kiến thức không chạy code do mô hình sinh. Công thức phản ánh quy ước thực tế của dự án, như ROA/ROE dùng số dư cuối kỳ và ROA/ROE quý chưa quy đổi thành năm.
+Với các phương pháp benchmark cũ (`rule_based`, `llm_*`, `hybrid`), luồng này dùng `action=explain`, `intent=explain_metric`, trả nội dung văn bản và nguồn từ điển. Khi có Gemini (các phương pháp LLM hoặc hybrid), app gửi prompt giải thích gọn với các định nghĩa liên quan, không kèm toàn bộ schema/bảng mẫu của luồng Pandas. Thiếu khóa hoặc phản hồi không phù hợp thì dùng phần giải thích được biên soạn trong `nlp/knowledge.py`. Luồng kiến thức không chạy code do mô hình sinh. Công thức phản ánh quy ước thực tế của dự án, như ROA/ROE dùng số dư cuối kỳ và ROA/ROE quý chưa quy đổi thành năm.
 
 Câu hỏi “ROE của HPG năm 2024 là bao nhiêu?” vẫn truy vấn số liệu và được kiểm tra trong sandbox. Web đã có hội thoại theo phiên: “còn lợi nhuận?”, “so với năm trước tăng bao nhiêu?”, “so sánh thêm HSG”. Với đại từ mơ hồ sau khi so sánh nhiều công ty, trợ lý hỏi lại. Xem [hội thoại có ngữ cảnh](docs/conversation.md) và [notebook 12](notebooks/12_conversation.ipynb). Có thể hỏi tiếp “trong số đó”, “công ty đầu tiên” theo đúng bảng vừa trả về, tối đa 100 mã; xem [hướng dẫn tham chiếu kết quả](docs/result-context.md) và [notebook 13](notebooks/13_result_context.ipynb). Các kết quả benchmark đóng băng trước đây chỉ đánh giá luồng phân tích số liệu. Luồng kiến thức có 46 trường hợp kiểm thử riêng: `python -m pytest tests/nlp/test_knowledge.py -q`.
 
 ### Bật các phương pháp LLM với Gemini
 
-Không có khóa, trợ lý chạy chế độ luật (`rule_based`/`hybrid`) và các phương pháp `llm_*` được bỏ qua.
+Các phương pháp benchmark cũ có thể dùng `rule_based`/`hybrid` khi thiếu khóa và bỏ qua `llm_*`. Web mặc định `gemini` yêu cầu khóa, không tự chuyển sang luật.
 
-* **Gemini** (mặc định, `nlp.llm_provider: gemini`, mô hình `gemini-3.5-flash-lite`): sao chép `.env.example` thành `.env` (đã bị Git bỏ qua) và điền `GEMINI_API_KEYS=khóa1,khóa2`. Hết hạn mức ngày ở khóa này thì tự chuyển sang khóa sau (hạn mức tính theo project Google Cloud). Câu trả lời được lưu đệm trong `data/llm_cache/`: chạy lại hoặc chấm lại không tốn lượt, lần chạy bị dừng vì hết hạn mức sẽ tiếp tục từ chỗ dừng.
+* **Gemini** (mặc định, `nlp.llm_provider: gemini`, mô hình `gemini-3.5-flash-lite`): sao chép `.env.example` thành `.env` (đã bị Git bỏ qua) và điền `GEMINI_API_KEYS=khóa1,khóa2`. Hết hạn mức ngày ở khóa này thì tự chuyển sang khóa sau (hạn mức tính theo project Google Cloud). Các phương pháp benchmark lưu phản hồi trong `data/llm_cache/` (web `gemini` bỏ qua cache): chạy lại hoặc chấm lại từ cache không tốn lượt, lần chạy bị dừng vì hết hạn mức sẽ tiếp tục từ chỗ dừng.
 
 Đầu ra JSON theo schema, `llm_full` thêm từ điển dữ liệu + 6 ví dụ truy hồi + tự sửa lỗi theo phản hồi thực thi (tối đa 2 lần). Khóa không bao giờ vào notebook, log, bộ đệm hay sandbox.
 

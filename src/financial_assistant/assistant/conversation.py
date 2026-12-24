@@ -22,6 +22,7 @@ class Session:
     touched: float = 0
     users: int = 0
     turns: int = 0
+    dialogue: list = field(default_factory=list)
 
 
 class ConversationStore:
@@ -67,6 +68,7 @@ class ConversationStore:
         try:
             with session.lock:
                 session.memory = Memory()
+                session.dialogue.clear()
                 with self._lock:
                     self._sessions.pop(conversation_id, None)
         finally:
@@ -83,9 +85,13 @@ class ConversationalAssistant:
         started = time.perf_counter()
         with self.store.open(conversation_id) as (identifier, session, reset):
             resolution = resolve(question, session.memory, self.assistant.catalog)
+            selected = method or getattr(self.assistant, "config", {}).get("nlp", {}).get("default_method", "hybrid")
             if resolution.clear:
                 session.memory = Memory()
-            if resolution.message:
+                session.dialogue.clear()
+            if selected == "gemini":
+                payload = self.assistant.ask_gemini(question, resolution=resolution, history=session.dialogue)
+            elif resolution.message:
                 action = "explain" if resolution.social else "clarify"
                 frame = QueryFrame(question, action=action)
                 payload = {"question": question, "type": "knowledge" if resolution.social else "analytics",
@@ -96,7 +102,14 @@ class ConversationalAssistant:
                            "llm_tokens": 0, "attempts": 0, "error": None}
             else:
                 payload = self.assistant.ask(resolution.question, "rule_based" if resolution.result_scope else method)
-            remember(session.memory, resolution, payload, self.assistant.catalog, turn=session.turns + 1)
+            # A general chat answer does not replace the current financial frame/result scope.
+            if payload.get("type") != "chat":
+                remember(session.memory, resolution, payload, self.assistant.catalog, turn=session.turns + 1)
+            if selected == "gemini" and payload.get("action") != "error":
+                text = payload.get("explanation") or payload.get("message") or payload.get("understood") or ""
+                session.dialogue.extend([{"role": "user", "content": question[:1000]},
+                                         {"role": "assistant", "content": text[:1000]}])
+                del session.dialogue[:-6]  # Three turn pairs, at most 6,000 characters per session.
             session.turns += 1
             payload["question"] = question
             payload["conversation"] = {"id": identifier, "turn": session.turns,
