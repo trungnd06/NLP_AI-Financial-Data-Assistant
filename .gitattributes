@@ -1,0 +1,4 @@
+# Frozen JSON artifacts are hashed as raw bytes. Preserve their stored line
+# endings on every platform, including checkouts with core.autocrlf=true.
+*.json -text
+*.jsonl -text
