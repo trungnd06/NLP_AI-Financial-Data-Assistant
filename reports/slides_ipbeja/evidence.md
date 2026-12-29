@@ -62,4 +62,4 @@ Không chạy lại toàn bộ thí nghiệm NLP/Gemini, thu thập dữ liệu 
 
 ## Liên kết demo của nhóm
 
-Trang 20 có nút bấm và mã QR cùng mở liên kết Google Drive do người dùng cung cấp: https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing. Khi thêm demo, đã đối chiếu hình ảnh và xác nhận 19 trang trước không đổi so với PDF ngay trước bước cập nhật này. Nguồn Beamer và lời thuyết trình cũng chứa cùng liên kết.
+Trang 20 có nút bấm mở liên kết Google Drive do người dùng cung cấp: https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing. Phần website hiển thị URL https://ai-financial-assistant-us.onrender.com/, nút mở web và mã QR chỉ trỏ đến URL website đã được người dùng xác nhận. Demo không có QR. Khi cập nhật, đã đối chiếu hình ảnh và xác nhận 19 trang trước không đổi so với PDF ngay trước bước này. Nguồn Beamer và lời thuyết trình cũng dùng các liên kết tương ứng.

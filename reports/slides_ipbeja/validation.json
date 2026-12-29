@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-29T04:20:55.557640+00:00",
+  "updated_at": "2026-12-29T04:36:25.161066+00:00",
   "pdf_pages": 20,
   "pdf_path": "reports/slides_ipbeja/slide.pdf",
-  "pdf_sha256": "2447031a758c8f54f2494ae8b5d75b8b293e0550bc28752f1fb53bcbfcb7df30",
+  "pdf_sha256": "192663bf1b06408e9b308329985b96cde6537608e6c3360b42a1c2a30d885808",
   "source_backup": "reports/build/slides_update/source_original.pdf",
   "source_sha256": "1075b6679228212c7c14efda8553754d75a54c0f9bb5c4f99fa7a650558964d9",
   "updated_slides": [
@@ -31,6 +31,9 @@
   ],
   "demo_slide": 20,
   "demo_url": "https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing",
+  "web_url": "https://ai-financial-assistant-us.onrender.com/",
+  "qr_url": "https://ai-financial-assistant-us.onrender.com/",
+  "demo_qr": false,
   "benchmark_source": "reports/benchmark/gemini_llm_full/comparison.summary.json",
   "benchmark_source_sha256": "a7bad4546b2b8bebf55fbc24cf59d1886dbac5ebdcce2ba9443a4c2320daba69",
   "model_calls": 0,
@@ -40,8 +43,8 @@
   "synchronized_pdfs": [],
   "latex_compiled_locally": false,
   "source_zip": "reports/slides_ipbeja/ai_financial_assistant_overleaf.zip",
-  "source_zip_sha256": "e2c24ac2beac929fa2ec75005eb112a4a8a927e833b589bd2e023308d19b3f34",
-  "source_files": 23,
+  "source_zip_sha256": "1f83f4affabfe98242eed059a745d42ce23b32432177ee5e9f4b3f9a8bbac3c4",
+  "source_files": 24,
   "demo_update_unchanged_pages": [
     1,
     2,

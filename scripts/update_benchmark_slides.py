@@ -22,6 +22,7 @@ SLIDES = ROOT / 'reports/slides_ipbeja'
 BUILD = ROOT / 'reports/build/slides_update'
 REPLACED = (9, 10, 11, 18)
 DEMO_URL = 'https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing'
+WEB_URL = 'https://ai-financial-assistant-us.onrender.com/'
 UPDATED = (*REPLACED, 20)
 
 
@@ -208,7 +209,7 @@ def replacement_pages(width, height, rows):
 
 
 def add_demo_link(document):
-    """Add a clickable demo card and vector QR code to the closing slide."""
+    """Add a demo button and a separate website link/QR to the closing slide."""
     import pymupdf
     from reportlab.pdfgen import canvas
     from reportlab.pdfbase import pdfmetrics
@@ -218,9 +219,25 @@ def add_demo_link(document):
     from reportlab.graphics.barcode.qr import QrCodeWidget
     from reportlab.graphics import renderPDF
 
+    qr = QrCodeWidget(WEB_URL)
+    bounds = qr.getBounds()
+    scale = 160 / (bounds[2] - bounds[0])
+    drawing = Drawing(160, 160, transform=[scale, 0, 0, scale, 0, 0])
+    drawing.add(qr)
+    renderPDF.drawToFile(drawing, str(SLIDES / 'resources/web_qr.pdf'))
     page = document[-1]
-    if any(link.get('uri') == DEMO_URL for link in page.get_links()):
+    links = page.get_links()
+    targets = {link.get('uri') for link in links}
+    if {DEMO_URL, WEB_URL}.issubset(targets) and 'Website của nhóm' in page.get_text():
         return
+    if targets.intersection({DEMO_URL, WEB_URL}):
+        for link in links:
+            if link.get('uri') in (DEMO_URL, WEB_URL):
+                page.delete_link(link)
+        # Remove an earlier closing-slide card, keeping the full-page backdrop
+        # and the thank-you heading outside this rectangle.
+        page.add_redact_annot(pymupdf.Rect(60, 435, 1140, 645), fill=(37 / 255, 52 / 255, 111 / 255))
+        page.apply_redactions(images=0, graphics=1)
     fonts = Path('C:/Windows/Fonts')
     pdfmetrics.registerFont(TTFont('Demo-Regular', str(fonts / 'segoeui.ttf')))
     pdfmetrics.registerFont(TTFont('Demo-Bold', str(fonts / 'seguisb.ttf')))
@@ -228,28 +245,30 @@ def add_demo_link(document):
     buffer = BytesIO()
     c = canvas.Canvas(buffer, pagesize=(width, height))
     c.setFillColor(HexColor('#f3f5fb'))
-    c.roundRect(300, height - 635, 600, 190, 18, fill=1, stroke=0)
+    c.roundRect(65, height - 635, 430, 190, 18, fill=1, stroke=0)
+    c.roundRect(525, height - 635, 610, 190, 18, fill=1, stroke=0)
     c.setFillColor(HexColor('#25346f'))
     c.setFont('Demo-Bold', 26)
-    c.drawString(328, height - 486, 'Demo của nhóm')
+    c.drawString(90, height - 486, 'Demo của nhóm')
+    c.drawString(550, height - 486, 'Website của nhóm')
     c.setFillColor(HexColor('#69738b'))
     c.setFont('Demo-Regular', 15.5)
-    c.drawString(328, height - 519, 'Nhấn để mở demo hoặc quét mã QR')
+    c.drawString(90, height - 519, 'Video demo trên Google Drive')
+    c.setFont('Demo-Regular', 13.5)
+    c.drawString(550, height - 519, WEB_URL)
     c.setFillColor(HexColor('#25346f'))
-    c.roundRect(328, height - 590, 360, 45, 10, fill=1, stroke=0)
+    c.roundRect(90, height - 590, 380, 45, 10, fill=1, stroke=0)
+    c.roundRect(550, height - 590, 350, 45, 10, fill=1, stroke=0)
     c.setFillColor(white)
     c.setFont('Demo-Bold', 17)
-    c.drawCentredString(508, height - 574, 'Xem demo trên Google Drive')
-    qr = QrCodeWidget(DEMO_URL)
-    bounds = qr.getBounds()
-    scale = 160 / (bounds[2] - bounds[0])
-    drawing = Drawing(160, 160, transform=[scale, 0, 0, scale, 0, 0])
-    drawing.add(qr)
-    renderPDF.draw(drawing, c, 728, height - 620)
+    c.drawCentredString(280, height - 574, 'Xem demo trên Google Drive')
+    c.drawCentredString(725, height - 574, 'Mở website')
+    renderPDF.draw(drawing, c, 950, height - 620)
     c.save()
     overlay = pymupdf.open(stream=buffer.getvalue(), filetype='pdf')
     page.show_pdf_page(page.rect, overlay, 0)
-    page.insert_link({'kind': pymupdf.LINK_URI, 'from': pymupdf.Rect(300, 445, 900, 635), 'uri': DEMO_URL})
+    page.insert_link({'kind': pymupdf.LINK_URI, 'from': pymupdf.Rect(65, 445, 495, 635), 'uri': DEMO_URL})
+    page.insert_link({'kind': pymupdf.LINK_URI, 'from': pymupdf.Rect(525, 445, 1135, 635), 'uri': WEB_URL})
     overlay.close()
 
 
@@ -285,8 +304,9 @@ def build(source, output, rows):
     result.close()
     replacement.close()
     updated = pymupdf.open(output)
-    if not any(link.get('uri') == DEMO_URL for link in updated[-1].get_links()):
-        raise ValueError('The final slide is missing the clickable demo link')
+    targets = {link.get('uri') for link in updated[-1].get_links()}
+    if not {DEMO_URL, WEB_URL}.issubset(targets):
+        raise ValueError('The final slide is missing a demo or website link')
     page_text = updated[9].get_text()
     for row in rows:
         for key in ('rule_accuracy_percent', 'gemini_accuracy_percent'):
@@ -366,6 +386,7 @@ def main():
         'source_backup': backup.relative_to(ROOT).as_posix(), 'source_sha256': digest(backup),
         'updated_slides': list(UPDATED), 'unchanged_pages_visual_match': same_pages,
         'demo_slide': 20, 'demo_url': DEMO_URL,
+        'web_url': WEB_URL, 'qr_url': WEB_URL, 'demo_qr': False,
         'benchmark_source': 'reports/benchmark/gemini_llm_full/comparison.summary.json',
         'benchmark_source_sha256': digest(ROOT / 'reports/benchmark/gemini_llm_full/comparison.summary.json'),
         'model_calls': 0, 'benchmark_rerun': False, 'comparison_styles': 7,

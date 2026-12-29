@@ -2,7 +2,7 @@
 
 Bộ mới nằm riêng tại `reports/slides_ipbeja/`, không ghi đè bộ cũ trong `reports/slides/`.
 
-- `slide.pdf`: bản PDF trình chiếu hiện dùng, **20 trang**; các trang 9–11 và 18 đã cập nhật theo benchmark; trang 20 có nút và mã QR mở demo của nhóm.
+- `slide.pdf`: bản PDF trình chiếu hiện dùng, **20 trang**; các trang 9–11 và 18 đã cập nhật theo benchmark; trang 20 có nút mở demo và phần website với URL, nút mở web, mã QR.
 - `benchmark_validation.json`: checksum, trang đã thay và kiểm tra 15 trang còn lại không đổi hình ảnh so với bản gốc.
 - `main.tex`: nguồn Beamer thay thế, đã đồng bộ số liệu benchmark; chưa biên dịch XeLaTeX lại trên máy này.
 - Nguồn Beamer dùng XeLaTeX, tỉ lệ 16:9; bố cục và thứ tự trang khác bản PDF màu xanh hiện dùng.
@@ -53,8 +53,8 @@ Mở web trước để kiểm tra server. Dữ liệu đóng băng đến 2025Q
 
 ## Cập nhật benchmark trong PDF hiện dùng
 
-`python scripts/update_benchmark_slides.py` đọc kết quả từ `reports/benchmark/`, thay các trang 9–11 và 18, thêm demo ở trang 20 và giữ nguyên 15 trang còn lại. Bản gốc được lưu trong `reports/build/slides_update/source_original.pdf`. Lệnh dùng các thư viện trong extra `report`, không gọi API.
+`python scripts/update_benchmark_slides.py` đọc kết quả từ `reports/benchmark/`, thay các trang 9–11 và 18, thêm demo và website ở trang 20, giữ nguyên 15 trang còn lại. Bản gốc được lưu trong `reports/build/slides_update/source_original.pdf`. Lệnh dùng các thư viện trong extra `report`, không gọi API.
 
 Nguồn số liệu: `reports/benchmark/summary.json` và `gemini_llm_full/comparison.summary.json`. Bốn tỷ lệ Gemini từ máy khác giữ nguyên 94,5%; 96,5%; 97,0%; 94,3%; nguồn chi tiết nằm trong speaker_notes.md và evidence.md.
 
-Demo của nhóm: [Google Drive](https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing). Nút và mã QR trên slide cuối cùng mở cùng liên kết này.
+Demo của nhóm: [Google Drive](https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing), chỉ có nút mở video. Website: [ai-financial-assistant-us.onrender.com](https://ai-financial-assistant-us.onrender.com/), có URL hiển thị, nút mở và mã QR trên slide cuối. QR chỉ trỏ đến website.

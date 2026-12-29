@@ -339,7 +339,7 @@ Trang hồ sơ đặt số liệu và điểm cảnh báo cạnh nhau để ngư
 
 **Thời lượng:** 15 giây.
 
-**Thao tác:** Nhấn nút **“Xem demo trên Google Drive”** trên slide hoặc mời người xem quét mã QR. Cả hai mở [demo của nhóm](https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing).
+**Thao tác:** Nhấn nút **“Xem demo trên Google Drive”** để xem [video demo](https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing). Người xem có thể nhấn URL/nút **“Mở website”** hoặc quét mã QR bên phần website để mở [ứng dụng web](https://ai-financial-assistant-us.onrender.com/). Demo không có QR.
 
 **Lời nói:**
 
@@ -347,7 +347,7 @@ Qua sản phẩm này, nhóm em đã kết nối dữ liệu tài chính, hỏi 
 
 Kết quả NLP tích cực trong phạm vi đã kiểm tra. Với cảnh báo sớm, lịch sử bốn quý vượt xa quy tắc quý cuối; giá trị dự báo bổ sung của mẫu tuần tự vẫn cần thêm quý kết quả để xác nhận.
 
-Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin tiếp nhận câu hỏi; thầy/cô và các bạn có thể xem demo qua liên kết hoặc mã QR trên slide.
+Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin tiếp nhận câu hỏi; thầy/cô và các bạn có thể xem video demo qua nút bên trái, hoặc truy cập website qua liên kết và mã QR bên phải.
 
 
 ---
