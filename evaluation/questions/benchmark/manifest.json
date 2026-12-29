@@ -1,0 +1,38 @@
+{
+  "version": "benchmark",
+  "questions": 120,
+  "unique_question_texts": 119,
+  "by_level": {
+    "core": 90,
+    "compositional": 30
+  },
+  "by_action": {
+    "execute": 106,
+    "clarify": 4,
+    "no_data": 5,
+    "out_of_scope": 5
+  },
+  "purpose": "Development/calibration benchmark; NOT independent held-out accuracy.",
+  "selection": "ALL 60 test; dev sorted by query_type then question_id: 2 for even-index types, 1 otherwise (30); each supported hard family sorted by ID takes [::2] (30). No correctness field used.",
+  "transform": "Normalize YYYYQn to quý n/YYYY, collapse duplicate quý, preserve gold and parser.",
+  "sources": {
+    "evaluation/questions/nlp_bench_v2/test.jsonl": "9bb3d5ddddd6ce2a98093a8430d2eb57c7e8a3ffde059d7bfe5bd465a5c5258b",
+    "evaluation/questions/nlp_bench_v2/dev.jsonl": "db2b98c5ddf734e1c069db8b3a97c11f6c6fd8f66d9fc7c37d09be7929290a79",
+    "evaluation/ground_truth/nlp_bench_v2/ground_truth.jsonl": "2aba384340d50ae9029aee747203a8143dc2c5df40d9c48c2f9a7524c202b8c3",
+    "evaluation/questions/nlp_hard_v1/challenge.jsonl": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+    "evaluation/questions/nlp_hard_v1/ground_truth.jsonl": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40"
+  },
+  "files": {
+    "questions.jsonl": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+    "ground_truth.jsonl": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6"
+  },
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "limitation": "Previously evaluated questions and correlated families do not estimate general-user accuracy. Scores are measured from execution results, not selected to reach a target."
+}

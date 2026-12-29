@@ -1,0 +1,85 @@
+{
+  "version": "benchmark",
+  "method": "llm_full",
+  "model": "gemini-3.5-flash-lite",
+  "source": "local_completed_styles_and_user_reported_external_scores",
+  "rule_summary": "summary.json",
+  "local_gemini_summary": "gemini_llm_full/summary.json",
+  "external_results": "external_results.json",
+  "local_completed_runs": 491,
+  "local_planned_runs": 840,
+  "local_completed": false,
+  "note": "Kết quả Gemini do người dùng cung cấp từ máy khác, theo thứ tự bốn kiểu cuối trong biểu đồ. Chưa có checkpoint từng câu từ máy đó; giữ nguyên tỷ lệ được cung cấp, không suy ra số câu đúng.",
+  "results": [
+    {
+      "perturbation": "original",
+      "label": "Câu gốc",
+      "questions_per_style": 120,
+      "rule_correct": 97,
+      "rule_accuracy_percent": 80.83333333333333,
+      "gemini_accuracy_percent": 95.83333333333334,
+      "gemini_correct": 115,
+      "gemini_source": "local_checkpoint"
+    },
+    {
+      "perturbation": "no_diacritics",
+      "label": "Không dấu",
+      "questions_per_style": 120,
+      "rule_correct": 97,
+      "rule_accuracy_percent": 80.83333333333333,
+      "gemini_accuracy_percent": 96.66666666666667,
+      "gemini_correct": 116,
+      "gemini_source": "local_checkpoint"
+    },
+    {
+      "perturbation": "lowercase",
+      "label": "Viết thường",
+      "questions_per_style": 120,
+      "rule_correct": 96,
+      "rule_accuracy_percent": 80.0,
+      "gemini_accuracy_percent": 93.33333333333333,
+      "gemini_correct": 112,
+      "gemini_source": "local_checkpoint"
+    },
+    {
+      "perturbation": "typo",
+      "label": "Gõ sai chính tả",
+      "questions_per_style": 120,
+      "rule_correct": 97,
+      "rule_accuracy_percent": 80.83333333333333,
+      "gemini_accuracy_percent": 94.5,
+      "gemini_correct": null,
+      "gemini_source": "user_reported_other_machine"
+    },
+    {
+      "perturbation": "filler",
+      "label": "Thêm từ đệm",
+      "questions_per_style": 120,
+      "rule_correct": 97,
+      "rule_accuracy_percent": 80.83333333333333,
+      "gemini_accuracy_percent": 96.5,
+      "gemini_correct": null,
+      "gemini_source": "user_reported_other_machine"
+    },
+    {
+      "perturbation": "teencode",
+      "label": "Teencode / viết tắt",
+      "questions_per_style": 120,
+      "rule_correct": 96,
+      "rule_accuracy_percent": 80.0,
+      "gemini_accuracy_percent": 97.0,
+      "gemini_correct": null,
+      "gemini_source": "user_reported_other_machine"
+    },
+    {
+      "perturbation": "chat_style",
+      "label": "Văn nói kiểu chat",
+      "questions_per_style": 120,
+      "rule_correct": 95,
+      "rule_accuracy_percent": 79.16666666666666,
+      "gemini_accuracy_percent": 94.3,
+      "gemini_correct": null,
+      "gemini_source": "user_reported_other_machine"
+    }
+  ]
+}

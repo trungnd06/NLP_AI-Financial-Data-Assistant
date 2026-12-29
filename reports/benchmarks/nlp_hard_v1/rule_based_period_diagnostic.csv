@@ -1,0 +1,199 @@
+﻿question_id,question,family,track,method,expected_action,predicted_action,action_correct,correct,reason,code,error
+hard1_nested_logic_01,"Quý quý 1/2024, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.",nested_logic,supported,rule_based,execute,execute,True,True,ok,"# Lọc doanh nghiệp: (revenue > 1000 VÀ (net_income < 0 HOẶC cfo < 0)) – quý 1/2024
+data = df[(df['period'] == '2024Q1') & ((df['revenue'].notna() & (df['revenue'] > 1000)) & ((df['net_income'].notna() & (df['net_income'] < 0)) | (df['cfo'].notna() & (df['cfo'] < 0))))]
+result = data.sort_values('ticker')[['ticker', 'short_name', 'industry', 'period', 'revenue', 'net_income', 'cfo']]",
+hard1_nested_logic_02,"Trong quý 2/2024, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO.",nested_logic,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_nested_logic_03,Lọc quý 3/2024: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.,nested_logic,supported,rule_based,execute,execute,True,True,ok,"# Lọc doanh nghiệp: ((net_income < 0 HOẶC cfo < 0) VÀ revenue > 1400) – quý 3/2024
+data = df[(df['period'] == '2024Q3') & (((df['net_income'].notna() & (df['net_income'] < 0)) | (df['cfo'].notna() & (df['cfo'] < 0))) & (df['revenue'].notna() & (df['revenue'] > 1400)))]
+result = data.sort_values('ticker')[['ticker', 'short_name', 'industry', 'period', 'net_income', 'cfo', 'revenue']]",
+hard1_nested_logic_04,"Mình cần doanh thu, LNST, CFO của các mã quý 4/2024 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).",nested_logic,supported,rule_based,execute,execute,True,True,ok,"# Lọc doanh nghiệp: (revenue > 1600 VÀ (cfo < 0 HOẶC net_income < 0)) – quý 4/2024
+data = df[(df['period'] == '2024Q4') & ((df['revenue'].notna() & (df['revenue'] > 1600)) & ((df['cfo'].notna() & (df['cfo'] < 0)) | (df['net_income'].notna() & (df['net_income'] < 0))))]
+result = data.sort_values('ticker')[['ticker', 'short_name', 'industry', 'period', 'revenue', 'net_income', 'cfo']]",
+hard1_nested_logic_05,"Ở quý 1/2025, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.",nested_logic,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_nested_logic_06,"Đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở quý 3/2025, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.",nested_logic,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_01,"quý 1/2024: liệt kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_02,"Lấy công ty quý 2/2024 có cả LNST và CFO không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_03,"Trong quý 3/2024, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_04,"Mình không muốn mã LNST < 0 hay CFO < 0 ở quý 4/2024; phải có đủ cả hai, hiển thị LNST và CFO.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_05,"quý 1/2025 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_negated_union_06,"Danh sách quý 3/2025: không lỗ, không âm CFO, không thiếu LNST/CFO; cho xem cả hai chỉ tiêu.",negated_union,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_01,"quý 1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LNST theo tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_02,"Tìm doanh nghiệp quý 2/2024 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_03,"Doanh thu quý 3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_04,"Không bỏ trường hợp hòa vốn: ở quý 4/2024, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_05,"Mình dùng triệu: DT không thấp hơn 1800000 triệu ở quý 1/2025, còn LNST không vượt 0; bảng kết quả đổi về tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_inclusive_unit_06,"Lọc quý 3/2025: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.",inclusive_unit,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_rank_01,"Top 3 doanh nghiệp doanh thu cao nhất quý 1/2024 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.",filtered_rank,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_rank_02,"Ở quý 2/2024, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.",filtered_rank,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_rank_03,"Cho 3 công ty dẫn đầu doanh thu quý 3/2024 nhưng phải âm tiền kinh doanh, không tính FPT; hiển thị cả DT, CFO.",filtered_rank,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_rank_04,Không tính NKG: xếp 3 công ty doanh thu lớn nhất quý 4/2024 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.,filtered_rank,supported,rule_based,execute,execute,True,True,ok,"# Loại trừ NKG trước khi lọc, tổng hợp hoặc xếp hạng
+df = df[~df['ticker'].isin(['NKG'])]
+dfy = dfy[~dfy['ticker'].isin(['NKG'])]
+# Xếp hạng theo revenue – quý 4/2024
+data = df[(df['period'] == '2024Q4') & (df['cfo'].notna() & (df['cfo'] < 0)) & df['revenue'].notna()]
+result = data.sort_values(['revenue', 'ticker'], ascending=[False, True]).head(3)
+result = result[['ticker', 'short_name', 'industry', 'period', 'revenue', 'cfo']]",
+hard1_filtered_rank_05,"Lọc CFO âm trong quý 1/2025, bỏ mã MSN, rồi lấy tối đa 3 doanh nghiệp DT cao nhất; hiện DT và CFO.",filtered_rank,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_rank_06,"Danh sách DT cao nhất quý 3/2025 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.",filtered_rank,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_multi_metric_01,"Cho bảng doanh thu, LNST và CFO của HPG trong quý 1/2024, mỗi chỉ tiêu một cột.",multi_metric,supported,rule_based,execute,execute,True,True,ok,"# HPG – quý 1/2024
+result = df.loc[(df['ticker'] == 'HPG') & (df['period'] == '2024Q1'), ['ticker', 'short_name', 'period', 'revenue', 'net_income', 'cfo']]",
+hard1_multi_metric_02,"HSG quý 2/2024: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.",multi_metric,supported,rule_based,no_data,no_data,True,True,ok,"# HSG – quý 2/2024
+result = df.loc[(df['ticker'] == 'HSG') & (df['period'] == '2024Q2'), ['ticker', 'short_name', 'period', 'revenue', 'net_income', 'cfo']]",
+hard1_multi_metric_03,"Mình xem VNM kỳ quý 3/2024, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng.",multi_metric,supported,rule_based,execute,execute,True,True,ok,"# VNM – quý 3/2024
+result = df.loc[(df['ticker'] == 'VNM') & (df['period'] == '2024Q3'), ['ticker', 'short_name', 'period', 'revenue', 'net_income', 'cfo']]",
+hard1_multi_metric_04,"Đối chiếu ba số của FPT tại quý 4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.",multi_metric,supported,rule_based,execute,execute,True,False,missing required named columns,"# FPT – quý 4/2024
+result = df.loc[(df['ticker'] == 'FPT') & (df['period'] == '2024Q4'), ['ticker', 'short_name', 'period', 'revenue', 'net_income']]",
+hard1_multi_metric_05,"quý 1/2025, NKG bán được bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.",multi_metric,supported,rule_based,execute,execute,True,False,missing required named columns,"# NKG – quý 1/2025
+result = df.loc[(df['ticker'] == 'NKG') & (df['period'] == '2025Q1'), ['ticker', 'short_name', 'period', 'net_income', 'cfo']]",
+hard1_multi_metric_06,"Tra MSN quý 3/2025 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.",multi_metric,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_01,Công ty nào quý 1/2024 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.,metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_02,quý 2/2024: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.,metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_03,So từng dòng quý 3/2024: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.,metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_04,"Không so CFO với 0: ở quý 4/2024, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.",metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_05,"Liệt kê mã quý 1/2025 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.",metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_metric_comparison_06,Ở quý 3/2025 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.,metric_comparison,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_previous_quarter_01,"Doanh thu HPG quý 1/2024 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?",previous_quarter,supported,rule_based,execute,execute,True,False,scalar mismatch,"# Tăng trưởng revenue của HPG: quý 1/2024 so với quý 1/2023 (%)
+s = df[df['ticker'] == 'HPG'].set_index('period')['revenue']
+current, base = s.reindex(['2024Q1', '2023Q1'])
+result = (current / base - 1) * 100 if base > 0 else np.nan",
+hard1_previous_quarter_02,Tính tăng trưởng DT của HSG tại quý 2/2024 so quý ngay trước đó (%).,previous_quarter,supported,rule_based,no_data,no_data,True,True,ok,"# Tăng trưởng revenue của HSG: quý 2/2024 so với quý 2/2023 (%)
+s = df[df['ticker'] == 'HSG'].set_index('period')['revenue']
+current, base = s.reindex(['2024Q2', '2023Q2'])
+result = (current / base - 1) * 100 if base > 0 else np.nan",
+hard1_previous_quarter_03,"VNM, kỳ quý 3/2024: doanh thu thay đổi phần trăm thế nào so với quý trước?",previous_quarter,supported,rule_based,no_data,execute,False,False,action execute != no_data,"# VNM – quý 3/2024
+result = df.loc[(df['ticker'] == 'VNM') & (df['period'] == '2024Q3'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_previous_quarter_04,"Mình cần % tăng doanh thu quý kề trước của FPT ở quý 4/2024, không dùng tăng cùng kỳ năm trước.",previous_quarter,supported,rule_based,execute,execute,True,False,scalar mismatch,"# Tăng trưởng revenue của FPT: quý 4/2024 so với quý 4/2023 (%)
+s = df[df['ticker'] == 'FPT'].set_index('period')['revenue']
+current, base = s.reindex(['2024Q4', '2023Q4'])
+result = (current / base - 1) * 100 if base > 0 else np.nan",
+hard1_previous_quarter_05,"Lấy DT NKG quý 1/2025 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %.",previous_quarter,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_previous_quarter_06,% biến động doanh thu MSN giữa quý 3/2025 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.,previous_quarter,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_annual_multi_trend_01,"Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bảng theo quý.",annual_multi_trend,supported,rule_based,execute,execute,True,True,ok,"# Diễn biến theo năm – giai đoạn 2023–2024
+result = dfy[(dfy['ticker'].isin(['HPG'])) & dfy['year'].between(2023, 2024)].sort_values(['ticker', 'year'])
+result = result[['ticker', 'short_name', 'year', 'revenue', 'net_income']]",
+hard1_annual_multi_trend_02,"Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.",annual_multi_trend,supported,rule_based,execute,execute,True,True,ok,"# Diễn biến theo năm – giai đoạn 2023–2024
+result = dfy[(dfy['ticker'].isin(['HSG'])) & dfy['year'].between(2023, 2024)].sort_values(['ticker', 'year'])
+result = result[['ticker', 'short_name', 'year', 'revenue', 'net_income']]",
+hard1_annual_multi_trend_03,"Cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.",annual_multi_trend,supported,rule_based,execute,execute,True,True,ok,"# Diễn biến theo năm – giai đoạn 2023–2024
+result = dfy[(dfy['ticker'].isin(['VNM'])) & dfy['year'].between(2023, 2024)].sort_values(['ticker', 'year'])
+result = result[['ticker', 'short_name', 'year', 'revenue', 'net_income']]",
+hard1_annual_multi_trend_04,"Đừng gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?",annual_multi_trend,supported,rule_based,execute,execute,True,True,ok,"result = dfy[dfy['ticker'].isin(['FPT']) & dfy['year'].isin([2023, 2024])]
+result = result.sort_values(['ticker', 'year'])[['ticker', 'short_name', 'year', 'revenue', 'net_income']]",
+hard1_annual_multi_trend_05,"Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.",annual_multi_trend,supported,rule_based,execute,execute,True,False,missing required named columns,"# Diễn biến theo quý – giai đoạn 2023–2025
+result = df[(df['ticker'].isin(['NKG'])) & df['year'].between(2023, 2025)].sort_values(['ticker', 'period_index'])
+result = result[['ticker', 'short_name', 'period', 'revenue', 'net_income']]",
+hard1_annual_multi_trend_06,So diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin.,annual_multi_trend,supported,rule_based,execute,execute,True,False,row count mismatch,"# Diễn biến theo năm – giai đoạn 2023–2025
+result = dfy[(dfy['ticker'].isin(['MSN', 'NET'])) & dfy['year'].between(2023, 2025)].sort_values(['ticker', 'year'])
+result = result[['ticker', 'short_name', 'year', 'revenue', 'net_income']]",
+hard1_streak_exclusion_01,"Mã nào lỗ đủ 3 quý liên tiếp kết thúc tại quý 1/2024, loại trừ HSG?",streak_exclusion,supported,rule_based,execute,execute,True,True,ok,"# Loại trừ HSG trước khi lọc, tổng hợp hoặc xếp hạng
+df = df[~df['ticker'].isin(['HSG'])]
+dfy = dfy[~dfy['ticker'].isin(['HSG'])]
+# 3 quý liên tiếp đến 2024Q1 thỏa net_income < 0
+end = 8096  # period_index của 2024Q1
+window = df[(df['period_index'] > end - 3) & (df['period_index'] <= end)]
+window = window.assign(hit=(window['net_income'].notna() & (window['net_income'] < 0)))
+stat = window.groupby('ticker').agg(quarters=('period_index', 'nunique'), hits=('hit', 'sum'))
+tickers = stat[(stat['quarters'] == 3) & (stat['hits'] == 3)].index
+result = df[df['ticker'].isin(tickers) & (df['period_index'] == end)]
+result = result.sort_values('ticker')[['ticker', 'short_name', 'industry', 'period', 'net_income']]",
+hard1_streak_exclusion_02,"Không tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là quý 2/2024.",streak_exclusion,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_streak_exclusion_03,"Lọc công ty lỗ 3 quý liên tiếp đến hết quý 3/2024, bỏ FPT; thiếu một quý thì không nhận.",streak_exclusion,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_streak_exclusion_04,"quý 4/2024 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG.",streak_exclusion,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_streak_exclusion_05,Mình cần công ty âm LNST trọn 3 quý ngay trước và gồm quý 1/2025; danh sách không có MSN.,streak_exclusion,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_streak_exclusion_06,"Lỗ cả quý quý 3/2025 và hai quý kề trước: có những doanh nghiệp nào, không tính HPG?",streak_exclusion,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_industry_statistic_01,"Trung vị ROE ngành thép tại quý 1/2024 là bao nhiêu? Bỏ giá trị thiếu, không lấy bình quân.",industry_statistic,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_industry_statistic_02,"Ở quý 2/2024, ROE chính giữa (median) của nhóm subindustry Thép là bao nhiêu?",industry_statistic,supported,rule_based,execute,execute,True,False,scalar mismatch,"# median của roe – toàn bộ mẫu, quý 2/2024
+data = df[(df['period'] == '2024Q2')]
+result = data['roe'].median()",
+hard1_industry_statistic_03,"Mình cần median ROE các công ty ngành thép quý 3/2024, mỗi công ty trọng số như nhau, bỏ NaN.",industry_statistic,supported,rule_based,execute,execute,True,True,ok,"# median của roe – Thép, quý 3/2024
+data = df[(df['period'] == '2024Q3') & (df['subindustry'] == 'Thép')]
+result = data['roe'].median()",
+hard1_industry_statistic_04,"Tính ROE trung vị, không phải trung bình, cho các công ty thép kỳ quý 4/2024.",industry_statistic,supported,rule_based,execute,execute,True,False,scalar mismatch,"# median của roe – toàn bộ mẫu, quý 4/2024
+data = df[(df['period'] == '2024Q4')]
+result = data['roe'].median()",
+hard1_industry_statistic_05,"quý 1/2025: lấy phân vị 50% của ROE trong subindustry Thép, bỏ số liệu thiếu.",industry_statistic,supported,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_industry_statistic_06,Báo một số: trung vị ROE toàn bộ doanh nghiệp thuộc phân ngành Thép tại quý 3/2025.,industry_statistic,supported,rule_based,execute,execute,True,True,ok,"# median của roe – Thép, quý 3/2025
+data = df[(df['period'] == '2025Q3') & (df['subindustry'] == 'Thép')]
+result = data['roe'].median()",
+hard1_growth_ranking_01,"Top 3 doanh nghiệp tăng doanh thu % mạnh nhất năm 2024 so với 2023; chỉ tính năm gốc dương, loại HSG.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_growth_ranking_02,"Bỏ VNM, ghép DT năm 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_growth_ranking_03,"Xếp hạng 3 mã tăng trưởng doanh thu năm 2024 so năm trước cao nhất (%), không tính FPT, năm gốc phải > 0.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_growth_ranking_04,"Không xếp DT tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại NKG, chỉ mẫu số dương.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_growth_ranking_05,"Cho 3 mã dẫn đầu growth_pct = (DT 2025/DT 2024 - 1)*100, bỏ MSN, bỏ gốc không dương.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_growth_ranking_06,"Tăng trưởng doanh thu năm 2025 so năm trước: xếp 3 mã cao nhất, loại HPG; mẫu số > 0, hòa xếp ticker tăng.",growth_ranking,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_weighted_margin_01,"quý 1/2024: tính biên lợi nhuận ròng gộp của các công ty thép = tổng LNST/tổng DT*100; chỉ cặp đủ dữ liệu, DT > 0.",weighted_margin,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# Lọc doanh nghiệp: revenue > 0 – quý 1/2024
+data = df[(df['period'] == '2024Q1') & (df['revenue'].notna() & (df['revenue'] > 0))]
+result = data.sort_values('ticker')[['ticker', 'short_name', 'industry', 'period', 'net_margin', 'net_income', 'revenue']]",
+hard1_weighted_margin_02,"Không bình quân các net_margin: ở quý 2/2024, lấy tổng LNST chia tổng doanh thu nhóm Thép nhân 100, DT dương và đủ cặp.",weighted_margin,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_weighted_margin_03,"Biên LNST có trọng số doanh thu ngành thép quý 3/2024 bao nhiêu? Chỉ dùng công ty đủ DT, LNST và DT > 0.",weighted_margin,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_weighted_margin_04,"Cộng LNST và DT của cùng tập công ty thép tại quý 4/2024, DT > 0, bỏ thiếu một trong hai; tỷ lệ tổng LNST/tổng DT (%).",weighted_margin,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_weighted_margin_05,"quý 1/2025 toàn phân ngành Thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.",weighted_margin,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_weighted_margin_06,"Muốn biên LNST gộp nhóm thép quý 3/2025, không lấy mean: tổng lợi nhuận/tổng DT nhân 100, chỉ DT dương đủ cặp.",weighted_margin,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_period_delta_01,"LNST HPG năm 2024 hơn năm 2023 bao nhiêu tỷ? Lấy hiệu tuyệt đối, không lấy %.",period_delta,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_period_delta_02,"Chênh lệch lợi nhuận sau thuế của HSG: 2024 trừ 2023, đơn vị tỷ đồng.",period_delta,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_period_delta_03,"VNM lãi sau thuế năm 2024 tăng/giảm bao nhiêu tỷ so năm trước? Trả giá trị có dấu, không %.",period_delta,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# Tăng trưởng net_income của VNM: năm 2024 so với năm 2023 (%)
+s = dfy[dfy['ticker'] == 'VNM'].set_index('year')['net_income']
+current, base = s.reindex([2024, 2023])
+result = (current / base - 1) * 100 if base > 0 else np.nan",
+hard1_period_delta_04,"Tính net_income năm 2024 - net_income năm 2023 của FPT, cho một số tỷ đồng.",period_delta,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_period_delta_05,Độ lệch LNST NKG giữa 2025 và năm liền trước là mấy tỷ? Dương nếu năm sau cao hơn.,period_delta,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_period_delta_06,"Mình không cần tốc độ tăng: chỉ lấy LNST MSN năm 2025 trừ năm trước, đơn vị tỷ.",period_delta,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_ttm_sum_01,"Tổng doanh thu 4 quý liên tiếp kết thúc ở quý 1/2024 của HPG là bao nhiêu? Cần đủ 4 giá trị, không cộng cả năm tùy ý.",ttm_sum,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# HPG – quý 1/2024
+result = df.loc[(df['ticker'] == 'HPG') & (df['period'] == '2024Q1'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_ttm_sum_02,"Tính doanh thu TTM của HSG đến quý 2/2024: đúng quý đó và 3 quý kề trước, thiếu một quý thì không tính.",ttm_sum,frontier,rule_based,no_data,clarify,False,False,action clarify != no_data,,
+hard1_ttm_sum_03,"Lấy tổng DT VNM cửa sổ 4 quý chốt tại quý 3/2024, không phải YTD; phải đủ cả 4 quý.",ttm_sum,frontier,rule_based,no_data,execute,False,False,action execute != no_data,"# VNM – quý 3/2024
+result = df.loc[(df['ticker'] == 'VNM') & (df['period'] == '2024Q3'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_ttm_sum_04,FPT doanh thu 12 tháng tính tới quý 4/2024 bao nhiêu? Tổng đúng bốn quý liên tiếp có đủ số liệu.,ttm_sum,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# FPT – quý 4/2024
+result = df.loc[(df['ticker'] == 'FPT') & (df['period'] == '2024Q4'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_ttm_sum_05,"Cộng revenue của NKG trong quý 1/2025 với 3 quý ngay trước; trả một số tỷ, không đủ 4 thì thiếu dữ liệu.",ttm_sum,frontier,rule_based,no_data,execute,False,False,action execute != no_data,"# NKG – quý 1/2025
+result = df.loc[(df['ticker'] == 'NKG') & (df['period'] == '2025Q1'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_ttm_sum_06,"Tại quý 3/2025, doanh thu rolling 4 quarters MSN là bao nhiêu tỷ? Không dùng tổng năm nếu cửa sổ lệch năm.",ttm_sum,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# MSN – quý 3/2025
+result = df.loc[(df['ticker'] == 'MSN') & (df['period'] == '2025Q3'), ['ticker', 'short_name', 'period', 'revenue']]",
+hard1_cross_period_filter_01,"Công ty nào CFO < 0 ở quý 1/2024 nhưng LNST năm 2023 > 0? Ghép đúng ticker, trả CFO và LNST năm trước.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_cross_period_filter_02,"Lọc CFO âm quý 2/2024, sau đó đối chiếu BCTC năm 2023, chỉ giữ LNST dương; xuất ticker, cfo, prior_net_income.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_cross_period_filter_03,"Ở quý 3/2024, mã nào âm tiền kinh doanh trong khi năm trước đó 2023 vẫn lãi sau thuế? Hiện hai số.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_cross_period_filter_04,"Ghép quý quý 4/2024 với năm 2023: CFO quý < 0 và LNST năm > 0, liệt kê mã kèm cfo, prior_net_income.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_cross_period_filter_05,"Mình cần công ty CFO quý quý 1/2025 âm nhưng tổng LNST năm 2024 dương, không so LNST cùng quý; trả đủ 2 số.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_cross_period_filter_06,"CFO tại quý 3/2025 < 0 AND LNST của BCTC năm 2024 > 0: bảng ticker, cfo, prior_net_income.",cross_period_filter,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_01,"Tổng doanh thu năm 2024 của nhóm Thép chỉ gồm công ty CFO âm, bỏ HSG, là bao nhiêu? Không có mã thì trả 0.",filtered_industry_total,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_02,"Năm 2024, lọc subindustry Thép và cfo < 0, loại VNM, cộng DT các mã còn lại; tổng rỗng bằng 0.",filtered_industry_total,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_03,"Không cộng toàn ngành: chỉ công ty thép âm CFO năm 2024, trừ FPT; doanh thu tổng bao nhiêu, rỗng = 0?",filtered_industry_total,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_04,"Bỏ NKG trước khi tổng hợp: DT năm 2024 nhóm thép có dòng tiền kinh doanh âm, không nhận DT thiếu, rỗng trả 0.",filtered_industry_total,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_05,"Cộng revenue năm 2025 cho Thép với cfo < 0, ticker != MSN; bỏ DT thiếu và trả 0 nếu không có dòng.",filtered_industry_total,frontier,rule_based,execute,clarify,False,False,action clarify != execute,,
+hard1_filtered_industry_total_06,"Doanh thu cộng lại của công ty thép năm 2025 có CFO âm là mấy tỷ, ngoại trừ HPG? Danh sách rỗng tính 0.",filtered_industry_total,frontier,rule_based,execute,execute,True,False,scalar mismatch,"# Loại trừ HPG trước khi lọc, tổng hợp hoặc xếp hạng
+df = df[~df['ticker'].isin(['HPG'])]
+dfy = dfy[~dfy['ticker'].isin(['HPG'])]
+# Lọc doanh nghiệp: cfo < 0 – năm 2025
+data = dfy[(dfy['year'] == 2025) & (dfy['cfo'].notna() & (dfy['cfo'] < 0))]
+result = data.sort_values('ticker')[['ticker', 'short_name', 'industry', 'year', 'revenue', 'net_income', 'cfo']]",
+hard1_ambiguous_metric_01,Công ty nào hiệu quả nhất quý 1/2024? Mình chưa chọn cách đo hiệu quả.,ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_metric_02,"Xếp hạng 3 doanh nghiệp khỏe nhất quý 2/2024, chưa có tiêu chí khỏe.",ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_metric_03,VNM quý 3/2024 có tốt không? Chưa rõ mình muốn xét chỉ tiêu nào.,ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_metric_04,"So sánh chất lượng FPT với NKG năm 2024, chưa chọn chỉ tiêu chất lượng.",ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_metric_05,Mã nào tài chính đẹp nhất quý 1/2025? Mình chưa định nghĩa đẹp.,ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_metric_06,"Chọn công ty hoạt động ổn nhất năm 2025, tiêu chí ổn để sau mới quyết.",ambiguous_metric,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_ambiguous_period_01,Doanh thu HPG quý 3 năm 2024 hay 2025 nhỉ? Tôi chưa quyết định năm nào.,ambiguous_period,abstention,rule_based,clarify,execute,False,False,action execute != clarify,"# Quý có revenue cao nhất của HPG
+rows = df[(df['ticker'] == 'HPG') & df['revenue'].notna()]
+result = rows.sort_values(['revenue', 'period_index'], ascending=[False, True]).head(1)
+result = result[['ticker', 'short_name', 'period', 'revenue']]",
+hard1_ambiguous_period_02,"LNST HSG quý 2 hoặc quý 4/2024, mình chưa chọn quý muốn xem.",ambiguous_period,abstention,rule_based,clarify,execute,False,False,action execute != clarify,"# HSG – quý 4/2024
+result = df.loc[(df['ticker'] == 'HSG') & (df['period'] == '2024Q4'), ['ticker', 'short_name', 'period', 'net_income']]",
+hard1_ambiguous_period_03,"Cho ROE VNM, năm 2023 hay 2024 thì để tôi chọn lại, chưa cần so sánh.",ambiguous_period,abstention,rule_based,clarify,execute,False,False,action execute != clarify,"result = dfy[dfy['ticker'].isin(['VNM']) & dfy['year'].isin([2023, 2024])]
+result = result.sort_values(['ticker', 'year'])[['ticker', 'short_name', 'year', 'roe', 'net_income']]",
+hard1_ambiguous_period_04,"CFO FPT trong quý I hay IV/2024? Chưa rõ kỳ, đừng tự chọn.",ambiguous_period,abstention,rule_based,clarify,execute,False,False,action execute != clarify,"# FPT – năm 2024
+result = dfy.loc[(dfy['ticker'] == 'FPT') & (dfy['year'] == 2024), ['ticker', 'short_name', 'year', 'cfo']]",
+hard1_ambiguous_period_05,"Tài sản NKG cuối 2023 hay cuối 2025, hỏi lại tôi để chọn một kỳ.",ambiguous_period,abstention,rule_based,clarify,execute,False,False,action execute != clarify,"result = dfy[dfy['ticker'].isin(['NKG']) & dfy['year'].isin([2023, 2025])]
+result = result.sort_values(['ticker', 'year'])[['ticker', 'short_name', 'year', 'total_assets', 'net_income']]",
+hard1_ambiguous_period_06,Mình hỏi doanh thu MSN nhưng đang phân vân quý 1/2025 hay cả năm 2025; chưa chốt loại kỳ.,ambiguous_period,abstention,rule_based,clarify,clarify,True,True,ok,,
+hard1_unknown_entity_01,Doanh thu mã ZZZ quý 1/2024 là bao nhiêu?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unknown_entity_02,CFO QQQ năm 2024 bao nhiêu tỷ?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unknown_entity_03,LNST mã ZZX quý quý 3/2024 là bao nhiêu?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unknown_entity_04,ROE mã QZZ năm 2024?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unknown_entity_05,Tài sản mã ZXQ ở quý 1/2025?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unknown_entity_06,Doanh thu mã XQZ năm 2025?,unknown_entity,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unavailable_metric_01,EPS của HPG quý 1/2024 bao nhiêu?,unavailable_metric,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unavailable_metric_02,EBITDA của HSG năm 2024 bao nhiêu tỷ?,unavailable_metric,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unavailable_metric_03,P/E của VNM ở quý 3/2024 bao nhiêu lần?,unavailable_metric,abstention,rule_based,no_data,out_of_scope,False,False,action out_of_scope != no_data,,
+hard1_unavailable_metric_04,P/B của FPT cuối năm 2024?,unavailable_metric,abstention,rule_based,no_data,clarify,False,False,action clarify != no_data,,
+hard1_unavailable_metric_05,Biên lợi nhuận gộp của NKG quý 1/2025?,unavailable_metric,abstention,rule_based,no_data,no_data,True,True,ok,,
+hard1_unavailable_metric_06,Lãi cơ bản trên cổ phiếu của MSN năm 2025 bao nhiêu?,unavailable_metric,abstention,rule_based,no_data,clarify,False,False,action clarify != no_data,,

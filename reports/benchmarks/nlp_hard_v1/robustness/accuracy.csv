@@ -1,0 +1,8 @@
+﻿perturbation,label,questions,correct,accuracy,changed_questions,lost_vs_original,gained_vs_original
+original,Câu gốc,120,21,0.175,0,0,0
+no_diacritics,Không dấu,120,21,0.175,120,0,0
+lowercase,Viết thường,120,21,0.175,120,0,0
+typo,Gõ sai chính tả,120,20,0.16666666666666666,117,1,0
+filler,Thêm từ đệm,120,21,0.175,120,0,0
+teencode,Teencode / viết tắt,120,20,0.16666666666666666,94,1,0
+chat_style,Văn nói kiểu chat,120,20,0.16666666666666666,120,1,0

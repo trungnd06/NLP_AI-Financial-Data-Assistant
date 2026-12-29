@@ -1,0 +1,30 @@
+{
+  "version": "nlp_hard_v1",
+  "questions": 120,
+  "families": 20,
+  "by_track": {
+    "supported": 60,
+    "frontier": 36,
+    "abstention": 24
+  },
+  "by_action": {
+    "execute": 90,
+    "no_data": 18,
+    "clarify": 12
+  },
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "design": "fixed 20 families x 6 instances; no examples/dev split; no selection by observed failures",
+  "scoring": "strict named metric columns, unique row keys, exact scope/order and numeric tolerance 1e-4/1e-6",
+  "question_origin": "locally authored challenge, not an independently collected user sample",
+  "files": {
+    "challenge.jsonl": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+    "ground_truth.jsonl": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40"
+  }
+}

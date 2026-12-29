@@ -1,0 +1,229 @@
+{
+  "benchmark_version": "nlp_hard_v1",
+  "method": "rule_based",
+  "created_at": "2026-12-28T15:27:17.143223+00:00",
+  "questions": 120,
+  "runs": 840,
+  "elapsed_seconds": 144.287,
+  "inputs": {
+    "benchmark_version": "nlp_hard_v1",
+    "salt": "hard-v1-robustness-first",
+    "questions_sha256": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+    "ground_truth_sha256": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40",
+    "variants_sha256": "2d72d1f516f3f0358caa244e349d9f0db11695a6d8827e394654d2a42a569934",
+    "styles": {
+      "original": "Câu gốc",
+      "no_diacritics": "Không dấu",
+      "lowercase": "Viết thường",
+      "typo": "Gõ sai chính tả",
+      "filler": "Thêm từ đệm",
+      "teencode": "Teencode / viết tắt",
+      "chat_style": "Văn nói kiểu chat"
+    },
+    "questions_per_style": 120,
+    "runs": 840,
+    "note": "All seven styles, all items; frozen before predictions; no selection by outcome."
+  },
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "results": [
+    {
+      "perturbation": "original",
+      "label": "Câu gốc",
+      "questions": 120,
+      "correct": 21,
+      "accuracy": 0.175,
+      "changed_questions": 0,
+      "lost_vs_original": 0,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "accuracy": 0.11666666666666667
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    },
+    {
+      "perturbation": "no_diacritics",
+      "label": "Không dấu",
+      "questions": 120,
+      "correct": 21,
+      "accuracy": 0.175,
+      "changed_questions": 120,
+      "lost_vs_original": 0,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "accuracy": 0.11666666666666667
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    },
+    {
+      "perturbation": "lowercase",
+      "label": "Viết thường",
+      "questions": 120,
+      "correct": 21,
+      "accuracy": 0.175,
+      "changed_questions": 120,
+      "lost_vs_original": 0,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "accuracy": 0.11666666666666667
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    },
+    {
+      "perturbation": "typo",
+      "label": "Gõ sai chính tả",
+      "questions": 120,
+      "correct": 20,
+      "accuracy": 0.16666666666666666,
+      "changed_questions": 117,
+      "lost_vs_original": 1,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "accuracy": 0.11666666666666667
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 11,
+          "accuracy": 0.4583333333333333
+        }
+      }
+    },
+    {
+      "perturbation": "filler",
+      "label": "Thêm từ đệm",
+      "questions": 120,
+      "correct": 21,
+      "accuracy": 0.175,
+      "changed_questions": 120,
+      "lost_vs_original": 0,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "accuracy": 0.11666666666666667
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    },
+    {
+      "perturbation": "teencode",
+      "label": "Teencode / viết tắt",
+      "questions": 120,
+      "correct": 20,
+      "accuracy": 0.16666666666666666,
+      "changed_questions": 94,
+      "lost_vs_original": 1,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 6,
+          "accuracy": 0.1
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    },
+    {
+      "perturbation": "chat_style",
+      "label": "Văn nói kiểu chat",
+      "questions": 120,
+      "correct": 20,
+      "accuracy": 0.16666666666666666,
+      "changed_questions": 120,
+      "lost_vs_original": 1,
+      "gained_vs_original": 0,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 6,
+          "accuracy": 0.1
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "accuracy": 0.05555555555555555
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "accuracy": 0.5
+        }
+      }
+    }
+  ],
+  "source_sha256": "8cf82e7998ed576d2232c1b4bf72586ef535626041a67274e8f9c0eb66213e2d",
+  "runner_sha256": "fcc30580ade9b9efa6e23e018064fffb0ebf6486e08404152f2a8fa240b90460",
+  "limitations": "Locally authored, correlated families. Automated guards check symbols/numbers/operators, not full semantic equivalence. Original ISO-period parsing failures persist. Descriptive rates, not independent-sample significance or Gemini accuracy."
+}

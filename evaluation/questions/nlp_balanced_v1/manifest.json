@@ -1,0 +1,37 @@
+{
+  "version": "nlp_balanced_v1",
+  "questions": 120,
+  "unique_question_texts": 119,
+  "by_level": {
+    "core": 60,
+    "compositional": 60
+  },
+  "by_action": {
+    "execute": 108,
+    "clarify": 3,
+    "no_data": 6,
+    "out_of_scope": 3
+  },
+  "purpose": "Development/calibration suite aiming at moderate difficulty, not an independent held-out estimate.",
+  "selection": "Include ALL 60 old test items and ALL 60 supported hard items; no per-item selection by correctness.",
+  "transform": "Normalize every YYYYQn to quý n/YYYY and remove duplicate quý; keep gold and parser unchanged.",
+  "sources": {
+    "evaluation/questions/nlp_bench_v2/test.jsonl": "9bb3d5ddddd6ce2a98093a8430d2eb57c7e8a3ffde059d7bfe5bd465a5c5258b",
+    "evaluation/ground_truth/nlp_bench_v2/ground_truth.jsonl": "2aba384340d50ae9029aee747203a8143dc2c5df40d9c48c2f9a7524c202b8c3",
+    "evaluation/questions/nlp_hard_v1/challenge.jsonl": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+    "evaluation/questions/nlp_hard_v1/ground_truth.jsonl": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40"
+  },
+  "files": {
+    "questions.jsonl": "1f14d20a06a8c17f9dfc2dfd9f1f993329fc0c4240518e722ba2e6c3fe2a17fe",
+    "ground_truth.jsonl": "1ce64bfdc323035a1c979f02b1a8dd24200e5df996e25d4a95680328b3ba3405"
+  },
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "limitation": "Reuses previously evaluated questions; mixture changes difficulty, not model capability. About 60% is a design aim, never a scoring rule."
+}

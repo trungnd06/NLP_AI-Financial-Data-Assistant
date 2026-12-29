@@ -1,0 +1,840 @@
+{"changed": false, "perturbation": "original", "question": "DIH Q1 2025 doanh thu thuần bao nhieu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": false, "perturbation": "original", "question": "HU1 Q2 2023 LNST bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": false, "perturbation": "original", "question": "KBC Q1 2022 dòng tiền từ hoạt động kinh doanh bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": false, "perturbation": "original", "question": "biên lãi ròng PEN quy 1 nam 2022", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": false, "perturbation": "original", "question": "nợ/tổng tài sản TTC quy 4 nam 2023", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": false, "perturbation": "original", "question": "biên lãi ròng TDT quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": false, "perturbation": "original", "question": "tong DT thuần nam 2023 cua MAC", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": false, "perturbation": "original", "question": "tong dòng tiền kinh doanh nam 2024 cua DHT", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": false, "perturbation": "original", "question": "tong DT thuần nam 2025 cua NVL", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": false, "perturbation": "original", "question": "TMX hien tai co vốn chủ sở hữu la bao nhieu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": false, "perturbation": "original", "question": "POT hien tai co lãi ròng la bao nhieu", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": false, "perturbation": "original", "question": "VIT hien tai co VCSH la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": false, "perturbation": "original", "question": "tổng tài sản HVT vs PLC Q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": false, "perturbation": "original", "question": "CFO LCD vs VNM Q1/2024", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": false, "perturbation": "original", "question": "tổng tài sản MSN vs VHM Q2/2022", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": false, "perturbation": "original", "question": "xep hang 3 ma co DT thuần cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": false, "perturbation": "original", "question": "xep hang 5 ma co VCSH cao nhat q1 2023", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": false, "perturbation": "original", "question": "xep hang 3 ma co doanh thu thuần cao nhat q3 2024", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": false, "perturbation": "original", "question": "nganh hàng hóa và dịch vụ công nghiệp: 5 ma co biên lãi ròng lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": false, "perturbation": "original", "question": "nganh công nghệ: 5 ma co DT thuần lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": false, "perturbation": "original", "question": "nganh tài nguyên: 3 ma co biên lợi nhuận ròng lon nhat quy 4/2025", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": false, "perturbation": "original", "question": "cong ty nao nganh thép co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": false, "perturbation": "original", "question": "cong ty nao nganh xây dựng và vật liệu co von chu so huu am quy 3 2022", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": false, "perturbation": "original", "question": "cong ty nao nganh hóa chất co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": false, "perturbation": "original", "question": "nhung ma co ROE tren 8% trong quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": false, "perturbation": "original", "question": "nhung ma co ROE tren 8% trong quy 2 nam 2025", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": false, "perturbation": "original", "question": "nhung ma co ROE tren 5% trong quy 4 nam 2024", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": false, "perturbation": "original", "question": "dem so cong ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": false, "perturbation": "original", "question": "dem so cong ty co ty le no tren 70% quy 1 2024", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": false, "perturbation": "original", "question": "dem so cong ty co ty le no tren 70% quy 3 2023", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": false, "perturbation": "original", "question": "xu huong DT thuần UIC giai doan 2022-2023", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": false, "perturbation": "original", "question": "xu huong biên lợi nhuận ròng FIT giai doan 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": false, "perturbation": "original", "question": "xu huong doanh thu HKT giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": false, "perturbation": "original", "question": "GMX DT thuần Q4/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": false, "perturbation": "original", "question": "THG DT thuần Q3/2025 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": false, "perturbation": "original", "question": "VGP doanh thu Q2/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": false, "perturbation": "original", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": false, "perturbation": "original", "question": "ma nao co CFO am 3 quy lien tiep den q3/2025", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": false, "perturbation": "original", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": false, "perturbation": "original", "question": "trung vi ROE nganh hóa chất quy 3 2023", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": false, "perturbation": "original", "question": "trung vi biên lợi nhuận ròng nganh đồ dùng cá nhân và đồ gia dụng quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": false, "perturbation": "original", "question": "trung vi ROE nganh xây dựng và vật liệu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": false, "perturbation": "original", "question": "LCD ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": false, "perturbation": "original", "question": "THB ky nao co doanh thu thuần lon nhat", "question_id": "balanced1_core_7986044c8513"}
+{"changed": false, "perturbation": "original", "question": "AST ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": false, "perturbation": "original", "question": "tỷ lệ nợ trên tổng tài sản VJC so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": false, "perturbation": "original", "question": "ROA INC so voi nganh quy 1/2025", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": false, "perturbation": "original", "question": "nợ/tổng tài sản TTF so voi nganh quy 1/2025", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": false, "perturbation": "original", "question": "dem so doanh nghiep nganh xây dựng và vật liệu", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": false, "perturbation": "original", "question": "dem so doanh nghiep nganh hóa chất", "question_id": "balanced1_core_a71902910fac"}
+{"changed": false, "perturbation": "original", "question": "dem so doanh nghiep nganh công nghệ", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": false, "perturbation": "original", "question": "xem giup minh bao cao", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": false, "perturbation": "original", "question": "phan tich giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": false, "perturbation": "original", "question": "cho xin du lieu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": false, "perturbation": "original", "question": "doanh thu TTA nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": false, "perturbation": "original", "question": "von chu so huu SGT nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": false, "perturbation": "original", "question": "cfo cua SBG q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": false, "perturbation": "original", "question": "nen mua hay ban QST", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": false, "perturbation": "original", "question": "co tuc SFG nam nay bao nhieu", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": false, "perturbation": "original", "question": "khoi ngoai mua rong CLW khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2024, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": false, "perturbation": "original", "question": "Trong quý 2/2024, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": false, "perturbation": "original", "question": "Lọc quý 3/2024: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": false, "perturbation": "original", "question": "Mình cần doanh thu, LNST, CFO của các mã quý 4/2024 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": false, "perturbation": "original", "question": "Ở quý 1/2025, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": false, "perturbation": "original", "question": "Đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở quý 3/2025, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2024: liệt kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": false, "perturbation": "original", "question": "Lấy công ty quý 2/2024 có cả LNST và CFO không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": false, "perturbation": "original", "question": "Trong quý 3/2024, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": false, "perturbation": "original", "question": "Mình không muốn mã LNST < 0 hay CFO < 0 ở quý 4/2024; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2025 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": false, "perturbation": "original", "question": "Danh sách quý 3/2025: không lỗ, không âm CFO, không thiếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LNST theo tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": false, "perturbation": "original", "question": "Tìm doanh nghiệp quý 2/2024 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu quý 3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": false, "perturbation": "original", "question": "Không bỏ trường hợp hòa vốn: ở quý 4/2024, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": false, "perturbation": "original", "question": "Mình dùng triệu: DT không thấp hơn 1800000 triệu ở quý 1/2025, còn LNST không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": false, "perturbation": "original", "question": "Lọc quý 3/2025: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": false, "perturbation": "original", "question": "Top 3 doanh nghiệp doanh thu cao nhất quý 1/2024 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": false, "perturbation": "original", "question": "Ở quý 2/2024, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": false, "perturbation": "original", "question": "Cho 3 công ty dẫn đầu doanh thu quý 3/2024 nhưng phải âm tiền kinh doanh, không tính FPT; hiển thị cả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": false, "perturbation": "original", "question": "Không tính NKG: xếp 3 công ty doanh thu lớn nhất quý 4/2024 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": false, "perturbation": "original", "question": "Lọc CFO âm trong quý 1/2025, bỏ mã MSN, rồi lấy tối đa 3 doanh nghiệp DT cao nhất; hiện DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": false, "perturbation": "original", "question": "Danh sách DT cao nhất quý 3/2025 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": false, "perturbation": "original", "question": "Cho bảng doanh thu, LNST và CFO của HPG trong quý 1/2024, mỗi chỉ tiêu một cột.", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": false, "perturbation": "original", "question": "HSG quý 2/2024: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": false, "perturbation": "original", "question": "Mình xem VNM kỳ quý 3/2024, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng.", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": false, "perturbation": "original", "question": "Đối chiếu ba số của FPT tại quý 4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2025, NKG bán được bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": false, "perturbation": "original", "question": "Tra MSN quý 3/2025 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": false, "perturbation": "original", "question": "Công ty nào quý 1/2024 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": false, "perturbation": "original", "question": "quý 2/2024: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": false, "perturbation": "original", "question": "So từng dòng quý 3/2024: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": false, "perturbation": "original", "question": "Không so CFO với 0: ở quý 4/2024, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": false, "perturbation": "original", "question": "Liệt kê mã quý 1/2025 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": false, "perturbation": "original", "question": "Ở quý 3/2025 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu HPG quý 1/2024 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": false, "perturbation": "original", "question": "Tính tăng trưởng DT của HSG tại quý 2/2024 so quý ngay trước đó (%).", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": false, "perturbation": "original", "question": "VNM, kỳ quý 3/2024: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": false, "perturbation": "original", "question": "Mình cần % tăng doanh thu quý kề trước của FPT ở quý 4/2024, không dùng tăng cùng kỳ năm trước.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": false, "perturbation": "original", "question": "Lấy DT NKG quý 1/2025 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": false, "perturbation": "original", "question": "% biến động doanh thu MSN giữa quý 3/2025 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": false, "perturbation": "original", "question": "Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bảng theo quý.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": false, "perturbation": "original", "question": "Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": false, "perturbation": "original", "question": "Cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": false, "perturbation": "original", "question": "Đừng gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": false, "perturbation": "original", "question": "Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": false, "perturbation": "original", "question": "So diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": false, "perturbation": "original", "question": "Mã nào lỗ đủ 3 quý liên tiếp kết thúc tại quý 1/2024, loại trừ HSG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": false, "perturbation": "original", "question": "Không tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là quý 2/2024.", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": false, "perturbation": "original", "question": "Lọc công ty lỗ 3 quý liên tiếp đến hết quý 3/2024, bỏ FPT; thiếu một quý thì không nhận.", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": false, "perturbation": "original", "question": "quý 4/2024 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG.", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": false, "perturbation": "original", "question": "Mình cần công ty âm LNST trọn 3 quý ngay trước và gồm quý 1/2025; danh sách không có MSN.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": false, "perturbation": "original", "question": "Lỗ cả quý 3/2025 và hai quý kề trước: có những doanh nghiệp nào, không tính HPG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": false, "perturbation": "original", "question": "Trung vị ROE ngành thép tại quý 1/2024 là bao nhiêu? Bỏ giá trị thiếu, không lấy bình quân.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": false, "perturbation": "original", "question": "Ở quý 2/2024, ROE chính giữa (median) của nhóm subindustry Thép là bao nhiêu?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": false, "perturbation": "original", "question": "Mình cần median ROE các công ty ngành thép quý 3/2024, mỗi công ty trọng số như nhau, bỏ NaN.", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": false, "perturbation": "original", "question": "Tính ROE trung vị, không phải trung bình, cho các công ty thép kỳ quý 4/2024.", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": false, "perturbation": "original", "question": "quý 1/2025: lấy phân vị 50% của ROE trong subindustry Thép, bỏ số liệu thiếu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": false, "perturbation": "original", "question": "Báo một số: trung vị ROE toàn bộ doanh nghiệp thuộc phân ngành Thép tại quý 3/2025.", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "DIH Q1 2025 doanh thu thuan bao nhieu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": false, "perturbation": "no_diacritics", "question": "HU1 Q2 2023 LNST bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": true, "perturbation": "no_diacritics", "question": "KBC Q1 2022 dong tien tu hoat dong kinh doanh bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": true, "perturbation": "no_diacritics", "question": "bien lai rong PEN quy 1 nam 2022", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": true, "perturbation": "no_diacritics", "question": "no/tong tai san TTC quy 4 nam 2023", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": true, "perturbation": "no_diacritics", "question": "bien lai rong TDT quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": true, "perturbation": "no_diacritics", "question": "tong DT thuan nam 2023 cua MAC", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": true, "perturbation": "no_diacritics", "question": "tong dong tien kinh doanh nam 2024 cua DHT", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": true, "perturbation": "no_diacritics", "question": "tong DT thuan nam 2025 cua NVL", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": true, "perturbation": "no_diacritics", "question": "TMX hien tai co von chu so huu la bao nhieu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": true, "perturbation": "no_diacritics", "question": "POT hien tai co lai rong la bao nhieu", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": false, "perturbation": "no_diacritics", "question": "VIT hien tai co VCSH la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": true, "perturbation": "no_diacritics", "question": "tong tai san HVT vs PLC Q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": false, "perturbation": "no_diacritics", "question": "CFO LCD vs VNM Q1/2024", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": true, "perturbation": "no_diacritics", "question": "tong tai san MSN vs VHM Q2/2022", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": true, "perturbation": "no_diacritics", "question": "xep hang 3 ma co DT thuan cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": false, "perturbation": "no_diacritics", "question": "xep hang 5 ma co VCSH cao nhat q1 2023", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": true, "perturbation": "no_diacritics", "question": "xep hang 3 ma co doanh thu thuan cao nhat q3 2024", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": true, "perturbation": "no_diacritics", "question": "nganh hang hoa va dich vu cong nghiep: 5 ma co bien lai rong lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": true, "perturbation": "no_diacritics", "question": "nganh cong nghe: 5 ma co DT thuan lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": true, "perturbation": "no_diacritics", "question": "nganh tai nguyen: 3 ma co bien loi nhuan rong lon nhat quy 4/2025", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": true, "perturbation": "no_diacritics", "question": "cong ty nao nganh thep co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": true, "perturbation": "no_diacritics", "question": "cong ty nao nganh xay dung va vat lieu co von chu so huu am quy 3 2022", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": true, "perturbation": "no_diacritics", "question": "cong ty nao nganh hoa chat co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": false, "perturbation": "no_diacritics", "question": "nhung ma co ROE tren 8% trong quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": false, "perturbation": "no_diacritics", "question": "nhung ma co ROE tren 8% trong quy 2 nam 2025", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": false, "perturbation": "no_diacritics", "question": "nhung ma co ROE tren 5% trong quy 4 nam 2024", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": false, "perturbation": "no_diacritics", "question": "dem so cong ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": false, "perturbation": "no_diacritics", "question": "dem so cong ty co ty le no tren 70% quy 1 2024", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": false, "perturbation": "no_diacritics", "question": "dem so cong ty co ty le no tren 70% quy 3 2023", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": true, "perturbation": "no_diacritics", "question": "xu huong DT thuan UIC giai doan 2022-2023", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": true, "perturbation": "no_diacritics", "question": "xu huong bien loi nhuan rong FIT giai doan 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": false, "perturbation": "no_diacritics", "question": "xu huong doanh thu HKT giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": true, "perturbation": "no_diacritics", "question": "GMX DT thuan Q4/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": true, "perturbation": "no_diacritics", "question": "THG DT thuan Q3/2025 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": false, "perturbation": "no_diacritics", "question": "VGP doanh thu Q2/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": false, "perturbation": "no_diacritics", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": false, "perturbation": "no_diacritics", "question": "ma nao co CFO am 3 quy lien tiep den q3/2025", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": false, "perturbation": "no_diacritics", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": true, "perturbation": "no_diacritics", "question": "trung vi ROE nganh hoa chat quy 3 2023", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": true, "perturbation": "no_diacritics", "question": "trung vi bien loi nhuan rong nganh do dung ca nhan va do gia dung quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": true, "perturbation": "no_diacritics", "question": "trung vi ROE nganh xay dung va vat lieu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": true, "perturbation": "no_diacritics", "question": "LCD ky nao co dong tien kinh doanh lon nhat", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": true, "perturbation": "no_diacritics", "question": "THB ky nao co doanh thu thuan lon nhat", "question_id": "balanced1_core_7986044c8513"}
+{"changed": true, "perturbation": "no_diacritics", "question": "AST ky nao co dong tien kinh doanh lon nhat", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": true, "perturbation": "no_diacritics", "question": "ty le no tren tong tai san VJC so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": false, "perturbation": "no_diacritics", "question": "ROA INC so voi nganh quy 1/2025", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": true, "perturbation": "no_diacritics", "question": "no/tong tai san TTF so voi nganh quy 1/2025", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": true, "perturbation": "no_diacritics", "question": "dem so doanh nghiep nganh xay dung va vat lieu", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": true, "perturbation": "no_diacritics", "question": "dem so doanh nghiep nganh hoa chat", "question_id": "balanced1_core_a71902910fac"}
+{"changed": true, "perturbation": "no_diacritics", "question": "dem so doanh nghiep nganh cong nghe", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": false, "perturbation": "no_diacritics", "question": "xem giup minh bao cao", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": false, "perturbation": "no_diacritics", "question": "phan tich giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": false, "perturbation": "no_diacritics", "question": "cho xin du lieu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": false, "perturbation": "no_diacritics", "question": "doanh thu TTA nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": false, "perturbation": "no_diacritics", "question": "von chu so huu SGT nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": false, "perturbation": "no_diacritics", "question": "cfo cua SBG q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": false, "perturbation": "no_diacritics", "question": "nen mua hay ban QST", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": false, "perturbation": "no_diacritics", "question": "co tuc SFG nam nay bao nhieu", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": false, "perturbation": "no_diacritics", "question": "khoi ngoai mua rong CLW khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2024, liet ke ma co doanh thu > 1000 ty va (LNST < 0 hoac CFO < 0). Tra ca ba chi tieu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trong quy 2/2024, chi giu doanh nghiep DT tren 1200 ty, dong thoi it nhat mot trong LNST hay CFO am; cho xem DT, LNST, CFO.", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc quy 3/2024: (LNST am HOAC dong tien kinh doanh am) VA doanh thu vuot 1400 ty; hien thi ca 3 so.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can doanh thu, LNST, CFO cua cac ma quy 4/2024 thoa doanh thu > 1600 ty va (CFO < 0 hoac LNST < 0).", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O quy 1/2025, lay cong ty doanh thu tren 1800 ty, kem dieu kien mot trong hai chi tieu LNST, CFO am. Xuat du ba cot.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Dung lay tat ca cong ty lo: chi xet doanh thu > 2000 ty o quy 3/2025, sau do giu LNST am hoac CFO am; tra du so lieu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2024: liet ke doanh nghiep, bo nhung ma co LNST am hoac CFO am; khong nhan gia tri thieu. Tra LNST va CFO.", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lay cong ty quy 2/2024 co ca LNST va CFO khong am, ke ca bang 0; thieu chi tieu nao thi bo. Hien hai so do.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trong quy 3/2024, loai cong ty lo HOAC tien kinh doanh am. Chi giu so lieu day du va tra LNST, CFO.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh khong muon ma LNST < 0 hay CFO < 0 o quy 4/2024; phai co du ca hai, hien thi LNST va CFO.", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2025 cong ty nao dong thoi LNST >= 0 va CFO >= 0? Tra ma, loi nhuan va tien tu kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Danh sach quy 3/2025: khong lo, khong am CFO, khong thieu LNST/CFO; cho xem ca hai chi tieu.", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2024, ma nao doanh thu it nhat 1000000 trieu dong va LNST khong duong? Tra doanh thu va LNST theo ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tim doanh nghiep quy 2/2024 DT >= 1200000 trieu, LNST <= 0; nho giu bang nguong, tra DT va LNST don vi ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu quy 3/2024 tu 1400000 trieu dong tro len, loi nhuan sau thue toi da 0: liet ke ma va hai gia tri bang ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong bo truong hop hoa von: o quy 4/2024, lay LNST <= 0 va DT toi thieu 1600000 trieu, hien thi don vi ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh dung trieu: DT khong thap hon 1800000 trieu o quy 1/2025, con LNST khong vuot 0; bang ket qua doi ve ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc quy 3/2025: doanh thu >= 2000000 trieu dong VA LNST <= 0 ty; xuat ma, doanh thu ty, LNST ty.", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Top 3 doanh nghiep doanh thu cao nhat quy 1/2024 trong so cong ty CFO am, loai tru HSG. Tra doanh thu va CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O quy 2/2024, bo VNM truoc, loc CFO < 0 roi chon 3 ma DT lon nhat; hoa DT xep ticker tang. Tra DT va CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho 3 cong ty dan dau doanh thu quy 3/2024 nhung phai am tien kinh doanh, khong tinh FPT; hien thi ca DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong tinh NKG: xep 3 cong ty doanh thu lon nhat quy 4/2024 sau khi chi giu CFO am; tra hai chi tieu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc CFO am trong quy 1/2025, bo ma MSN, roi lay toi da 3 doanh nghiep DT cao nhat; hien DT va CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Danh sach DT cao nhat quy 3/2025 can dung toi da 3 ma thoa CFO am; HPG bi loai truoc xep hang. Tra DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho bang doanh thu, LNST va CFO cua HPG trong quy 1/2024, moi chi tieu mot cot.", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "HSG quy 2/2024: can cung luc DT thuan, loi nhuan sau thue, dong tien kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh xem VNM ky quy 3/2024, dung chi lay doanh thu: them LNST va CFO vao cung hang.", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doi chieu ba so cua FPT tai quy 4/2024: doanh thu, loi nhuan sau thue, tien tu hoat dong kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2025, NKG ban duoc bao nhieu, lai sau thue bao nhieu va CFO bao nhieu? Tra ba chi tieu trong bang.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tra MSN quy 3/2025 voi du cot revenue, net_income, cfo, khong thay loi nhuan bang bien loi nhuan.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong ty nao quy 1/2024 LNST > 0 nhung CFO < LNST? Hien LNST va CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 2/2024: lay doanh nghiep lai sau thue duong ma tien kinh doanh thap hon chinh LNST cua no; tra ca hai so.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "So tung dong quy 3/2024: net_income > 0 va cfo < net_income. Cho ma cung hai gia tri.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong so CFO voi 0: o quy 4/2024, chi lay LNST duong va CFO nho hon LNST, xuat LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Liet ke ma quy 1/2025 co loi nhuan sau thue duong nhung dong tien kinh doanh chua bang LNST. Tra LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O quy 3/2025 tim ma 0 < LNST va CFO < LNST; cho du hai so de kiem tra.", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu HPG quy 1/2024 tang bao nhieu % so voi quy lien truoc, khong phai cung ky?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh tang truong DT cua HSG tai quy 2/2024 so quy ngay truoc do (%).", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "VNM, ky quy 3/2024: doanh thu thay doi phan tram the nao so voi quy truoc?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can % tang doanh thu quy ke truoc cua FPT o quy 4/2024, khong dung tang cung ky nam truoc.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lay DT NKG quy 1/2025 chia DT quy truoc, tru 1 roi nhan 100; cho mot con so %.", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "% bien dong doanh thu MSN giua quy 3/2025 va quy ngay truoc do la bao nhieu? Mau so phai duong.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Theo tung nam 2023 den 2024, liet ke doanh thu va LNST HPG; khong dung bang theo quy.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Xu huong doanh thu cung loi nhuan sau thue cua HSG theo nam tu 2023 den 2024, tra hai chi tieu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Can moi nam mot hang cho VNM, 2023–2024, gom DT va LNST tu bang BCTC nam.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Dung gop ca giai doan: FPT tung nam 2023 toi 2024 co doanh thu, LNST bao nhieu?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bang nam cua NKG tu 2023 den 2025: cot nam, DT, loi nhuan sau thue, xep nam tang.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "So dien bien hai so doanh thu va LNST MSN qua tung nam 2023–2025. Khong thay LNST bang net_margin.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Ma nao lo du 3 quy lien tiep ket thuc tai quy 1/2024, loai tru HSG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong tinh VNM, tim cong ty LNST am ca ba quy lien nhau, quy cuoi la quy 2/2024.", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc cong ty lo 3 quy lien tiep den het quy 3/2024, bo FPT; thieu mot quy thi khong nhan.", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 4/2024 la quy ket thuc: lay ma co du 3 LNST quy lien tiep deu < 0, ngoai tru NKG.", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can cong ty am LNST tron 3 quy ngay truoc va gom quy 1/2025; danh sach khong co MSN.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lo ca quy 3/2025 va hai quy ke truoc: co nhung doanh nghiep nao, khong tinh HPG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trung vi ROE nganh thep tai quy 1/2024 la bao nhieu? Bo gia tri thieu, khong lay binh quan.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O quy 2/2024, ROE chinh giua (median) cua nhom subindustry Thep la bao nhieu?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can median ROE cac cong ty nganh thep quy 3/2024, moi cong ty trong so nhu nhau, bo NaN.", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh ROE trung vi, khong phai trung binh, cho cac cong ty thep ky quy 4/2024.", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "quy 1/2025: lay phan vi 50% cua ROE trong subindustry Thep, bo so lieu thieu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bao mot so: trung vi ROE toan bo doanh nghiep thuoc phan nganh Thep tai quy 3/2025.", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "lowercase", "question": "dih q1 2025 doanh thu thuần bao nhieu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": true, "perturbation": "lowercase", "question": "hu1 q2 2023 lnst bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": true, "perturbation": "lowercase", "question": "kbc q1 2022 dòng tiền từ hoạt động kinh doanh bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": true, "perturbation": "lowercase", "question": "biên lãi ròng pen quy 1 nam 2022", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": true, "perturbation": "lowercase", "question": "nợ/tổng tài sản ttc quy 4 nam 2023", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": true, "perturbation": "lowercase", "question": "biên lãi ròng tdt quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": true, "perturbation": "lowercase", "question": "tong dt thuần nam 2023 cua mac", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": true, "perturbation": "lowercase", "question": "tong dòng tiền kinh doanh nam 2024 cua dht", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": true, "perturbation": "lowercase", "question": "tong dt thuần nam 2025 cua nvl", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": true, "perturbation": "lowercase", "question": "tmx hien tai co vốn chủ sở hữu la bao nhieu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": true, "perturbation": "lowercase", "question": "pot hien tai co lãi ròng la bao nhieu", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": true, "perturbation": "lowercase", "question": "vit hien tai co vcsh la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": true, "perturbation": "lowercase", "question": "tổng tài sản hvt vs plc q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": true, "perturbation": "lowercase", "question": "cfo lcd vs vnm q1/2024", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": true, "perturbation": "lowercase", "question": "tổng tài sản msn vs vhm q2/2022", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": true, "perturbation": "lowercase", "question": "xep hang 3 ma co dt thuần cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": true, "perturbation": "lowercase", "question": "xep hang 5 ma co vcsh cao nhat q1 2023", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": false, "perturbation": "lowercase", "question": "xep hang 3 ma co doanh thu thuần cao nhat q3 2024", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": false, "perturbation": "lowercase", "question": "nganh hàng hóa và dịch vụ công nghiệp: 5 ma co biên lãi ròng lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": true, "perturbation": "lowercase", "question": "nganh công nghệ: 5 ma co dt thuần lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": false, "perturbation": "lowercase", "question": "nganh tài nguyên: 3 ma co biên lợi nhuận ròng lon nhat quy 4/2025", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": false, "perturbation": "lowercase", "question": "cong ty nao nganh thép co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": false, "perturbation": "lowercase", "question": "cong ty nao nganh xây dựng và vật liệu co von chu so huu am quy 3 2022", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": false, "perturbation": "lowercase", "question": "cong ty nao nganh hóa chất co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": true, "perturbation": "lowercase", "question": "nhung ma co roe tren 8% trong quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": true, "perturbation": "lowercase", "question": "nhung ma co roe tren 8% trong quy 2 nam 2025", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": true, "perturbation": "lowercase", "question": "nhung ma co roe tren 5% trong quy 4 nam 2024", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so cong ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so cong ty co ty le no tren 70% quy 1 2024", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so cong ty co ty le no tren 70% quy 3 2023", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": true, "perturbation": "lowercase", "question": "xu huong dt thuần uic giai doan 2022-2023", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": true, "perturbation": "lowercase", "question": "xu huong biên lợi nhuận ròng fit giai doan 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": true, "perturbation": "lowercase", "question": "xu huong doanh thu hkt giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": true, "perturbation": "lowercase", "question": "gmx dt thuần q4/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": true, "perturbation": "lowercase", "question": "thg dt thuần q3/2025 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": true, "perturbation": "lowercase", "question": "vgp doanh thu q2/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": true, "perturbation": "lowercase", "question": "ma nao co cfo am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": true, "perturbation": "lowercase", "question": "ma nao co cfo am 3 quy lien tiep den q3/2025", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": true, "perturbation": "lowercase", "question": "ma nao co cfo am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": true, "perturbation": "lowercase", "question": "trung vi roe nganh hóa chất quy 3 2023", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": false, "perturbation": "lowercase", "question": "trung vi biên lợi nhuận ròng nganh đồ dùng cá nhân và đồ gia dụng quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": true, "perturbation": "lowercase", "question": "trung vi roe nganh xây dựng và vật liệu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": true, "perturbation": "lowercase", "question": "lcd ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": true, "perturbation": "lowercase", "question": "thb ky nao co doanh thu thuần lon nhat", "question_id": "balanced1_core_7986044c8513"}
+{"changed": true, "perturbation": "lowercase", "question": "ast ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": true, "perturbation": "lowercase", "question": "tỷ lệ nợ trên tổng tài sản vjc so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": true, "perturbation": "lowercase", "question": "roa inc so voi nganh quy 1/2025", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": true, "perturbation": "lowercase", "question": "nợ/tổng tài sản ttf so voi nganh quy 1/2025", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so doanh nghiep nganh xây dựng và vật liệu", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so doanh nghiep nganh hóa chất", "question_id": "balanced1_core_a71902910fac"}
+{"changed": false, "perturbation": "lowercase", "question": "dem so doanh nghiep nganh công nghệ", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": false, "perturbation": "lowercase", "question": "xem giup minh bao cao", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": false, "perturbation": "lowercase", "question": "phan tich giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": false, "perturbation": "lowercase", "question": "cho xin du lieu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu tta nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": true, "perturbation": "lowercase", "question": "von chu so huu sgt nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": true, "perturbation": "lowercase", "question": "cfo cua sbg q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": true, "perturbation": "lowercase", "question": "nen mua hay ban qst", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": true, "perturbation": "lowercase", "question": "co tuc sfg nam nay bao nhieu", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": true, "perturbation": "lowercase", "question": "khoi ngoai mua rong clw khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2024, liệt kê mã có doanh thu > 1000 tỷ và (lnst < 0 hoặc cfo < 0). trả cả ba chỉ tiêu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "lowercase", "question": "trong quý 2/2024, chỉ giữ doanh nghiệp dt trên 1200 tỷ, đồng thời ít nhất một trong lnst hay cfo âm; cho xem dt, lnst, cfo.", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc quý 3/2024: (lnst âm hoặc dòng tiền kinh doanh âm) và doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần doanh thu, lnst, cfo của các mã quý 4/2024 thỏa doanh thu > 1600 tỷ và (cfo < 0 hoặc lnst < 0).", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "lowercase", "question": "ở quý 1/2025, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu lnst, cfo âm. xuất đủ ba cột.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "lowercase", "question": "đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở quý 3/2025, sau đó giữ lnst âm hoặc cfo âm; trả đủ số liệu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2024: liệt kê doanh nghiệp, bỏ những mã có lnst âm hoặc cfo âm; không nhận giá trị thiếu. trả lnst và cfo.", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "lowercase", "question": "lấy công ty quý 2/2024 có cả lnst và cfo không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. hiện hai số đó.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "lowercase", "question": "trong quý 3/2024, loại công ty lỗ hoặc tiền kinh doanh âm. chỉ giữ số liệu đầy đủ và trả lnst, cfo.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình không muốn mã lnst < 0 hay cfo < 0 ở quý 4/2024; phải có đủ cả hai, hiển thị lnst và cfo.", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2025 công ty nào đồng thời lnst >= 0 và cfo >= 0? trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "lowercase", "question": "danh sách quý 3/2025: không lỗ, không âm cfo, không thiếu lnst/cfo; cho xem cả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và lnst không dương? trả doanh thu và lnst theo tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "lowercase", "question": "tìm doanh nghiệp quý 2/2024 dt >= 1200000 triệu, lnst <= 0; nhớ giữ bằng ngưỡng, trả dt và lnst đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu quý 3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không bỏ trường hợp hòa vốn: ở quý 4/2024, lấy lnst <= 0 và dt tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mình dùng triệu: dt không thấp hơn 1800000 triệu ở quý 1/2025, còn lnst không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc quý 3/2025: doanh thu >= 2000000 triệu đồng và lnst <= 0 tỷ; xuất mã, doanh thu tỷ, lnst tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "lowercase", "question": "top 3 doanh nghiệp doanh thu cao nhất quý 1/2024 trong số công ty cfo âm, loại trừ hsg. trả doanh thu và cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "lowercase", "question": "ở quý 2/2024, bỏ vnm trước, lọc cfo < 0 rồi chọn 3 mã dt lớn nhất; hòa dt xếp ticker tăng. trả dt và cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "lowercase", "question": "cho 3 công ty dẫn đầu doanh thu quý 3/2024 nhưng phải âm tiền kinh doanh, không tính fpt; hiển thị cả dt, cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không tính nkg: xếp 3 công ty doanh thu lớn nhất quý 4/2024 sau khi chỉ giữ cfo âm; trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc cfo âm trong quý 1/2025, bỏ mã msn, rồi lấy tối đa 3 doanh nghiệp dt cao nhất; hiện dt và cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "lowercase", "question": "danh sách dt cao nhất quý 3/2025 cần đúng tối đa 3 mã thỏa cfo âm; hpg bị loại trước xếp hạng. trả dt, cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "lowercase", "question": "cho bảng doanh thu, lnst và cfo của hpg trong quý 1/2024, mỗi chỉ tiêu một cột.", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "lowercase", "question": "hsg quý 2/2024: cần cùng lúc dt thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "lowercase", "question": "mình xem vnm kỳ quý 3/2024, đừng chỉ lấy doanh thu: thêm lnst và cfo vào cùng hàng.", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "lowercase", "question": "đối chiếu ba số của fpt tại quý 4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2025, nkg bán được bao nhiêu, lãi sau thuế bao nhiêu và cfo bao nhiêu? trả ba chỉ tiêu trong bảng.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "lowercase", "question": "tra msn quý 3/2025 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "lowercase", "question": "công ty nào quý 1/2024 lnst > 0 nhưng cfo < lnst? hiện lnst và cfo.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 2/2024: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính lnst của nó; trả cả hai số.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "lowercase", "question": "so từng dòng quý 3/2024: net_income > 0 và cfo < net_income. cho mã cùng hai giá trị.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không so cfo với 0: ở quý 4/2024, chỉ lấy lnst dương và cfo nhỏ hơn lnst, xuất lnst, cfo.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "lowercase", "question": "liệt kê mã quý 1/2025 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng lnst. trả lnst, cfo.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "lowercase", "question": "ở quý 3/2025 tìm mã 0 < lnst và cfo < lnst; cho đủ hai số để kiểm tra.", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu hpg quý 1/2024 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "lowercase", "question": "tính tăng trưởng dt của hsg tại quý 2/2024 so quý ngay trước đó (%).", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "lowercase", "question": "vnm, kỳ quý 3/2024: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần % tăng doanh thu quý kề trước của fpt ở quý 4/2024, không dùng tăng cùng kỳ năm trước.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "lowercase", "question": "lấy dt nkg quý 1/2025 chia dt quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "lowercase", "question": "% biến động doanh thu msn giữa quý 3/2025 và quý ngay trước đó là bao nhiêu? mẫu số phải dương.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "lowercase", "question": "theo từng năm 2023 đến 2024, liệt kê doanh thu và lnst hpg; không dùng bảng theo quý.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "lowercase", "question": "xu hướng doanh thu cùng lợi nhuận sau thuế của hsg theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "lowercase", "question": "cần mỗi năm một hàng cho vnm, 2023–2024, gồm dt và lnst từ bảng bctc năm.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "lowercase", "question": "đừng gộp cả giai đoạn: fpt từng năm 2023 tới 2024 có doanh thu, lnst bao nhiêu?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "lowercase", "question": "bảng năm của nkg từ 2023 đến 2025: cột năm, dt, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "lowercase", "question": "so diễn biến hai số doanh thu và lnst msn qua từng năm 2023–2025. không thay lnst bằng net_margin.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "lowercase", "question": "mã nào lỗ đủ 3 quý liên tiếp kết thúc tại quý 1/2024, loại trừ hsg?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "lowercase", "question": "không tính vnm, tìm công ty lnst âm cả ba quý liền nhau, quý cuối là quý 2/2024.", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc công ty lỗ 3 quý liên tiếp đến hết quý 3/2024, bỏ fpt; thiếu một quý thì không nhận.", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 4/2024 là quý kết thúc: lấy mã có đủ 3 lnst quý liên tiếp đều < 0, ngoại trừ nkg.", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần công ty âm lnst trọn 3 quý ngay trước và gồm quý 1/2025; danh sách không có msn.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "lowercase", "question": "lỗ cả quý 3/2025 và hai quý kề trước: có những doanh nghiệp nào, không tính hpg?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "lowercase", "question": "trung vị roe ngành thép tại quý 1/2024 là bao nhiêu? bỏ giá trị thiếu, không lấy bình quân.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "lowercase", "question": "ở quý 2/2024, roe chính giữa (median) của nhóm subindustry thép là bao nhiêu?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần median roe các công ty ngành thép quý 3/2024, mỗi công ty trọng số như nhau, bỏ nan.", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "lowercase", "question": "tính roe trung vị, không phải trung bình, cho các công ty thép kỳ quý 4/2024.", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 1/2025: lấy phân vị 50% của roe trong subindustry thép, bỏ số liệu thiếu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "lowercase", "question": "báo một số: trung vị roe toàn bộ doanh nghiệp thuộc phân ngành thép tại quý 3/2025.", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "typo", "question": "DIH Q1 2025 doanh thu thuần bao niheu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": true, "perturbation": "typo", "question": "HU1 Q2 2023 LNST bao nheiu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": true, "perturbation": "typo", "question": "KBC Q1 2022 dòng tiền từ hoạt động kinh donah bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": true, "perturbation": "typo", "question": "bêin lãi ròng PEN quy 1 nam 2022", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": false, "perturbation": "typo", "question": "nợ/tổng tài sản TTC quy 4 nam 2023", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": true, "perturbation": "typo", "question": "biên lãi rnòg TDT quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": true, "perturbation": "typo", "question": "tnog DT thuần nam 2023 cua MAC", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": true, "perturbation": "typo", "question": "tong dòng tiền knih doanh nam 2024 cua DHT", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": true, "perturbation": "typo", "question": "tnog DT thuần nam 2025 cua NVL", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": true, "perturbation": "typo", "question": "TMX hien tai co vốn chủ sở hữu la bao nheiu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": true, "perturbation": "typo", "question": "POT hien tai co lãi rnòg la bao nhieu", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": true, "perturbation": "typo", "question": "VIT hien tai co VCSH la bao niheu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": true, "perturbation": "typo", "question": "tnổg tài sản HVT vs PLC Q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": false, "perturbation": "typo", "question": "CFO LCD vs VNM Q1/2024", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": true, "perturbation": "typo", "question": "tnổg tài sản MSN vs VHM Q2/2022", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": true, "perturbation": "typo", "question": "xep hnag 3 ma co DT thuần cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": true, "perturbation": "typo", "question": "xep hang 5 ma co VSCH cao nhat q1 2023", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": true, "perturbation": "typo", "question": "xep hang 3 ma co doanh thu thuần cao naht q3 2024", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": true, "perturbation": "typo", "question": "nganh hnàg hóa và dịch vụ công nghiệp: 5 ma co biên lãi ròng lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": true, "perturbation": "typo", "question": "nagnh công nghệ: 5 ma co DT thuần lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": true, "perturbation": "typo", "question": "nganh tài nguyên: 3 ma co bêin lợi nhuận ròng lon nhat quy 4/2025", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": true, "perturbation": "typo", "question": "cong ty nao ngnah thép co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": true, "perturbation": "typo", "question": "cong ty nao ngnah xây dựng và vật liệu co von chu so huu am quy 3 2022", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": true, "perturbation": "typo", "question": "cong ty nao nganh hóa cấht co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": true, "perturbation": "typo", "question": "nhung ma co ROE tren 8% trnog quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": true, "perturbation": "typo", "question": "nhung ma co ROE tern 8% trong quy 2 nam 2025", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": true, "perturbation": "typo", "question": "nhnug ma co ROE tren 5% trong quy 4 nam 2024", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": true, "perturbation": "typo", "question": "dem so cnog ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": true, "perturbation": "typo", "question": "dem so cnog ty co ty le no tren 70% quy 1 2024", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": true, "perturbation": "typo", "question": "dem so cnog ty co ty le no tren 70% quy 3 2023", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": true, "perturbation": "typo", "question": "xu hunog DT thuần UIC giai doan 2022-2023", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": true, "perturbation": "typo", "question": "xu huong biên lợi nhuận ròng FIT giai daon 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": true, "perturbation": "typo", "question": "xu hunog doanh thu HKT giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": true, "perturbation": "typo", "question": "GMX DT thuần Q4/2023 so voi cung ky tang bao niheu phan tram", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": true, "perturbation": "typo", "question": "THG DT thuần Q3/2025 so voi cung ky tang bao niheu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": true, "perturbation": "typo", "question": "VGP doanh thu Q2/2023 so voi cnug ky tang bao nhieu phan tram", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": true, "perturbation": "typo", "question": "ma nao co CFO am 2 quy lien teip den q2/2023", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": true, "perturbation": "typo", "question": "ma nao co CFO am 3 quy lein tiep den q3/2025", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": true, "perturbation": "typo", "question": "ma nao co CFO am 2 quy lein tiep den q2/2023", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": true, "perturbation": "typo", "question": "trung vi ROE ngnah hóa chất quy 3 2023", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": true, "perturbation": "typo", "question": "trung vi bêin lợi nhuận ròng nganh đồ dùng cá nhân và đồ gia dụng quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": true, "perturbation": "typo", "question": "trung vi ROE nganh xây dnựg và vật liệu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": true, "perturbation": "typo", "question": "LCD ky nao co dòng tiền kinh doanh lon naht", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": true, "perturbation": "typo", "question": "THB ky nao co donah thu thuần lon nhat", "question_id": "balanced1_core_7986044c8513"}
+{"changed": true, "perturbation": "typo", "question": "AST ky nao co dòng tềin kinh doanh lon nhat", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": true, "perturbation": "typo", "question": "tỷ lệ nợ têrn tổng tài sản VJC so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": true, "perturbation": "typo", "question": "ROA INC so voi nagnh quy 1/2025", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": true, "perturbation": "typo", "question": "nợ/tổng tài sản TTF so voi ngnah quy 1/2025", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": true, "perturbation": "typo", "question": "dem so donah nghiep nganh xây dựng và vật liệu", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": true, "perturbation": "typo", "question": "dem so donah nghiep nganh hóa chất", "question_id": "balanced1_core_a71902910fac"}
+{"changed": true, "perturbation": "typo", "question": "dem so doanh nghiep nganh công nhgệ", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": true, "perturbation": "typo", "question": "xem giup mnih bao cao", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": true, "perturbation": "typo", "question": "phan tcih giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": true, "perturbation": "typo", "question": "cho xin du leiu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": true, "perturbation": "typo", "question": "daonh thu TTA nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": false, "perturbation": "typo", "question": "von chu so huu SGT nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": false, "perturbation": "typo", "question": "cfo cua SBG q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": false, "perturbation": "typo", "question": "nen mua hay ban QST", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": true, "perturbation": "typo", "question": "co tuc SFG nam nay bao niheu", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": true, "perturbation": "typo", "question": "khoi ngoai mua rnog CLW khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2024, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hặoc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "typo", "question": "Trong quý 2/2024, chỉ giữ doanh nghiệp DT têrn 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "typo", "question": "Lọc quý 3/2024: (LNST âm HOẶC dòng tiền kinh donah âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần doanh thu, LNST, CFO của các mã quý 4/2024 thỏa donah thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "typo", "question": "Ở quý 1/2025, lấy cnôg ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "typo", "question": "Đnừg lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở quý 3/2025, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2024: liệt kê donah nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "typo", "question": "Lấy công ty quý 2/2024 có cả LNST và CFO kôhng âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "typo", "question": "Torng quý 3/2024, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình không muốn mã LSNT < 0 hay CFO < 0 ở quý 4/2024; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2025 cnôg ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "typo", "question": "Danh sách quý 3/2025: không lỗ, không âm CFO, không tihếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LSNT theo tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "typo", "question": "Tìm doanh nghiệp quý 2/2024 DT >= 1200000 triệu, LSNT <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "typo", "question": "Doanh thu quý 3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau tuhế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "typo", "question": "Không bỏ trờưng hợp hòa vốn: ở quý 4/2024, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "typo", "question": "Mình dnùg triệu: DT không thấp hơn 1800000 triệu ở quý 1/2025, còn LNST không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "typo", "question": "Lọc quý 3/2025: doanh thu >= 2000000 triệu đnồg VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "typo", "question": "Top 3 donah nghiệp doanh thu cao nhất quý 1/2024 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "typo", "question": "Ở quý 2/2024, bỏ VNM trước, lọc CFO < 0 rồi cọhn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "typo", "question": "Cho 3 công ty dẫn đầu doanh thu quý 3/2024 nhưng phải âm tiền knih doanh, không tính FPT; hiển thị cả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "typo", "question": "Kôhng tính NKG: xếp 3 công ty doanh thu lớn nhất quý 4/2024 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "typo", "question": "Lọc CFO âm trong quý 1/2025, bỏ mã MSN, rồi lấy tối đa 3 donah nghiệp DT cao nhất; hiện DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "typo", "question": "Danh sách DT cao nhất quý 3/2025 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại tưrớc xếp hạng. Trả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "typo", "question": "Cho bảng doanh thu, LNST và CFO của HPG trnog quý 1/2024, mỗi chỉ tiêu một cột.", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "typo", "question": "HSG quý 2/2024: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền knih doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "typo", "question": "Mình xem VNM kỳ quý 3/2024, đừng chỉ lấy doanh thu: thêm LSNT và CFO vào cùng hàng.", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "typo", "question": "Đối chiếu ba số của FPT tại quý 4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt đnộg kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2025, NKG bán đợưc bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "typo", "question": "Tra MSN quý 3/2025 với đủ cột revenue, net_income, cfo, không thay lợi nhậun bằng biên lợi nhuận.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "typo", "question": "Công ty nào quý 1/2024 LNST > 0 nhnưg CFO < LNST? Hiện LNST và CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "typo", "question": "quý 2/2024: lấy doanh ngihệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "typo", "question": "So tnừg dòng quý 3/2024: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "typo", "question": "Không so CFO với 0: ở quý 4/2024, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xấut LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "typo", "question": "Liệt kê mã quý 1/2025 có lợi nhuận sau thuế dơưng nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "typo", "question": "Ở quý 3/2025 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kểim tra.", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "typo", "question": "Doanh thu HPG quý 1/2024 tăng bao nhiêu % so với quý lềin trước, không phải cùng kỳ?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "typo", "question": "Tính tăng tưrởng DT của HSG tại quý 2/2024 so quý ngay trước đó (%).", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "typo", "question": "VNM, kỳ quý 3/2024: donah thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần % tăng daonh thu quý kề trước của FPT ở quý 4/2024, không dùng tăng cùng kỳ năm trước.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "typo", "question": "Lấy DT NKG quý 1/2025 ciha DT quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "typo", "question": "% biến động donah thu MSN giữa quý 3/2025 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "typo", "question": "Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bnảg theo quý.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "typo", "question": "Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG teho năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "typo", "question": "Cần mỗi năm một hnàg cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "typo", "question": "Đừng gộp cả giai đoạn: FPT tnừg năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "typo", "question": "Bnảg năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "typo", "question": "So diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LSNT bằng net_margin.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "typo", "question": "Mã nào lỗ đủ 3 quý lêin tiếp kết thúc tại quý 1/2024, loại trừ HSG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "typo", "question": "Khnôg tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là quý 2/2024.", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "typo", "question": "Lọc công ty lỗ 3 quý liên tiếp đến hết quý 3/2024, bỏ FPT; thiếu một quý thì khnôg nhận.", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "typo", "question": "quý 4/2024 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, nogại trừ NKG.", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "typo", "question": "Mnìh cần công ty âm LNST trọn 3 quý ngay trước và gồm quý 1/2025; danh sách không có MSN.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "typo", "question": "Lỗ cả quý 3/2025 và hai quý kề trước: có nữhng doanh nghiệp nào, không tính HPG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "typo", "question": "Trung vị ROE ngành thép tại quý 1/2024 là bao nhiêu? Bỏ giá trị thiếu, không lấy bnìh quân.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "typo", "question": "Ở quý 2/2024, ROE chính giữa (median) của nóhm subindustry Thép là bao nhiêu?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần median ROE các công ty ngnàh thép quý 3/2024, mỗi công ty trọng số như nhau, bỏ NaN.", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "typo", "question": "Tính ROE trung vị, không pảhi trung bình, cho các công ty thép kỳ quý 4/2024.", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "typo", "question": "quý 1/2025: lấy phân vị 50% của ROE trong subinudstry Thép, bỏ số liệu thiếu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "typo", "question": "Báo một số: trung vị ROE toàn bộ doanh nghệip thuộc phân ngành Thép tại quý 3/2025.", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "filler", "question": "DIH Q1 2025 doanh thu thuần bao nhieu ạ", "question_id": "balanced1_core_7028dee65658"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết HU1 Q2 2023 LNST bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi KBC Q1 2022 dòng tiền từ hoạt động kinh doanh bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": true, "perturbation": "filler", "question": "biên lãi ròng PEN quy 1 nam 2022 ạ", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": true, "perturbation": "filler", "question": "nợ/tổng tài sản TTC quy 4 nam 2023 ạ", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết biên lãi ròng TDT quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, tong DT thuần nam 2023 cua MAC với", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tong dòng tiền kinh doanh nam 2024 cua DHT", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": true, "perturbation": "filler", "question": "tong DT thuần nam 2025 cua NVL ạ", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": true, "perturbation": "filler", "question": "TMX hien tai co vốn chủ sở hữu la bao nhieu ạ", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, POT hien tai co lãi ròng la bao nhieu với", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết VIT hien tai co VCSH la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi tổng tài sản HVT vs PLC Q2/2022 nhé", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi CFO LCD vs VNM Q1/2024 nhé", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, tổng tài sản MSN vs VHM Q2/2022 với", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": true, "perturbation": "filler", "question": "xep hang 3 ma co DT thuần cao nhat q3 2024 ạ", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, xep hang 5 ma co VCSH cao nhat q1 2023 với", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi xep hang 3 ma co doanh thu thuần cao nhat q3 2024 nhé", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi nganh hàng hóa và dịch vụ công nghiệp: 5 ma co biên lãi ròng lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết nganh công nghệ: 5 ma co DT thuần lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": true, "perturbation": "filler", "question": "nganh tài nguyên: 3 ma co biên lợi nhuận ròng lon nhat quy 4/2025 ạ", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, cong ty nao nganh thép co von chu so huu am quy 1 2022 với", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi cong ty nao nganh xây dựng và vật liệu co von chu so huu am quy 3 2022 nhé", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết cong ty nao nganh hóa chất co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết nhung ma co ROE tren 8% trong quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi nhung ma co ROE tren 8% trong quy 2 nam 2025 nhé", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi nhung ma co ROE tren 5% trong quy 4 nam 2024 nhé", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi dem so cong ty co ty le no tren 80% quy 3 2023 nhé", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi dem so cong ty co ty le no tren 70% quy 1 2024 nhé", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi dem so cong ty co ty le no tren 70% quy 3 2023 nhé", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, xu huong DT thuần UIC giai doan 2022-2023 với", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": true, "perturbation": "filler", "question": "xu huong biên lợi nhuận ròng FIT giai doan 2023-2024 ạ", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi xu huong doanh thu HKT giai doan 2023-2024 nhé", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, GMX DT thuần Q4/2023 so voi cung ky tang bao nhieu phan tram với", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi THG DT thuần Q3/2025 so voi cung ky tang bao nhieu phan tram nhé", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi VGP doanh thu Q2/2023 so voi cung ky tang bao nhieu phan tram nhé", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": true, "perturbation": "filler", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023 ạ", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi ma nao co CFO am 3 quy lien tiep den q3/2025 nhé", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi ma nao co CFO am 2 quy lien tiep den q2/2023 nhé", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": true, "perturbation": "filler", "question": "trung vi ROE nganh hóa chất quy 3 2023 ạ", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi trung vi biên lợi nhuận ròng nganh đồ dùng cá nhân và đồ gia dụng quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, trung vi ROE nganh xây dựng và vật liệu quy 1 2023 với", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi LCD ky nao co dòng tiền kinh doanh lon nhat nhé", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": true, "perturbation": "filler", "question": "THB ky nao co doanh thu thuần lon nhat ạ", "question_id": "balanced1_core_7986044c8513"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, AST ky nao co dòng tiền kinh doanh lon nhat với", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tỷ lệ nợ trên tổng tài sản VJC so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, ROA INC so voi nganh quy 1/2025 với", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, nợ/tổng tài sản TTF so voi nganh quy 1/2025 với", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": true, "perturbation": "filler", "question": "dem so doanh nghiep nganh xây dựng và vật liệu ạ", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết dem so doanh nghiep nganh hóa chất", "question_id": "balanced1_core_a71902910fac"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết dem so doanh nghiep nganh công nghệ", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, xem giup minh bao cao với", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi phan tich giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi cho xin du lieu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết doanh thu TTA nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết von chu so huu SGT nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết cfo cua SBG q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết nen mua hay ban QST", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, co tuc SFG nam nay bao nhieu với", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi khoi ngoai mua rong CLW khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, quý 1/2024, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu. với", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "filler", "question": "Trong quý 2/2024, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO. ạ", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lọc quý 3/2024: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số. nhé", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi mình cần doanh thu, LNST, CFO của các mã quý 4/2024 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0). nhé", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi ở quý 1/2025, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở quý 3/2025, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, quý 1/2024: liệt kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO. với", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lấy công ty quý 2/2024 có cả LNST và CFO không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó. nhé", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "filler", "question": "Trong quý 3/2024, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO. ạ", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi mình không muốn mã LNST < 0 hay CFO < 0 ở quý 4/2024; phải có đủ cả hai, hiển thị LNST và CFO. nhé", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi quý 1/2025 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "filler", "question": "Danh sách quý 3/2025: không lỗ, không âm CFO, không thiếu LNST/CFO; cho xem cả hai chỉ tiêu. ạ", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi quý 1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LNST theo tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tìm doanh nghiệp quý 2/2024 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết doanh thu quý 3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi không bỏ trường hợp hòa vốn: ở quý 4/2024, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ. nhé", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "filler", "question": "Mình dùng triệu: DT không thấp hơn 1800000 triệu ở quý 1/2025, còn LNST không vượt 0; bảng kết quả đổi về tỷ. ạ", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "filler", "question": "Lọc quý 3/2025: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ. ạ", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết top 3 doanh nghiệp doanh thu cao nhất quý 1/2024 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, ở quý 2/2024, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO. với", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, cho 3 công ty dẫn đầu doanh thu quý 3/2024 nhưng phải âm tiền kinh doanh, không tính FPT; hiển thị cả DT, CFO. với", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "filler", "question": "Không tính NKG: xếp 3 công ty doanh thu lớn nhất quý 4/2024 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu. ạ", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lọc CFO âm trong quý 1/2025, bỏ mã MSN, rồi lấy tối đa 3 doanh nghiệp DT cao nhất; hiện DT và CFO. nhé", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi danh sách DT cao nhất quý 3/2025 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi cho bảng doanh thu, LNST và CFO của HPG trong quý 1/2024, mỗi chỉ tiêu một cột. nhé", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "filler", "question": "HSG quý 2/2024: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh. ạ", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi mình xem VNM kỳ quý 3/2024, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng. nhé", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, đối chiếu ba số của FPT tại quý 4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh. với", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết quý 1/2025, NKG bán được bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "filler", "question": "Tra MSN quý 3/2025 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận. ạ", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi công ty nào quý 1/2024 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi quý 2/2024: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số. nhé", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết so từng dòng quý 3/2024: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi không so CFO với 0: ở quý 4/2024, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi liệt kê mã quý 1/2025 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO. nhé", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi ở quý 3/2025 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra. nhé", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết doanh thu HPG quý 1/2024 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, tính tăng trưởng DT của HSG tại quý 2/2024 so quý ngay trước đó (%). với", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi vNM, kỳ quý 3/2024: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi mình cần % tăng doanh thu quý kề trước của FPT ở quý 4/2024, không dùng tăng cùng kỳ năm trước. nhé", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "filler", "question": "Lấy DT NKG quý 1/2025 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %. ạ", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết % biến động doanh thu MSN giữa quý 3/2025 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bảng theo quý.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết đừng gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng. với", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, so diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin. với", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, mã nào lỗ đủ 3 quý liên tiếp kết thúc tại quý 1/2024, loại trừ HSG với?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "filler", "question": "Không tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là quý 2/2024. ạ", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, lọc công ty lỗ 3 quý liên tiếp đến hết quý 3/2024, bỏ FPT; thiếu một quý thì không nhận. với", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "filler", "question": "quý 4/2024 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG. ạ", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết mình cần công ty âm LNST trọn 3 quý ngay trước và gồm quý 1/2025; danh sách không có MSN.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi lỗ cả quý 3/2025 và hai quý kề trước: có những doanh nghiệp nào, không tính HPG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi trung vị ROE ngành thép tại quý 1/2024 là bao nhiêu? Bỏ giá trị thiếu, không lấy bình quân.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, ở quý 2/2024, ROE chính giữa (median) của nhóm subindustry Thép là bao nhiêu với?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "filler", "question": "Mình cần median ROE các công ty ngành thép quý 3/2024, mỗi công ty trọng số như nhau, bỏ NaN. ạ", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "filler", "question": "Tính ROE trung vị, không phải trung bình, cho các công ty thép kỳ quý 4/2024. ạ", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "filler", "question": "quý 1/2025: lấy phân vị 50% của ROE trong subindustry Thép, bỏ số liệu thiếu. ạ", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "filler", "question": "Báo một số: trung vị ROE toàn bộ doanh nghiệp thuộc phân ngành Thép tại quý 3/2025. ạ", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": false, "perturbation": "teencode", "question": "DIH Q1 2025 doanh thu thuần bao nhieu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": false, "perturbation": "teencode", "question": "HU1 Q2 2023 LNST bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": false, "perturbation": "teencode", "question": "KBC Q1 2022 dòng tiền từ hoạt động kinh doanh bao nhieu", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": false, "perturbation": "teencode", "question": "biên lãi ròng PEN quy 1 nam 2022", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": false, "perturbation": "teencode", "question": "nợ/tổng tài sản TTC quy 4 nam 2023", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": false, "perturbation": "teencode", "question": "biên lãi ròng TDT quy 4 nam 2024", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": false, "perturbation": "teencode", "question": "tong DT thuần nam 2023 cua MAC", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": false, "perturbation": "teencode", "question": "tong dòng tiền kinh doanh nam 2024 cua DHT", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": false, "perturbation": "teencode", "question": "tong DT thuần nam 2025 cua NVL", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": false, "perturbation": "teencode", "question": "TMX hien tai co vốn chủ sở hữu la bao nhieu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": false, "perturbation": "teencode", "question": "POT hien tai co lãi ròng la bao nhieu", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": false, "perturbation": "teencode", "question": "VIT hien tai co VCSH la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": false, "perturbation": "teencode", "question": "tổng tài sản HVT vs PLC Q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": false, "perturbation": "teencode", "question": "CFO LCD vs VNM Q1/2024", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": false, "perturbation": "teencode", "question": "tổng tài sản MSN vs VHM Q2/2022", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": false, "perturbation": "teencode", "question": "xep hang 3 ma co DT thuần cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": false, "perturbation": "teencode", "question": "xep hang 5 ma co VCSH cao nhat q1 2023", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": false, "perturbation": "teencode", "question": "xep hang 3 ma co doanh thu thuần cao nhat q3 2024", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": false, "perturbation": "teencode", "question": "nganh hàng hóa và dịch vụ công nghiệp: 5 ma co biên lãi ròng lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": false, "perturbation": "teencode", "question": "nganh công nghệ: 5 ma co DT thuần lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": false, "perturbation": "teencode", "question": "nganh tài nguyên: 3 ma co biên lợi nhuận ròng lon nhat quy 4/2025", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": false, "perturbation": "teencode", "question": "cong ty nao nganh thép co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": false, "perturbation": "teencode", "question": "cong ty nao nganh xây dựng và vật liệu co von chu so huu am quy 3 2022", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": false, "perturbation": "teencode", "question": "cong ty nao nganh hóa chất co von chu so huu am quy 1 2025", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": true, "perturbation": "teencode", "question": "nhung ma co ROE tren 8% trg quy 1 nam 2023", "question_id": "balanced1_core_bc1371824638"}
+{"changed": true, "perturbation": "teencode", "question": "nhung ma co ROE tren 8% trg quy 2 nam 2025", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": true, "perturbation": "teencode", "question": "nhung ma co ROE tren 5% trg quy 4 nam 2024", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": false, "perturbation": "teencode", "question": "dem so cong ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": false, "perturbation": "teencode", "question": "dem so cong ty co ty le no tren 70% quy 1 2024", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": false, "perturbation": "teencode", "question": "dem so cong ty co ty le no tren 70% quy 3 2023", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": false, "perturbation": "teencode", "question": "xu huong DT thuần UIC giai doan 2022-2023", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": false, "perturbation": "teencode", "question": "xu huong biên lợi nhuận ròng FIT giai doan 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": false, "perturbation": "teencode", "question": "xu huong doanh thu HKT giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": false, "perturbation": "teencode", "question": "GMX DT thuần Q4/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": false, "perturbation": "teencode", "question": "THG DT thuần Q3/2025 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": false, "perturbation": "teencode", "question": "VGP doanh thu Q2/2023 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": false, "perturbation": "teencode", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": false, "perturbation": "teencode", "question": "ma nao co CFO am 3 quy lien tiep den q3/2025", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": false, "perturbation": "teencode", "question": "ma nao co CFO am 2 quy lien tiep den q2/2023", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": false, "perturbation": "teencode", "question": "trung vi ROE nganh hóa chất quy 3 2023", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": false, "perturbation": "teencode", "question": "trung vi biên lợi nhuận ròng nganh đồ dùng cá nhân và đồ gia dụng quy 1 2022", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": false, "perturbation": "teencode", "question": "trung vi ROE nganh xây dựng và vật liệu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": false, "perturbation": "teencode", "question": "LCD ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": false, "perturbation": "teencode", "question": "THB ky nao co doanh thu thuần lon nhat", "question_id": "balanced1_core_7986044c8513"}
+{"changed": false, "perturbation": "teencode", "question": "AST ky nao co dòng tiền kinh doanh lon nhat", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": false, "perturbation": "teencode", "question": "tỷ lệ nợ trên tổng tài sản VJC so voi nganh quy 4/2024", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": false, "perturbation": "teencode", "question": "ROA INC so voi nganh quy 1/2025", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": false, "perturbation": "teencode", "question": "nợ/tổng tài sản TTF so voi nganh quy 1/2025", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": false, "perturbation": "teencode", "question": "dem so doanh nghiep nganh xây dựng và vật liệu", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": false, "perturbation": "teencode", "question": "dem so doanh nghiep nganh hóa chất", "question_id": "balanced1_core_a71902910fac"}
+{"changed": false, "perturbation": "teencode", "question": "dem so doanh nghiep nganh công nghệ", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": false, "perturbation": "teencode", "question": "xem giup minh bao cao", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": false, "perturbation": "teencode", "question": "phan tich giup toi", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": false, "perturbation": "teencode", "question": "cho xin du lieu tai chinh", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": false, "perturbation": "teencode", "question": "doanh thu TTA nam 2025", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": false, "perturbation": "teencode", "question": "von chu so huu SGT nam 2017", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": false, "perturbation": "teencode", "question": "cfo cua SBG q3/2023", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": false, "perturbation": "teencode", "question": "nen mua hay ban QST", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": false, "perturbation": "teencode", "question": "co tuc SFG nam nay bao nhieu", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": false, "perturbation": "teencode", "question": "khoi ngoai mua rong CLW khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2024, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "teencode", "question": "trg q2/2024, chỉ giữ dn DT trên 1200 tỷ, đồng thời ít nhất một trg LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc q3/2024: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần doanh thu, LNST, CFO của các mã q4/2024 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "teencode", "question": "Ở q1/2025, lấy cty doanh thu trên 1800 tỷ, kèm điều kiện một trg hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "teencode", "question": "Đừng lấy tất cả cty lỗ: chỉ xét doanh thu > 2000 tỷ ở q3/2025, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2024: liệt kê dn, bỏ nhg mã có LNST âm hoặc CFO âm; ko nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "teencode", "question": "Lấy cty q2/2024 có cả LNST và CFO ko âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "teencode", "question": "trg q3/2024, loại cty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "teencode", "question": "Mình ko muốn mã LNST < 0 hay CFO < 0 ở q4/2024; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2025 cty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "teencode", "question": "Danh sách q3/2025: ko lỗ, ko âm CFO, ko thiếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2024, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST ko dương? Trả doanh thu và LNST theo tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "teencode", "question": "Tìm dn q2/2024 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu q3/2024 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko bỏ trường hợp hòa vốn: ở q4/2024, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "teencode", "question": "Mình dùng triệu: DT ko thấp hơn 1800000 triệu ở q1/2025, còn LNST ko vượt 0; bảng kết quả đổi về tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc q3/2025: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "teencode", "question": "Top 3 dn doanh thu cao nhất q1/2024 trg số cty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "teencode", "question": "Ở q2/2024, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "teencode", "question": "Cho 3 cty dẫn đầu doanh thu q3/2024 nhưng phải âm tiền kinh doanh, ko tính FPT; hiển thị cả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko tính NKG: xếp 3 cty doanh thu lớn nhất q4/2024 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc CFO âm trg q1/2025, bỏ mã MSN, rồi lấy tối đa 3 dn DT cao nhất; hiện DT và CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "teencode", "question": "Danh sách DT cao nhất q3/2025 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "teencode", "question": "Cho bảng doanh thu, LNST và CFO của HPG trg q1/2024, mỗi chỉ tiêu một cột.", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "teencode", "question": "HSG q2/2024: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "teencode", "question": "Mình xem VNM kỳ q3/2024, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng.", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "teencode", "question": "Đối chiếu ba số của FPT tại q4/2024: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2025, NKG bán dc bn, lãi sau thuế bn và CFO bn? Trả ba chỉ tiêu trg bảng.", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "teencode", "question": "Tra MSN q3/2025 vs đủ cột revenue, net_income, cfo, ko thay lợi nhuận bằng biên lợi nhuận.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "teencode", "question": "cty nào q1/2024 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "teencode", "question": "q2/2024: lấy dn lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "teencode", "question": "So từng dòng q3/2024: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko so CFO vs 0: ở q4/2024, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "teencode", "question": "Liệt kê mã q1/2025 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "teencode", "question": "Ở q3/2025 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu HPG q1/2024 tăng bn % so vs quý liền trước, ko phải cùng kỳ?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "teencode", "question": "Tính tăng trưởng DT của HSG tại q2/2024 so quý ngay trước đó (%).", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "teencode", "question": "VNM, kỳ q3/2024: doanh thu thay đổi phần trăm thế nào so vs quý trước?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần % tăng doanh thu quý kề trước của FPT ở q4/2024, ko dùng tăng cùng kỳ năm trước.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "teencode", "question": "Lấy DT NKG q1/2025 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "teencode", "question": "% biến động doanh thu MSN giữa q3/2025 và quý ngay trước đó là bn? Mẫu số phải dương.", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "teencode", "question": "Theo từng 2023 đến 2024, liệt kê doanh thu và LNST HPG; ko dùng bảng theo quý.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": false, "perturbation": "teencode", "question": "Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": false, "perturbation": "teencode", "question": "Cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "teencode", "question": "Đừng gộp cả giai đoạn: FPT từng 2023 tới 2024 có doanh thu, LNST bn?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": false, "perturbation": "teencode", "question": "Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "teencode", "question": "So diễn biến hai số doanh thu và LNST MSN qua từng 2023–2025. ko thay LNST bằng net_margin.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "teencode", "question": "Mã nào lỗ đủ 3 quý liên tiếp kết thúc tại q1/2024, loại trừ HSG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "teencode", "question": "ko tính VNM, tìm cty LNST âm cả ba quý liền nhau, quý cuối là q2/2024.", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc cty lỗ 3 quý liên tiếp đến hết q3/2024, bỏ FPT; thiếu một quý thì ko nhận.", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "teencode", "question": "q4/2024 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG.", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần cty âm LNST trọn 3 quý ngay trước và gồm q1/2025; danh sách ko có MSN.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "teencode", "question": "Lỗ cả q3/2025 và hai quý kề trước: có nhg dn nào, ko tính HPG?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "teencode", "question": "Trung vị ROE ngành thép tại q1/2024 là bn? Bỏ giá trị thiếu, ko lấy bình quân.", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "teencode", "question": "Ở q2/2024, ROE chính giữa (median) của nhóm subindustry Thép là bn?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần median ROE các cty ngành thép q3/2024, mỗi cty trọng số như nhau, bỏ NaN.", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "teencode", "question": "Tính ROE trung vị, ko phải trung bình, cho các cty thép kỳ q4/2024.", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "teencode", "question": "q1/2025: lấy phân vị 50% của ROE trg subindustry Thép, bỏ số liệu thiếu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "teencode", "question": "Báo một số: trung vị ROE toàn bộ dn thuộc phân ngành Thép tại q3/2025.", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi dih q1 2025 doanh thu thuan bao nhieu", "question_id": "balanced1_core_7028dee65658"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet hu1 q2 2023 lnst bao nhieu", "question_id": "balanced1_core_6a5e4b63c499"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, kbc q1 2022 dong tien tu hoat dong kinh doanh bao nhieu vs", "question_id": "balanced1_core_4667cc7a18f6"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi bien lai rong pen quy 1 nam 2022 nhe", "question_id": "balanced1_core_e401f07dc899"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi no/tong tai san ttc quy 4 nam 2023 nhe", "question_id": "balanced1_core_3f2edca4347c"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, bien lai rong tdt quy 4 nam 2024 vs", "question_id": "balanced1_core_4904e6100e7b"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tong dt thuan nam 2023 cua mac", "question_id": "balanced1_core_ff90a24e555c"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi tong dong tien kinh doanh nam 2024 cua dht", "question_id": "balanced1_core_5b4f036cfd6c"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tong dt thuan nam 2025 cua nvl", "question_id": "balanced1_core_1629578d9cfd"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi tmx hien tai co von chu so huu la bao nhieu", "question_id": "balanced1_core_6bdea659030a"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi pot hien tai co lai rong la bao nhieu nhe", "question_id": "balanced1_core_55d48792e34b"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet vit hien tai co vcsh la bao nhieu", "question_id": "balanced1_core_e524a5fbd43a"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tong tai san hvt vs plc q2/2022", "question_id": "balanced1_core_eb51ed71f4d1"}
+{"changed": true, "perturbation": "chat_style", "question": "cfo lcd vs vnm q1/2024 a", "question_id": "balanced1_core_87378c2bcb24"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, tong tai san msn vs vhm q2/2022 vs", "question_id": "balanced1_core_d36f86a03d8e"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi xep hang 3 ma co dt thuan cao nhat q3 2024", "question_id": "balanced1_core_dde2ff6efffd"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi xep hang 5 ma co vcsh cao nhat q1 2023 nhe", "question_id": "balanced1_core_2e3143f56f8b"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, xep hang 3 ma co doanh thu thuan cao nhat q3 2024 vs", "question_id": "balanced1_core_ecafea77db95"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet nganh hang hoa va dich vu cong nghiep: 5 ma co bien lai rong lon nhat quy 1/2023", "question_id": "balanced1_core_ce019c32f41b"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi nganh cong nghe: 5 ma co dt thuan lon nhat quy 4/2023", "question_id": "balanced1_core_c5a772655a18"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, nganh tai nguyen: 3 ma co bien loi nhuan rong lon nhat quy 4/2025 vs", "question_id": "balanced1_core_3f995db76c28"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet cong ty nao nganh thep co von chu so huu am quy 1 2022", "question_id": "balanced1_core_786777aa9ccd"}
+{"changed": true, "perturbation": "chat_style", "question": "cong ty nao nganh xay dung va vat lieu co von chu so huu am quy 3 2022 a", "question_id": "balanced1_core_87593f2655e8"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cong ty nao nganh hoa chat co von chu so huu am quy 1 2025 vs", "question_id": "balanced1_core_c3fdcae3008d"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, nhung ma co roe tren 8% trg quy 1 nam 2023 vs", "question_id": "balanced1_core_bc1371824638"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi nhung ma co roe tren 8% trg quy 2 nam 2025 nhe", "question_id": "balanced1_core_9f87303371d6"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi nhung ma co roe tren 5% trg quy 4 nam 2024 nhe", "question_id": "balanced1_core_f37f1acf46be"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet dem so cong ty co ty le no tren 80% quy 3 2023", "question_id": "balanced1_core_65a914c3d3b1"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, dem so cong ty co ty le no tren 70% quy 1 2024 vs", "question_id": "balanced1_core_f347024a90eb"}
+{"changed": true, "perturbation": "chat_style", "question": "dem so cong ty co ty le no tren 70% quy 3 2023 a", "question_id": "balanced1_core_a7a3aed6a13c"}
+{"changed": true, "perturbation": "chat_style", "question": "xu huong dt thuan uic giai doan 2022-2023 a", "question_id": "balanced1_core_95478d5fab6a"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi xu huong bien loi nhuan rong fit giai doan 2023-2024", "question_id": "balanced1_core_d4a88e88516b"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet xu huong doanh thu hkt giai doan 2023-2024", "question_id": "balanced1_core_561e9f9d656f"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi gmx dt thuan q4/2023 so voi cung ky tang bao nhieu phan tram nhe", "question_id": "balanced1_core_954200cfdcbb"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi thg dt thuan q3/2025 so voi cung ky tang bao nhieu phan tram", "question_id": "balanced1_core_1d9436bce506"}
+{"changed": true, "perturbation": "chat_style", "question": "vgp doanh thu q2/2023 so voi cung ky tang bao nhieu phan tram a", "question_id": "balanced1_core_979bcc325fab"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi ma nao co cfo am 2 quy lien tiep den q2/2023 nhe", "question_id": "balanced1_core_80afc260f9d7"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, ma nao co cfo am 3 quy lien tiep den q3/2025 vs", "question_id": "balanced1_core_e73be9e3f0f7"}
+{"changed": true, "perturbation": "chat_style", "question": "ma nao co cfo am 2 quy lien tiep den q2/2023 a", "question_id": "balanced1_core_02dfcb39fc6c"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi trung vi roe nganh hoa chat quy 3 2023 nhe", "question_id": "balanced1_core_4e98b82e7c11"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi trung vi bien loi nhuan rong nganh do dung ca nhan va do gia dung quy 1 2022 nhe", "question_id": "balanced1_core_cddaf52a50fd"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet trung vi roe nganh xay dung va vat lieu quy 1 2023", "question_id": "balanced1_core_2337f74e7ac8"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet lcd ky nao co dong tien kinh doanh lon nhat", "question_id": "balanced1_core_a816cbcf28d6"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi thb ky nao co doanh thu thuan lon nhat nhe", "question_id": "balanced1_core_7986044c8513"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi ast ky nao co dong tien kinh doanh lon nhat nhe", "question_id": "balanced1_core_97cbd8b1d792"}
+{"changed": true, "perturbation": "chat_style", "question": "ty le no tren tong tai san vjc so voi nganh quy 4/2024 a", "question_id": "balanced1_core_795c5753a3ac"}
+{"changed": true, "perturbation": "chat_style", "question": "roa inc so voi nganh quy 1/2025 a", "question_id": "balanced1_core_2bb561f82eb3"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, no/tong tai san ttf so voi nganh quy 1/2025 vs", "question_id": "balanced1_core_3a139a267c9e"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, dem so doanh nghiep nganh xay dung va vat lieu vs", "question_id": "balanced1_core_77a8fd1c3098"}
+{"changed": true, "perturbation": "chat_style", "question": "dem so doanh nghiep nganh hoa chat a", "question_id": "balanced1_core_a71902910fac"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, dem so doanh nghiep nganh cong nghe vs", "question_id": "balanced1_core_159d839b1edf"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, xem giup minh bao cao vs", "question_id": "balanced1_core_55802c3cff5c"}
+{"changed": true, "perturbation": "chat_style", "question": "phan tich giup toi a", "question_id": "balanced1_core_1c4bc7e65785"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cho xin du lieu tai chinh vs", "question_id": "balanced1_core_b99a53e6ad53"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi doanh thu tta nam 2025 nhe", "question_id": "balanced1_core_08ffe7e77b72"}
+{"changed": true, "perturbation": "chat_style", "question": "von chu so huu sgt nam 2017 a", "question_id": "balanced1_core_54de0a2b5a2c"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi cfo cua sbg q3/2023 nhe", "question_id": "balanced1_core_4e44519f683e"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, nen mua hay ban qst vs", "question_id": "balanced1_core_6408c2fe3705"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, co tuc sfg nam nay bao nhieu vs", "question_id": "balanced1_core_37eb2e010c45"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi khoi ngoai mua rong clw khong", "question_id": "balanced1_core_f441f14828d1"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet q1/2024, liet ke ma co doanh thu > 1000 ty va (lnst < 0 hoac cfo < 0). tra ca ba chi tieu.", "question_id": "balanced1_compositional_hard1_nested_logic_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, trg q2/2024, chi giu dn dt tren 1200 ty, dong thoi it nhat mot trg lnst hay cfo am; cho xem dt, lnst, cfo. vs", "question_id": "balanced1_compositional_hard1_nested_logic_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet loc q3/2024: (lnst am hoac dong tien kinh doanh am) va doanh thu vuot 1400 ty; hien thi ca 3 so.", "question_id": "balanced1_compositional_hard1_nested_logic_03"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can doanh thu, lnst, cfo cua cac ma q4/2024 thoa doanh thu > 1600 ty va (cfo < 0 hoac lnst < 0). a", "question_id": "balanced1_compositional_hard1_nested_logic_04"}
+{"changed": true, "perturbation": "chat_style", "question": "o q1/2025, lay cty doanh thu tren 1800 ty, kem dieu kien mot trg hai chi tieu lnst, cfo am. xuat du ba cot. a", "question_id": "balanced1_compositional_hard1_nested_logic_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi dung lay tat ca cty lo: chi xet doanh thu > 2000 ty o q3/2025, sau do giu lnst am hoac cfo am; tra du so lieu.", "question_id": "balanced1_compositional_hard1_nested_logic_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi q1/2024: liet ke dn, bo nhg ma co lnst am hoac cfo am; ko nhan gia tri thieu. tra lnst va cfo. nhe", "question_id": "balanced1_compositional_hard1_negated_union_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet lay cty q2/2024 co ca lnst va cfo ko am, ke ca bang 0; thieu chi tieu nao thi bo. hien hai so do.", "question_id": "balanced1_compositional_hard1_negated_union_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet trg q3/2024, loai cty lo hoac tien kinh doanh am. chi giu so lieu day du va tra lnst, cfo.", "question_id": "balanced1_compositional_hard1_negated_union_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, minh ko muon ma lnst < 0 hay cfo < 0 o q4/2024; phai co du ca hai, hien thi lnst va cfo. vs", "question_id": "balanced1_compositional_hard1_negated_union_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi q1/2025 cty nao dong thoi lnst >= 0 va cfo >= 0? tra ma, loi nhuan va tien tu kinh doanh. nhe", "question_id": "balanced1_compositional_hard1_negated_union_05"}
+{"changed": true, "perturbation": "chat_style", "question": "danh sach q3/2025: ko lo, ko am cfo, ko thieu lnst/cfo; cho xem ca hai chi tieu. a", "question_id": "balanced1_compositional_hard1_negated_union_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, q1/2024, ma nao doanh thu it nhat 1000000 trieu dong va lnst ko duong? tra doanh thu va lnst theo ty. vs", "question_id": "balanced1_compositional_hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "chat_style", "question": "tim dn q2/2024 dt >= 1200000 trieu, lnst <= 0; nho giu bang nguong, tra dt va lnst don vi ty. a", "question_id": "balanced1_compositional_hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi doanh thu q3/2024 tu 1400000 trieu dong tro len, loi nhuan sau thue toi da 0: liet ke ma va hai gia tri bang ty. nhe", "question_id": "balanced1_compositional_hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, ko bo truong hop hoa von: o q4/2024, lay lnst <= 0 va dt toi thieu 1600000 trieu, hien thi don vi ty. vs", "question_id": "balanced1_compositional_hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, minh dung trieu: dt ko thap hon 1800000 trieu o q1/2025, con lnst ko vuot 0; bang ket qua doi ve ty. vs", "question_id": "balanced1_compositional_hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi loc q3/2025: doanh thu >= 2000000 trieu dong va lnst <= 0 ty; xuat ma, doanh thu ty, lnst ty. nhe", "question_id": "balanced1_compositional_hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi top 3 dn doanh thu cao nhat q1/2024 trg so cty cfo am, loai tru hsg. tra doanh thu va cfo. nhe", "question_id": "balanced1_compositional_hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet o q2/2024, bo vnm truoc, loc cfo < 0 roi chon 3 ma dt lon nhat; hoa dt xep ticker tang. tra dt va cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho 3 cty dan dau doanh thu q3/2024 nhung phai am tien kinh doanh, ko tinh fpt; hien thi ca dt, cfo. a", "question_id": "balanced1_compositional_hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi ko tinh nkg: xep 3 cty doanh thu lon nhat q4/2024 sau khi chi giu cfo am; tra hai chi tieu.", "question_id": "balanced1_compositional_hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, loc cfo am trg q1/2025, bo ma msn, roi lay toi da 3 dn dt cao nhat; hien dt va cfo. vs", "question_id": "balanced1_compositional_hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi danh sach dt cao nhat q3/2025 can dung toi da 3 ma thoa cfo am; hpg bi loai truoc xep hang. tra dt, cfo.", "question_id": "balanced1_compositional_hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cho bang doanh thu, lnst va cfo cua hpg trg q1/2024, moi chi tieu mot cot. vs", "question_id": "balanced1_compositional_hard1_multi_metric_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet hsg q2/2024: can cung luc dt thuan, loi nhuan sau thue, dong tien kinh doanh.", "question_id": "balanced1_compositional_hard1_multi_metric_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh xem vnm ky q3/2024, dung chi lay doanh thu: them lnst va cfo vao cung hang. a", "question_id": "balanced1_compositional_hard1_multi_metric_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, doi chieu ba so cua fpt tai q4/2024: doanh thu, loi nhuan sau thue, tien tu hoat dong kinh doanh. vs", "question_id": "balanced1_compositional_hard1_multi_metric_04"}
+{"changed": true, "perturbation": "chat_style", "question": "q1/2025, nkg ban dc bn, lai sau thue bn va cfo bn? tra ba chi tieu trg bang. a", "question_id": "balanced1_compositional_hard1_multi_metric_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi tra msn q3/2025 vs du cot revenue, net_income, cfo, ko thay loi nhuan bang bien loi nhuan.", "question_id": "balanced1_compositional_hard1_multi_metric_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet cty nao q1/2024 lnst > 0 nhung cfo < lnst? hien lnst va cfo.", "question_id": "balanced1_compositional_hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi q2/2024: lay dn lai sau thue duong ma tien kinh doanh thap hon chinh lnst cua no; tra ca hai so.", "question_id": "balanced1_compositional_hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, so tung dong q3/2024: net_income > 0 va cfo < net_income. cho ma cung hai gia tri. vs", "question_id": "balanced1_compositional_hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, ko so cfo vs 0: o q4/2024, chi lay lnst duong va cfo nho hon lnst, xuat lnst, cfo. vs", "question_id": "balanced1_compositional_hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet liet ke ma q1/2025 co loi nhuan sau thue duong nhung dong tien kinh doanh chua bang lnst. tra lnst, cfo.", "question_id": "balanced1_compositional_hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi o q3/2025 tim ma 0 < lnst va cfo < lnst; cho du hai so de kiem tra. nhe", "question_id": "balanced1_compositional_hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "chat_style", "question": "doanh thu hpg q1/2024 tang bn % so vs quy lien truoc, ko phai cung ky a?", "question_id": "balanced1_compositional_hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, tinh tang truong dt cua hsg tai q2/2024 so quy ngay truoc do (%). vs", "question_id": "balanced1_compositional_hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "chat_style", "question": "vnm, ky q3/2024: doanh thu thay doi phan tram the nao so vs quy truoc a?", "question_id": "balanced1_compositional_hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet minh can % tang doanh thu quy ke truoc cua fpt o q4/2024, ko dung tang cung ky nam truoc.", "question_id": "balanced1_compositional_hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "chat_style", "question": "lay dt nkg q1/2025 chia dt quy truoc, tru 1 roi nhan 100; cho mot con so %. a", "question_id": "balanced1_compositional_hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "chat_style", "question": "% bien dong doanh thu msn giua q3/2025 va quy ngay truoc do la bn? mau so phai duong. a", "question_id": "balanced1_compositional_hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "chat_style", "question": "theo tung 2023 den 2024, liet ke doanh thu va lnst hpg; ko dung bang theo quy. a", "question_id": "balanced1_compositional_hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet xu huong doanh thu cung loi nhuan sau thue cua hsg theo nam tu 2023 den 2024, tra hai chi tieu.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi can moi nam mot hang cho vnm, 2023–2024, gom dt va lnst tu bang bctc nam.", "question_id": "balanced1_compositional_hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "chat_style", "question": "dung gop ca giai doan: fpt tung 2023 toi 2024 co doanh thu, lnst bn a?", "question_id": "balanced1_compositional_hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi bang nam cua nkg tu 2023 den 2025: cot nam, dt, loi nhuan sau thue, xep nam tang. nhe", "question_id": "balanced1_compositional_hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, so dien bien hai so doanh thu va lnst msn qua tung 2023–2025. ko thay lnst bang net_margin. vs", "question_id": "balanced1_compositional_hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet ma nao lo du 3 quy lien tiep ket thuc tai q1/2024, loai tru hsg?", "question_id": "balanced1_compositional_hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ko tinh vnm, tim cty lnst am ca ba quy lien nhau, quy cuoi la q2/2024. a", "question_id": "balanced1_compositional_hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "chat_style", "question": "loc cty lo 3 quy lien tiep den het q3/2024, bo fpt; thieu mot quy thi ko nhan. a", "question_id": "balanced1_compositional_hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, q4/2024 la quy ket thuc: lay ma co du 3 lnst quy lien tiep deu < 0, ngoai tru nkg. vs", "question_id": "balanced1_compositional_hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi minh can cty am lnst tron 3 quy ngay truoc va gom q1/2025; danh sach ko co msn.", "question_id": "balanced1_compositional_hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi lo ca q3/2025 va hai quy ke truoc: co nhg dn nao, ko tinh hpg nhe?", "question_id": "balanced1_compositional_hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "chat_style", "question": "trung vi roe nganh thep tai q1/2024 la bn? bo gia tri thieu, ko lay binh quan. a", "question_id": "balanced1_compositional_hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet o q2/2024, roe chinh giua (median) cua nhom subindustry thep la bn?", "question_id": "balanced1_compositional_hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi minh can median roe cac cty nganh thep q3/2024, moi cty trong so nhu nhau, bo nan. nhe", "question_id": "balanced1_compositional_hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi tinh roe trung vi, ko phai trung binh, cho cac cty thep ky q4/2024. nhe", "question_id": "balanced1_compositional_hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet q1/2025: lay phan vi 50% cua roe trg subindustry thep, bo so lieu thieu.", "question_id": "balanced1_compositional_hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "chat_style", "question": "bao mot so: trung vi roe toan bo dn thuoc phan nganh thep tai q3/2025. a", "question_id": "balanced1_compositional_hard1_industry_statistic_06"}

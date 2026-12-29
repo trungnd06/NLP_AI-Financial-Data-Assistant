@@ -1,0 +1,840 @@
+{"changed": false, "perturbation": "original", "question": "Quý 2024Q1, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "hard1_nested_logic_01"}
+{"changed": false, "perturbation": "original", "question": "Trong 2024Q2, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "hard1_nested_logic_02"}
+{"changed": false, "perturbation": "original", "question": "Lọc 2024Q3: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "hard1_nested_logic_03"}
+{"changed": false, "perturbation": "original", "question": "Mình cần doanh thu, LNST, CFO của các mã 2024Q4 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "hard1_nested_logic_04"}
+{"changed": false, "perturbation": "original", "question": "Ở 2025Q1, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "hard1_nested_logic_05"}
+{"changed": false, "perturbation": "original", "question": "Đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở 2025Q3, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "hard1_nested_logic_06"}
+{"changed": false, "perturbation": "original", "question": "2024Q1: liệt kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "hard1_negated_union_01"}
+{"changed": false, "perturbation": "original", "question": "Lấy công ty 2024Q2 có cả LNST và CFO không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "hard1_negated_union_02"}
+{"changed": false, "perturbation": "original", "question": "Trong 2024Q3, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "hard1_negated_union_03"}
+{"changed": false, "perturbation": "original", "question": "Mình không muốn mã LNST < 0 hay CFO < 0 ở 2024Q4; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "hard1_negated_union_04"}
+{"changed": false, "perturbation": "original", "question": "2025Q1 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": false, "perturbation": "original", "question": "Danh sách 2025Q3: không lỗ, không âm CFO, không thiếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "hard1_negated_union_06"}
+{"changed": false, "perturbation": "original", "question": "2024Q1, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LNST theo tỷ.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": false, "perturbation": "original", "question": "Tìm doanh nghiệp 2024Q2 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu 2024Q3 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": false, "perturbation": "original", "question": "Không bỏ trường hợp hòa vốn: ở 2024Q4, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": false, "perturbation": "original", "question": "Mình dùng triệu: DT không thấp hơn 1800000 triệu ở 2025Q1, còn LNST không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "hard1_inclusive_unit_05"}
+{"changed": false, "perturbation": "original", "question": "Lọc 2025Q3: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "hard1_inclusive_unit_06"}
+{"changed": false, "perturbation": "original", "question": "Top 3 doanh nghiệp doanh thu cao nhất 2024Q1 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "hard1_filtered_rank_01"}
+{"changed": false, "perturbation": "original", "question": "Ở 2024Q2, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "hard1_filtered_rank_02"}
+{"changed": false, "perturbation": "original", "question": "Cho 3 công ty dẫn đầu doanh thu 2024Q3 nhưng phải âm tiền kinh doanh, không tính FPT; hiển thị cả DT, CFO.", "question_id": "hard1_filtered_rank_03"}
+{"changed": false, "perturbation": "original", "question": "Không tính NKG: xếp 3 công ty doanh thu lớn nhất 2024Q4 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "hard1_filtered_rank_04"}
+{"changed": false, "perturbation": "original", "question": "Lọc CFO âm trong 2025Q1, bỏ mã MSN, rồi lấy tối đa 3 doanh nghiệp DT cao nhất; hiện DT và CFO.", "question_id": "hard1_filtered_rank_05"}
+{"changed": false, "perturbation": "original", "question": "Danh sách DT cao nhất 2025Q3 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "hard1_filtered_rank_06"}
+{"changed": false, "perturbation": "original", "question": "Cho bảng doanh thu, LNST và CFO của HPG trong 2024Q1, mỗi chỉ tiêu một cột.", "question_id": "hard1_multi_metric_01"}
+{"changed": false, "perturbation": "original", "question": "HSG 2024Q2: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": false, "perturbation": "original", "question": "Mình xem VNM kỳ 2024Q3, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng.", "question_id": "hard1_multi_metric_03"}
+{"changed": false, "perturbation": "original", "question": "Đối chiếu ba số của FPT tại 2024Q4: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "hard1_multi_metric_04"}
+{"changed": false, "perturbation": "original", "question": "2025Q1, NKG bán được bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.", "question_id": "hard1_multi_metric_05"}
+{"changed": false, "perturbation": "original", "question": "Tra MSN 2025Q3 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.", "question_id": "hard1_multi_metric_06"}
+{"changed": false, "perturbation": "original", "question": "Công ty nào 2024Q1 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "hard1_metric_comparison_01"}
+{"changed": false, "perturbation": "original", "question": "2024Q2: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "hard1_metric_comparison_02"}
+{"changed": false, "perturbation": "original", "question": "So từng dòng 2024Q3: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "hard1_metric_comparison_03"}
+{"changed": false, "perturbation": "original", "question": "Không so CFO với 0: ở 2024Q4, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "hard1_metric_comparison_04"}
+{"changed": false, "perturbation": "original", "question": "Liệt kê mã 2025Q1 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "hard1_metric_comparison_05"}
+{"changed": false, "perturbation": "original", "question": "Ở 2025Q3 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu HPG 2024Q1 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "hard1_previous_quarter_01"}
+{"changed": false, "perturbation": "original", "question": "Tính tăng trưởng DT của HSG tại 2024Q2 so quý ngay trước đó (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": false, "perturbation": "original", "question": "VNM, kỳ 2024Q3: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "hard1_previous_quarter_03"}
+{"changed": false, "perturbation": "original", "question": "Mình cần % tăng doanh thu quý kề trước của FPT ở 2024Q4, không dùng tăng cùng kỳ năm trước.", "question_id": "hard1_previous_quarter_04"}
+{"changed": false, "perturbation": "original", "question": "Lấy DT NKG 2025Q1 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": false, "perturbation": "original", "question": "% biến động doanh thu MSN giữa 2025Q3 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.", "question_id": "hard1_previous_quarter_06"}
+{"changed": false, "perturbation": "original", "question": "Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bảng theo quý.", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": false, "perturbation": "original", "question": "Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": false, "perturbation": "original", "question": "Cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": false, "perturbation": "original", "question": "Đừng gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": false, "perturbation": "original", "question": "Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": false, "perturbation": "original", "question": "So diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin.", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": false, "perturbation": "original", "question": "Mã nào lỗ đủ 3 quý liên tiếp kết thúc tại 2024Q1, loại trừ HSG?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": false, "perturbation": "original", "question": "Không tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là 2024Q2.", "question_id": "hard1_streak_exclusion_02"}
+{"changed": false, "perturbation": "original", "question": "Lọc công ty lỗ 3 quý liên tiếp đến hết 2024Q3, bỏ FPT; thiếu một quý thì không nhận.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": false, "perturbation": "original", "question": "2024Q4 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG.", "question_id": "hard1_streak_exclusion_04"}
+{"changed": false, "perturbation": "original", "question": "Mình cần công ty âm LNST trọn 3 quý ngay trước và gồm 2025Q1; danh sách không có MSN.", "question_id": "hard1_streak_exclusion_05"}
+{"changed": false, "perturbation": "original", "question": "Lỗ cả quý 2025Q3 và hai quý kề trước: có những doanh nghiệp nào, không tính HPG?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": false, "perturbation": "original", "question": "Trung vị ROE ngành thép tại 2024Q1 là bao nhiêu? Bỏ giá trị thiếu, không lấy bình quân.", "question_id": "hard1_industry_statistic_01"}
+{"changed": false, "perturbation": "original", "question": "Ở 2024Q2, ROE chính giữa (median) của nhóm subindustry Thép là bao nhiêu?", "question_id": "hard1_industry_statistic_02"}
+{"changed": false, "perturbation": "original", "question": "Mình cần median ROE các công ty ngành thép 2024Q3, mỗi công ty trọng số như nhau, bỏ NaN.", "question_id": "hard1_industry_statistic_03"}
+{"changed": false, "perturbation": "original", "question": "Tính ROE trung vị, không phải trung bình, cho các công ty thép kỳ 2024Q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": false, "perturbation": "original", "question": "2025Q1: lấy phân vị 50% của ROE trong subindustry Thép, bỏ số liệu thiếu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": false, "perturbation": "original", "question": "Báo một số: trung vị ROE toàn bộ doanh nghiệp thuộc phân ngành Thép tại 2025Q3.", "question_id": "hard1_industry_statistic_06"}
+{"changed": false, "perturbation": "original", "question": "Top 3 doanh nghiệp tăng doanh thu % mạnh nhất năm 2024 so với 2023; chỉ tính năm gốc dương, loại HSG.", "question_id": "hard1_growth_ranking_01"}
+{"changed": false, "perturbation": "original", "question": "Bỏ VNM, ghép DT năm 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": false, "perturbation": "original", "question": "Xếp hạng 3 mã tăng trưởng doanh thu năm 2024 so năm trước cao nhất (%), không tính FPT, năm gốc phải > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": false, "perturbation": "original", "question": "Không xếp DT tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại NKG, chỉ mẫu số dương.", "question_id": "hard1_growth_ranking_04"}
+{"changed": false, "perturbation": "original", "question": "Cho 3 mã dẫn đầu growth_pct = (DT 2025/DT 2024 - 1)*100, bỏ MSN, bỏ gốc không dương.", "question_id": "hard1_growth_ranking_05"}
+{"changed": false, "perturbation": "original", "question": "Tăng trưởng doanh thu năm 2025 so năm trước: xếp 3 mã cao nhất, loại HPG; mẫu số > 0, hòa xếp ticker tăng.", "question_id": "hard1_growth_ranking_06"}
+{"changed": false, "perturbation": "original", "question": "2024Q1: tính biên lợi nhuận ròng gộp của các công ty thép = tổng LNST/tổng DT*100; chỉ cặp đủ dữ liệu, DT > 0.", "question_id": "hard1_weighted_margin_01"}
+{"changed": false, "perturbation": "original", "question": "Không bình quân các net_margin: ở 2024Q2, lấy tổng LNST chia tổng doanh thu nhóm Thép nhân 100, DT dương và đủ cặp.", "question_id": "hard1_weighted_margin_02"}
+{"changed": false, "perturbation": "original", "question": "Biên LNST có trọng số doanh thu ngành thép 2024Q3 bao nhiêu? Chỉ dùng công ty đủ DT, LNST và DT > 0.", "question_id": "hard1_weighted_margin_03"}
+{"changed": false, "perturbation": "original", "question": "Cộng LNST và DT của cùng tập công ty thép tại 2024Q4, DT > 0, bỏ thiếu một trong hai; tỷ lệ tổng LNST/tổng DT (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": false, "perturbation": "original", "question": "2025Q1 toàn phân ngành Thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": false, "perturbation": "original", "question": "Muốn biên LNST gộp nhóm thép 2025Q3, không lấy mean: tổng lợi nhuận/tổng DT nhân 100, chỉ DT dương đủ cặp.", "question_id": "hard1_weighted_margin_06"}
+{"changed": false, "perturbation": "original", "question": "LNST HPG năm 2024 hơn năm 2023 bao nhiêu tỷ? Lấy hiệu tuyệt đối, không lấy %.", "question_id": "hard1_period_delta_01"}
+{"changed": false, "perturbation": "original", "question": "Chênh lệch lợi nhuận sau thuế của HSG: 2024 trừ 2023, đơn vị tỷ đồng.", "question_id": "hard1_period_delta_02"}
+{"changed": false, "perturbation": "original", "question": "VNM lãi sau thuế năm 2024 tăng/giảm bao nhiêu tỷ so năm trước? Trả giá trị có dấu, không %.", "question_id": "hard1_period_delta_03"}
+{"changed": false, "perturbation": "original", "question": "Tính net_income năm 2024 - net_income năm 2023 của FPT, cho một số tỷ đồng.", "question_id": "hard1_period_delta_04"}
+{"changed": false, "perturbation": "original", "question": "Độ lệch LNST NKG giữa 2025 và năm liền trước là mấy tỷ? Dương nếu năm sau cao hơn.", "question_id": "hard1_period_delta_05"}
+{"changed": false, "perturbation": "original", "question": "Mình không cần tốc độ tăng: chỉ lấy LNST MSN năm 2025 trừ năm trước, đơn vị tỷ.", "question_id": "hard1_period_delta_06"}
+{"changed": false, "perturbation": "original", "question": "Tổng doanh thu 4 quý liên tiếp kết thúc ở 2024Q1 của HPG là bao nhiêu? Cần đủ 4 giá trị, không cộng cả năm tùy ý.", "question_id": "hard1_ttm_sum_01"}
+{"changed": false, "perturbation": "original", "question": "Tính doanh thu TTM của HSG đến 2024Q2: đúng quý đó và 3 quý kề trước, thiếu một quý thì không tính.", "question_id": "hard1_ttm_sum_02"}
+{"changed": false, "perturbation": "original", "question": "Lấy tổng DT VNM cửa sổ 4 quý chốt tại 2024Q3, không phải YTD; phải đủ cả 4 quý.", "question_id": "hard1_ttm_sum_03"}
+{"changed": false, "perturbation": "original", "question": "FPT doanh thu 12 tháng tính tới 2024Q4 bao nhiêu? Tổng đúng bốn quý liên tiếp có đủ số liệu.", "question_id": "hard1_ttm_sum_04"}
+{"changed": false, "perturbation": "original", "question": "Cộng revenue của NKG trong 2025Q1 với 3 quý ngay trước; trả một số tỷ, không đủ 4 thì thiếu dữ liệu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": false, "perturbation": "original", "question": "Tại 2025Q3, doanh thu rolling 4 quarters MSN là bao nhiêu tỷ? Không dùng tổng năm nếu cửa sổ lệch năm.", "question_id": "hard1_ttm_sum_06"}
+{"changed": false, "perturbation": "original", "question": "Công ty nào CFO < 0 ở 2024Q1 nhưng LNST năm 2023 > 0? Ghép đúng ticker, trả CFO và LNST năm trước.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": false, "perturbation": "original", "question": "Lọc CFO âm 2024Q2, sau đó đối chiếu BCTC năm 2023, chỉ giữ LNST dương; xuất ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": false, "perturbation": "original", "question": "Ở 2024Q3, mã nào âm tiền kinh doanh trong khi năm trước đó 2023 vẫn lãi sau thuế? Hiện hai số.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": false, "perturbation": "original", "question": "Ghép quý 2024Q4 với năm 2023: CFO quý < 0 và LNST năm > 0, liệt kê mã kèm cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": false, "perturbation": "original", "question": "Mình cần công ty CFO quý 2025Q1 âm nhưng tổng LNST năm 2024 dương, không so LNST cùng quý; trả đủ 2 số.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": false, "perturbation": "original", "question": "CFO tại 2025Q3 < 0 AND LNST của BCTC năm 2024 > 0: bảng ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_06"}
+{"changed": false, "perturbation": "original", "question": "Tổng doanh thu năm 2024 của nhóm Thép chỉ gồm công ty CFO âm, bỏ HSG, là bao nhiêu? Không có mã thì trả 0.", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": false, "perturbation": "original", "question": "Năm 2024, lọc subindustry Thép và cfo < 0, loại VNM, cộng DT các mã còn lại; tổng rỗng bằng 0.", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": false, "perturbation": "original", "question": "Không cộng toàn ngành: chỉ công ty thép âm CFO năm 2024, trừ FPT; doanh thu tổng bao nhiêu, rỗng = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": false, "perturbation": "original", "question": "Bỏ NKG trước khi tổng hợp: DT năm 2024 nhóm thép có dòng tiền kinh doanh âm, không nhận DT thiếu, rỗng trả 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": false, "perturbation": "original", "question": "Cộng revenue năm 2025 cho Thép với cfo < 0, ticker != MSN; bỏ DT thiếu và trả 0 nếu không có dòng.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu cộng lại của công ty thép năm 2025 có CFO âm là mấy tỷ, ngoại trừ HPG? Danh sách rỗng tính 0.", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": false, "perturbation": "original", "question": "Công ty nào hiệu quả nhất 2024Q1? Mình chưa chọn cách đo hiệu quả.", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": false, "perturbation": "original", "question": "Xếp hạng 3 doanh nghiệp khỏe nhất 2024Q2, chưa có tiêu chí khỏe.", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": false, "perturbation": "original", "question": "VNM 2024Q3 có tốt không? Chưa rõ mình muốn xét chỉ tiêu nào.", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": false, "perturbation": "original", "question": "So sánh chất lượng FPT với NKG năm 2024, chưa chọn chỉ tiêu chất lượng.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": false, "perturbation": "original", "question": "Mã nào tài chính đẹp nhất 2025Q1? Mình chưa định nghĩa đẹp.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": false, "perturbation": "original", "question": "Chọn công ty hoạt động ổn nhất năm 2025, tiêu chí ổn để sau mới quyết.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu HPG quý 3 năm 2024 hay 2025 nhỉ? Tôi chưa quyết định năm nào.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": false, "perturbation": "original", "question": "LNST HSG quý 2 hoặc quý 4/2024, mình chưa chọn quý muốn xem.", "question_id": "hard1_ambiguous_period_02"}
+{"changed": false, "perturbation": "original", "question": "Cho ROE VNM, năm 2023 hay 2024 thì để tôi chọn lại, chưa cần so sánh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": false, "perturbation": "original", "question": "CFO FPT trong quý I hay IV/2024? Chưa rõ kỳ, đừng tự chọn.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": false, "perturbation": "original", "question": "Tài sản NKG cuối 2023 hay cuối 2025, hỏi lại tôi để chọn một kỳ.", "question_id": "hard1_ambiguous_period_05"}
+{"changed": false, "perturbation": "original", "question": "Mình hỏi doanh thu MSN nhưng đang phân vân quý 1/2025 hay cả năm 2025; chưa chốt loại kỳ.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu mã ZZZ 2024Q1 là bao nhiêu?", "question_id": "hard1_unknown_entity_01"}
+{"changed": false, "perturbation": "original", "question": "CFO QQQ năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unknown_entity_02"}
+{"changed": false, "perturbation": "original", "question": "LNST mã ZZX quý 2024Q3 là bao nhiêu?", "question_id": "hard1_unknown_entity_03"}
+{"changed": false, "perturbation": "original", "question": "ROE mã QZZ năm 2024?", "question_id": "hard1_unknown_entity_04"}
+{"changed": false, "perturbation": "original", "question": "Tài sản mã ZXQ ở 2025Q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": false, "perturbation": "original", "question": "Doanh thu mã XQZ năm 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": false, "perturbation": "original", "question": "EPS của HPG 2024Q1 bao nhiêu?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": false, "perturbation": "original", "question": "EBITDA của HSG năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": false, "perturbation": "original", "question": "P/E của VNM ở 2024Q3 bao nhiêu lần?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": false, "perturbation": "original", "question": "P/B của FPT cuối năm 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": false, "perturbation": "original", "question": "Biên lợi nhuận gộp của NKG 2025Q1?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": false, "perturbation": "original", "question": "Lãi cơ bản trên cổ phiếu của MSN năm 2025 bao nhiêu?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Quy 2024Q1, liet ke ma co doanh thu > 1000 ty va (LNST < 0 hoac CFO < 0). Tra ca ba chi tieu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trong 2024Q2, chi giu doanh nghiep DT tren 1200 ty, dong thoi it nhat mot trong LNST hay CFO am; cho xem DT, LNST, CFO.", "question_id": "hard1_nested_logic_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc 2024Q3: (LNST am HOAC dong tien kinh doanh am) VA doanh thu vuot 1400 ty; hien thi ca 3 so.", "question_id": "hard1_nested_logic_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can doanh thu, LNST, CFO cua cac ma 2024Q4 thoa doanh thu > 1600 ty va (CFO < 0 hoac LNST < 0).", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O 2025Q1, lay cong ty doanh thu tren 1800 ty, kem dieu kien mot trong hai chi tieu LNST, CFO am. Xuat du ba cot.", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Dung lay tat ca cong ty lo: chi xet doanh thu > 2000 ty o 2025Q3, sau do giu LNST am hoac CFO am; tra du so lieu.", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2024Q1: liet ke doanh nghiep, bo nhung ma co LNST am hoac CFO am; khong nhan gia tri thieu. Tra LNST va CFO.", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lay cong ty 2024Q2 co ca LNST va CFO khong am, ke ca bang 0; thieu chi tieu nao thi bo. Hien hai so do.", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trong 2024Q3, loai cong ty lo HOAC tien kinh doanh am. Chi giu so lieu day du va tra LNST, CFO.", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh khong muon ma LNST < 0 hay CFO < 0 o 2024Q4; phai co du ca hai, hien thi LNST va CFO.", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2025Q1 cong ty nao dong thoi LNST >= 0 va CFO >= 0? Tra ma, loi nhuan va tien tu kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Danh sach 2025Q3: khong lo, khong am CFO, khong thieu LNST/CFO; cho xem ca hai chi tieu.", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2024Q1, ma nao doanh thu it nhat 1000000 trieu dong va LNST khong duong? Tra doanh thu va LNST theo ty.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tim doanh nghiep 2024Q2 DT >= 1200000 trieu, LNST <= 0; nho giu bang nguong, tra DT va LNST don vi ty.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu 2024Q3 tu 1400000 trieu dong tro len, loi nhuan sau thue toi da 0: liet ke ma va hai gia tri bang ty.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong bo truong hop hoa von: o 2024Q4, lay LNST <= 0 va DT toi thieu 1600000 trieu, hien thi don vi ty.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh dung trieu: DT khong thap hon 1800000 trieu o 2025Q1, con LNST khong vuot 0; bang ket qua doi ve ty.", "question_id": "hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc 2025Q3: doanh thu >= 2000000 trieu dong VA LNST <= 0 ty; xuat ma, doanh thu ty, LNST ty.", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Top 3 doanh nghiep doanh thu cao nhat 2024Q1 trong so cong ty CFO am, loai tru HSG. Tra doanh thu va CFO.", "question_id": "hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O 2024Q2, bo VNM truoc, loc CFO < 0 roi chon 3 ma DT lon nhat; hoa DT xep ticker tang. Tra DT va CFO.", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho 3 cong ty dan dau doanh thu 2024Q3 nhung phai am tien kinh doanh, khong tinh FPT; hien thi ca DT, CFO.", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong tinh NKG: xep 3 cong ty doanh thu lon nhat 2024Q4 sau khi chi giu CFO am; tra hai chi tieu.", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc CFO am trong 2025Q1, bo ma MSN, roi lay toi da 3 doanh nghiep DT cao nhat; hien DT va CFO.", "question_id": "hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Danh sach DT cao nhat 2025Q3 can dung toi da 3 ma thoa CFO am; HPG bi loai truoc xep hang. Tra DT, CFO.", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho bang doanh thu, LNST va CFO cua HPG trong 2024Q1, moi chi tieu mot cot.", "question_id": "hard1_multi_metric_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "HSG 2024Q2: can cung luc DT thuan, loi nhuan sau thue, dong tien kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh xem VNM ky 2024Q3, dung chi lay doanh thu: them LNST va CFO vao cung hang.", "question_id": "hard1_multi_metric_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doi chieu ba so cua FPT tai 2024Q4: doanh thu, loi nhuan sau thue, tien tu hoat dong kinh doanh.", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2025Q1, NKG ban duoc bao nhieu, lai sau thue bao nhieu va CFO bao nhieu? Tra ba chi tieu trong bang.", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tra MSN 2025Q3 voi du cot revenue, net_income, cfo, khong thay loi nhuan bang bien loi nhuan.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong ty nao 2024Q1 LNST > 0 nhung CFO < LNST? Hien LNST va CFO.", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2024Q2: lay doanh nghiep lai sau thue duong ma tien kinh doanh thap hon chinh LNST cua no; tra ca hai so.", "question_id": "hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "So tung dong 2024Q3: net_income > 0 va cfo < net_income. Cho ma cung hai gia tri.", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong so CFO voi 0: o 2024Q4, chi lay LNST duong va CFO nho hon LNST, xuat LNST, CFO.", "question_id": "hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Liet ke ma 2025Q1 co loi nhuan sau thue duong nhung dong tien kinh doanh chua bang LNST. Tra LNST, CFO.", "question_id": "hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O 2025Q3 tim ma 0 < LNST va CFO < LNST; cho du hai so de kiem tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu HPG 2024Q1 tang bao nhieu % so voi quy lien truoc, khong phai cung ky?", "question_id": "hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh tang truong DT cua HSG tai 2024Q2 so quy ngay truoc do (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "VNM, ky 2024Q3: doanh thu thay doi phan tram the nao so voi quy truoc?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can % tang doanh thu quy ke truoc cua FPT o 2024Q4, khong dung tang cung ky nam truoc.", "question_id": "hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lay DT NKG 2025Q1 chia DT quy truoc, tru 1 roi nhan 100; cho mot con so %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "% bien dong doanh thu MSN giua 2025Q3 va quy ngay truoc do la bao nhieu? Mau so phai duong.", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Theo tung nam 2023 den 2024, liet ke doanh thu va LNST HPG; khong dung bang theo quy.", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Xu huong doanh thu cung loi nhuan sau thue cua HSG theo nam tu 2023 den 2024, tra hai chi tieu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Can moi nam mot hang cho VNM, 2023–2024, gom DT va LNST tu bang BCTC nam.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Dung gop ca giai doan: FPT tung nam 2023 toi 2024 co doanh thu, LNST bao nhieu?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bang nam cua NKG tu 2023 den 2025: cot nam, DT, loi nhuan sau thue, xep nam tang.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "So dien bien hai so doanh thu va LNST MSN qua tung nam 2023–2025. Khong thay LNST bang net_margin.", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Ma nao lo du 3 quy lien tiep ket thuc tai 2024Q1, loai tru HSG?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong tinh VNM, tim cong ty LNST am ca ba quy lien nhau, quy cuoi la 2024Q2.", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc cong ty lo 3 quy lien tiep den het 2024Q3, bo FPT; thieu mot quy thi khong nhan.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2024Q4 la quy ket thuc: lay ma co du 3 LNST quy lien tiep deu < 0, ngoai tru NKG.", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can cong ty am LNST tron 3 quy ngay truoc va gom 2025Q1; danh sach khong co MSN.", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lo ca quy 2025Q3 va hai quy ke truoc: co nhung doanh nghiep nao, khong tinh HPG?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Trung vi ROE nganh thep tai 2024Q1 la bao nhieu? Bo gia tri thieu, khong lay binh quan.", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O 2024Q2, ROE chinh giua (median) cua nhom subindustry Thep la bao nhieu?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can median ROE cac cong ty nganh thep 2024Q3, moi cong ty trong so nhu nhau, bo NaN.", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh ROE trung vi, khong phai trung binh, cho cac cong ty thep ky 2024Q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2025Q1: lay phan vi 50% cua ROE trong subindustry Thep, bo so lieu thieu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bao mot so: trung vi ROE toan bo doanh nghiep thuoc phan nganh Thep tai 2025Q3.", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Top 3 doanh nghiep tang doanh thu % manh nhat nam 2024 so voi 2023; chi tinh nam goc duong, loai HSG.", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bo VNM, ghep DT nam 2024 va nam truoc; lay 3 ma tang % cao nhat, mau so duong, tra growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Xep hang 3 ma tang truong doanh thu nam 2024 so nam truoc cao nhat (%), khong tinh FPT, nam goc phai > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong xep DT tuyet doi: top 3 tang doanh thu tuong doi 2024/2023, loai NKG, chi mau so duong.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho 3 ma dan dau growth_pct = (DT 2025/DT 2024 - 1)*100, bo MSN, bo goc khong duong.", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tang truong doanh thu nam 2025 so nam truoc: xep 3 ma cao nhat, loai HPG; mau so > 0, hoa xep ticker tang.", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2024Q1: tinh bien loi nhuan rong gop cua cac cong ty thep = tong LNST/tong DT*100; chi cap du du lieu, DT > 0.", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong binh quan cac net_margin: o 2024Q2, lay tong LNST chia tong doanh thu nhom Thep nhan 100, DT duong va du cap.", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bien LNST co trong so doanh thu nganh thep 2024Q3 bao nhieu? Chi dung cong ty du DT, LNST va DT > 0.", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong LNST va DT cua cung tap cong ty thep tai 2024Q4, DT > 0, bo thieu mot trong hai; ty le tong LNST/tong DT (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "2025Q1 toan phan nganh Thep: tinh 100*sum(net_income)/sum(revenue), bo cap thieu va revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Muon bien LNST gop nhom thep 2025Q3, khong lay mean: tong loi nhuan/tong DT nhan 100, chi DT duong du cap.", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "LNST HPG nam 2024 hon nam 2023 bao nhieu ty? Lay hieu tuyet doi, khong lay %.", "question_id": "hard1_period_delta_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Chenh lech loi nhuan sau thue cua HSG: 2024 tru 2023, don vi ty dong.", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "VNM lai sau thue nam 2024 tang/giam bao nhieu ty so nam truoc? Tra gia tri co dau, khong %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh net_income nam 2024 - net_income nam 2023 cua FPT, cho mot so ty dong.", "question_id": "hard1_period_delta_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Do lech LNST NKG giua 2025 va nam lien truoc la may ty? Duong neu nam sau cao hon.", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh khong can toc do tang: chi lay LNST MSN nam 2025 tru nam truoc, don vi ty.", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tong doanh thu 4 quy lien tiep ket thuc o 2024Q1 cua HPG la bao nhieu? Can du 4 gia tri, khong cong ca nam tuy y.", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tinh doanh thu TTM cua HSG den 2024Q2: dung quy do va 3 quy ke truoc, thieu mot quy thi khong tinh.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lay tong DT VNM cua so 4 quy chot tai 2024Q3, khong phai YTD; phai du ca 4 quy.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "FPT doanh thu 12 thang tinh toi 2024Q4 bao nhieu? Tong dung bon quy lien tiep co du so lieu.", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong revenue cua NKG trong 2025Q1 voi 3 quy ngay truoc; tra mot so ty, khong du 4 thi thieu du lieu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tai 2025Q3, doanh thu rolling 4 quarters MSN la bao nhieu ty? Khong dung tong nam neu cua so lech nam.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong ty nao CFO < 0 o 2024Q1 nhung LNST nam 2023 > 0? Ghep dung ticker, tra CFO va LNST nam truoc.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Loc CFO am 2024Q2, sau do doi chieu BCTC nam 2023, chi giu LNST duong; xuat ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "O 2024Q3, ma nao am tien kinh doanh trong khi nam truoc do 2023 van lai sau thue? Hien hai so.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Ghep quy 2024Q4 voi nam 2023: CFO quy < 0 va LNST nam > 0, liet ke ma kem cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh can cong ty CFO quy 2025Q1 am nhung tong LNST nam 2024 duong, khong so LNST cung quy; tra du 2 so.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "CFO tai 2025Q3 < 0 AND LNST cua BCTC nam 2024 > 0: bang ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tong doanh thu nam 2024 cua nhom Thep chi gom cong ty CFO am, bo HSG, la bao nhieu? Khong co ma thi tra 0.", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Nam 2024, loc subindustry Thep va cfo < 0, loai VNM, cong DT cac ma con lai; tong rong bang 0.", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Khong cong toan nganh: chi cong ty thep am CFO nam 2024, tru FPT; doanh thu tong bao nhieu, rong = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bo NKG truoc khi tong hop: DT nam 2024 nhom thep co dong tien kinh doanh am, khong nhan DT thieu, rong tra 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong revenue nam 2025 cho Thep voi cfo < 0, ticker != MSN; bo DT thieu va tra 0 neu khong co dong.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu cong lai cua cong ty thep nam 2025 co CFO am la may ty, ngoai tru HPG? Danh sach rong tinh 0.", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cong ty nao hieu qua nhat 2024Q1? Minh chua chon cach do hieu qua.", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Xep hang 3 doanh nghiep khoe nhat 2024Q2, chua co tieu chi khoe.", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "VNM 2024Q3 co tot khong? Chua ro minh muon xet chi tieu nao.", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "So sanh chat luong FPT voi NKG nam 2024, chua chon chi tieu chat luong.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Ma nao tai chinh dep nhat 2025Q1? Minh chua dinh nghia dep.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Chon cong ty hoat dong on nhat nam 2025, tieu chi on de sau moi quyet.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu HPG quy 3 nam 2024 hay 2025 nhi? Toi chua quyet dinh nam nao.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "LNST HSG quy 2 hoac quy 4/2024, minh chua chon quy muon xem.", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Cho ROE VNM, nam 2023 hay 2024 thi de toi chon lai, chua can so sanh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "CFO FPT trong quy I hay IV/2024? Chua ro ky, dung tu chon.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tai san NKG cuoi 2023 hay cuoi 2025, hoi lai toi de chon mot ky.", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Minh hoi doanh thu MSN nhung dang phan van quy 1/2025 hay ca nam 2025; chua chot loai ky.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu ma ZZZ 2024Q1 la bao nhieu?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "CFO QQQ nam 2024 bao nhieu ty?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "LNST ma ZZX quy 2024Q3 la bao nhieu?", "question_id": "hard1_unknown_entity_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "ROE ma QZZ nam 2024?", "question_id": "hard1_unknown_entity_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Tai san ma ZXQ o 2025Q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Doanh thu ma XQZ nam 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": true, "perturbation": "no_diacritics", "question": "EPS cua HPG 2024Q1 bao nhieu?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "no_diacritics", "question": "EBITDA cua HSG nam 2024 bao nhieu ty?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "no_diacritics", "question": "P/E cua VNM o 2024Q3 bao nhieu lan?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "no_diacritics", "question": "P/B cua FPT cuoi nam 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Bien loi nhuan gop cua NKG 2025Q1?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "no_diacritics", "question": "Lai co ban tren co phieu cua MSN nam 2025 bao nhieu?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "lowercase", "question": "quý 2024q1, liệt kê mã có doanh thu > 1000 tỷ và (lnst < 0 hoặc cfo < 0). trả cả ba chỉ tiêu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "lowercase", "question": "trong 2024q2, chỉ giữ doanh nghiệp dt trên 1200 tỷ, đồng thời ít nhất một trong lnst hay cfo âm; cho xem dt, lnst, cfo.", "question_id": "hard1_nested_logic_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc 2024q3: (lnst âm hoặc dòng tiền kinh doanh âm) và doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "hard1_nested_logic_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần doanh thu, lnst, cfo của các mã 2024q4 thỏa doanh thu > 1600 tỷ và (cfo < 0 hoặc lnst < 0).", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "lowercase", "question": "ở 2025q1, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu lnst, cfo âm. xuất đủ ba cột.", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "lowercase", "question": "đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở 2025q3, sau đó giữ lnst âm hoặc cfo âm; trả đủ số liệu.", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "lowercase", "question": "2024q1: liệt kê doanh nghiệp, bỏ những mã có lnst âm hoặc cfo âm; không nhận giá trị thiếu. trả lnst và cfo.", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "lowercase", "question": "lấy công ty 2024q2 có cả lnst và cfo không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. hiện hai số đó.", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "lowercase", "question": "trong 2024q3, loại công ty lỗ hoặc tiền kinh doanh âm. chỉ giữ số liệu đầy đủ và trả lnst, cfo.", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình không muốn mã lnst < 0 hay cfo < 0 ở 2024q4; phải có đủ cả hai, hiển thị lnst và cfo.", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "lowercase", "question": "2025q1 công ty nào đồng thời lnst >= 0 và cfo >= 0? trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "lowercase", "question": "danh sách 2025q3: không lỗ, không âm cfo, không thiếu lnst/cfo; cho xem cả hai chỉ tiêu.", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "lowercase", "question": "2024q1, mã nào doanh thu ít nhất 1000000 triệu đồng và lnst không dương? trả doanh thu và lnst theo tỷ.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "lowercase", "question": "tìm doanh nghiệp 2024q2 dt >= 1200000 triệu, lnst <= 0; nhớ giữ bằng ngưỡng, trả dt và lnst đơn vị tỷ.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu 2024q3 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không bỏ trường hợp hòa vốn: ở 2024q4, lấy lnst <= 0 và dt tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mình dùng triệu: dt không thấp hơn 1800000 triệu ở 2025q1, còn lnst không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc 2025q3: doanh thu >= 2000000 triệu đồng và lnst <= 0 tỷ; xuất mã, doanh thu tỷ, lnst tỷ.", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "lowercase", "question": "top 3 doanh nghiệp doanh thu cao nhất 2024q1 trong số công ty cfo âm, loại trừ hsg. trả doanh thu và cfo.", "question_id": "hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "lowercase", "question": "ở 2024q2, bỏ vnm trước, lọc cfo < 0 rồi chọn 3 mã dt lớn nhất; hòa dt xếp ticker tăng. trả dt và cfo.", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "lowercase", "question": "cho 3 công ty dẫn đầu doanh thu 2024q3 nhưng phải âm tiền kinh doanh, không tính fpt; hiển thị cả dt, cfo.", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không tính nkg: xếp 3 công ty doanh thu lớn nhất 2024q4 sau khi chỉ giữ cfo âm; trả hai chỉ tiêu.", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc cfo âm trong 2025q1, bỏ mã msn, rồi lấy tối đa 3 doanh nghiệp dt cao nhất; hiện dt và cfo.", "question_id": "hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "lowercase", "question": "danh sách dt cao nhất 2025q3 cần đúng tối đa 3 mã thỏa cfo âm; hpg bị loại trước xếp hạng. trả dt, cfo.", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "lowercase", "question": "cho bảng doanh thu, lnst và cfo của hpg trong 2024q1, mỗi chỉ tiêu một cột.", "question_id": "hard1_multi_metric_01"}
+{"changed": true, "perturbation": "lowercase", "question": "hsg 2024q2: cần cùng lúc dt thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": true, "perturbation": "lowercase", "question": "mình xem vnm kỳ 2024q3, đừng chỉ lấy doanh thu: thêm lnst và cfo vào cùng hàng.", "question_id": "hard1_multi_metric_03"}
+{"changed": true, "perturbation": "lowercase", "question": "đối chiếu ba số của fpt tại 2024q4: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "lowercase", "question": "2025q1, nkg bán được bao nhiêu, lãi sau thuế bao nhiêu và cfo bao nhiêu? trả ba chỉ tiêu trong bảng.", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "lowercase", "question": "tra msn 2025q3 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "lowercase", "question": "công ty nào 2024q1 lnst > 0 nhưng cfo < lnst? hiện lnst và cfo.", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "lowercase", "question": "2024q2: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính lnst của nó; trả cả hai số.", "question_id": "hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "lowercase", "question": "so từng dòng 2024q3: net_income > 0 và cfo < net_income. cho mã cùng hai giá trị.", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không so cfo với 0: ở 2024q4, chỉ lấy lnst dương và cfo nhỏ hơn lnst, xuất lnst, cfo.", "question_id": "hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "lowercase", "question": "liệt kê mã 2025q1 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng lnst. trả lnst, cfo.", "question_id": "hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "lowercase", "question": "ở 2025q3 tìm mã 0 < lnst và cfo < lnst; cho đủ hai số để kiểm tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu hpg 2024q1 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "lowercase", "question": "tính tăng trưởng dt của hsg tại 2024q2 so quý ngay trước đó (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "lowercase", "question": "vnm, kỳ 2024q3: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần % tăng doanh thu quý kề trước của fpt ở 2024q4, không dùng tăng cùng kỳ năm trước.", "question_id": "hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "lowercase", "question": "lấy dt nkg 2025q1 chia dt quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "lowercase", "question": "% biến động doanh thu msn giữa 2025q3 và quý ngay trước đó là bao nhiêu? mẫu số phải dương.", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "lowercase", "question": "theo từng năm 2023 đến 2024, liệt kê doanh thu và lnst hpg; không dùng bảng theo quý.", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "lowercase", "question": "xu hướng doanh thu cùng lợi nhuận sau thuế của hsg theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "lowercase", "question": "cần mỗi năm một hàng cho vnm, 2023–2024, gồm dt và lnst từ bảng bctc năm.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "lowercase", "question": "đừng gộp cả giai đoạn: fpt từng năm 2023 tới 2024 có doanh thu, lnst bao nhiêu?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "lowercase", "question": "bảng năm của nkg từ 2023 đến 2025: cột năm, dt, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "lowercase", "question": "so diễn biến hai số doanh thu và lnst msn qua từng năm 2023–2025. không thay lnst bằng net_margin.", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "lowercase", "question": "mã nào lỗ đủ 3 quý liên tiếp kết thúc tại 2024q1, loại trừ hsg?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "lowercase", "question": "không tính vnm, tìm công ty lnst âm cả ba quý liền nhau, quý cuối là 2024q2.", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc công ty lỗ 3 quý liên tiếp đến hết 2024q3, bỏ fpt; thiếu một quý thì không nhận.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "lowercase", "question": "2024q4 là quý kết thúc: lấy mã có đủ 3 lnst quý liên tiếp đều < 0, ngoại trừ nkg.", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần công ty âm lnst trọn 3 quý ngay trước và gồm 2025q1; danh sách không có msn.", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "lowercase", "question": "lỗ cả quý 2025q3 và hai quý kề trước: có những doanh nghiệp nào, không tính hpg?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "lowercase", "question": "trung vị roe ngành thép tại 2024q1 là bao nhiêu? bỏ giá trị thiếu, không lấy bình quân.", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "lowercase", "question": "ở 2024q2, roe chính giữa (median) của nhóm subindustry thép là bao nhiêu?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần median roe các công ty ngành thép 2024q3, mỗi công ty trọng số như nhau, bỏ nan.", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "lowercase", "question": "tính roe trung vị, không phải trung bình, cho các công ty thép kỳ 2024q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "lowercase", "question": "2025q1: lấy phân vị 50% của roe trong subindustry thép, bỏ số liệu thiếu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "lowercase", "question": "báo một số: trung vị roe toàn bộ doanh nghiệp thuộc phân ngành thép tại 2025q3.", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "lowercase", "question": "top 3 doanh nghiệp tăng doanh thu % mạnh nhất năm 2024 so với 2023; chỉ tính năm gốc dương, loại hsg.", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "lowercase", "question": "bỏ vnm, ghép dt năm 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "lowercase", "question": "xếp hạng 3 mã tăng trưởng doanh thu năm 2024 so năm trước cao nhất (%), không tính fpt, năm gốc phải > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "lowercase", "question": "không xếp dt tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại nkg, chỉ mẫu số dương.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "lowercase", "question": "cho 3 mã dẫn đầu growth_pct = (dt 2025/dt 2024 - 1)*100, bỏ msn, bỏ gốc không dương.", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "lowercase", "question": "tăng trưởng doanh thu năm 2025 so năm trước: xếp 3 mã cao nhất, loại hpg; mẫu số > 0, hòa xếp ticker tăng.", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "lowercase", "question": "2024q1: tính biên lợi nhuận ròng gộp của các công ty thép = tổng lnst/tổng dt*100; chỉ cặp đủ dữ liệu, dt > 0.", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "lowercase", "question": "không bình quân các net_margin: ở 2024q2, lấy tổng lnst chia tổng doanh thu nhóm thép nhân 100, dt dương và đủ cặp.", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "lowercase", "question": "biên lnst có trọng số doanh thu ngành thép 2024q3 bao nhiêu? chỉ dùng công ty đủ dt, lnst và dt > 0.", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "lowercase", "question": "cộng lnst và dt của cùng tập công ty thép tại 2024q4, dt > 0, bỏ thiếu một trong hai; tỷ lệ tổng lnst/tổng dt (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": true, "perturbation": "lowercase", "question": "2025q1 toàn phân ngành thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "lowercase", "question": "muốn biên lnst gộp nhóm thép 2025q3, không lấy mean: tổng lợi nhuận/tổng dt nhân 100, chỉ dt dương đủ cặp.", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "lowercase", "question": "lnst hpg năm 2024 hơn năm 2023 bao nhiêu tỷ? lấy hiệu tuyệt đối, không lấy %.", "question_id": "hard1_period_delta_01"}
+{"changed": true, "perturbation": "lowercase", "question": "chênh lệch lợi nhuận sau thuế của hsg: 2024 trừ 2023, đơn vị tỷ đồng.", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "lowercase", "question": "vnm lãi sau thuế năm 2024 tăng/giảm bao nhiêu tỷ so năm trước? trả giá trị có dấu, không %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "lowercase", "question": "tính net_income năm 2024 - net_income năm 2023 của fpt, cho một số tỷ đồng.", "question_id": "hard1_period_delta_04"}
+{"changed": true, "perturbation": "lowercase", "question": "độ lệch lnst nkg giữa 2025 và năm liền trước là mấy tỷ? dương nếu năm sau cao hơn.", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "lowercase", "question": "mình không cần tốc độ tăng: chỉ lấy lnst msn năm 2025 trừ năm trước, đơn vị tỷ.", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "lowercase", "question": "tổng doanh thu 4 quý liên tiếp kết thúc ở 2024q1 của hpg là bao nhiêu? cần đủ 4 giá trị, không cộng cả năm tùy ý.", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "lowercase", "question": "tính doanh thu ttm của hsg đến 2024q2: đúng quý đó và 3 quý kề trước, thiếu một quý thì không tính.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lấy tổng dt vnm cửa sổ 4 quý chốt tại 2024q3, không phải ytd; phải đủ cả 4 quý.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "lowercase", "question": "fpt doanh thu 12 tháng tính tới 2024q4 bao nhiêu? tổng đúng bốn quý liên tiếp có đủ số liệu.", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "lowercase", "question": "cộng revenue của nkg trong 2025q1 với 3 quý ngay trước; trả một số tỷ, không đủ 4 thì thiếu dữ liệu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "lowercase", "question": "tại 2025q3, doanh thu rolling 4 quarters msn là bao nhiêu tỷ? không dùng tổng năm nếu cửa sổ lệch năm.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "lowercase", "question": "công ty nào cfo < 0 ở 2024q1 nhưng lnst năm 2023 > 0? ghép đúng ticker, trả cfo và lnst năm trước.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "lowercase", "question": "lọc cfo âm 2024q2, sau đó đối chiếu bctc năm 2023, chỉ giữ lnst dương; xuất ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "lowercase", "question": "ở 2024q3, mã nào âm tiền kinh doanh trong khi năm trước đó 2023 vẫn lãi sau thuế? hiện hai số.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "lowercase", "question": "ghép quý 2024q4 với năm 2023: cfo quý < 0 và lnst năm > 0, liệt kê mã kèm cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mình cần công ty cfo quý 2025q1 âm nhưng tổng lnst năm 2024 dương, không so lnst cùng quý; trả đủ 2 số.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "lowercase", "question": "cfo tại 2025q3 < 0 and lnst của bctc năm 2024 > 0: bảng ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "lowercase", "question": "tổng doanh thu năm 2024 của nhóm thép chỉ gồm công ty cfo âm, bỏ hsg, là bao nhiêu? không có mã thì trả 0.", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "lowercase", "question": "năm 2024, lọc subindustry thép và cfo < 0, loại vnm, cộng dt các mã còn lại; tổng rỗng bằng 0.", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "lowercase", "question": "không cộng toàn ngành: chỉ công ty thép âm cfo năm 2024, trừ fpt; doanh thu tổng bao nhiêu, rỗng = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "lowercase", "question": "bỏ nkg trước khi tổng hợp: dt năm 2024 nhóm thép có dòng tiền kinh doanh âm, không nhận dt thiếu, rỗng trả 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "lowercase", "question": "cộng revenue năm 2025 cho thép với cfo < 0, ticker != msn; bỏ dt thiếu và trả 0 nếu không có dòng.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu cộng lại của công ty thép năm 2025 có cfo âm là mấy tỷ, ngoại trừ hpg? danh sách rỗng tính 0.", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "lowercase", "question": "công ty nào hiệu quả nhất 2024q1? mình chưa chọn cách đo hiệu quả.", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "lowercase", "question": "xếp hạng 3 doanh nghiệp khỏe nhất 2024q2, chưa có tiêu chí khỏe.", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "lowercase", "question": "vnm 2024q3 có tốt không? chưa rõ mình muốn xét chỉ tiêu nào.", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "lowercase", "question": "so sánh chất lượng fpt với nkg năm 2024, chưa chọn chỉ tiêu chất lượng.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": true, "perturbation": "lowercase", "question": "mã nào tài chính đẹp nhất 2025q1? mình chưa định nghĩa đẹp.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "lowercase", "question": "chọn công ty hoạt động ổn nhất năm 2025, tiêu chí ổn để sau mới quyết.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu hpg quý 3 năm 2024 hay 2025 nhỉ? tôi chưa quyết định năm nào.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "lowercase", "question": "lnst hsg quý 2 hoặc quý 4/2024, mình chưa chọn quý muốn xem.", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "lowercase", "question": "cho roe vnm, năm 2023 hay 2024 thì để tôi chọn lại, chưa cần so sánh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "lowercase", "question": "cfo fpt trong quý i hay iv/2024? chưa rõ kỳ, đừng tự chọn.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": true, "perturbation": "lowercase", "question": "tài sản nkg cuối 2023 hay cuối 2025, hỏi lại tôi để chọn một kỳ.", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "lowercase", "question": "mình hỏi doanh thu msn nhưng đang phân vân quý 1/2025 hay cả năm 2025; chưa chốt loại kỳ.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu mã zzz 2024q1 là bao nhiêu?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "lowercase", "question": "cfo qqq năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "lowercase", "question": "lnst mã zzx quý 2024q3 là bao nhiêu?", "question_id": "hard1_unknown_entity_03"}
+{"changed": true, "perturbation": "lowercase", "question": "roe mã qzz năm 2024?", "question_id": "hard1_unknown_entity_04"}
+{"changed": true, "perturbation": "lowercase", "question": "tài sản mã zxq ở 2025q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "lowercase", "question": "doanh thu mã xqz năm 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": true, "perturbation": "lowercase", "question": "eps của hpg 2024q1 bao nhiêu?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "lowercase", "question": "ebitda của hsg năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "lowercase", "question": "p/e của vnm ở 2024q3 bao nhiêu lần?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "lowercase", "question": "p/b của fpt cuối năm 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": true, "perturbation": "lowercase", "question": "biên lợi nhuận gộp của nkg 2025q1?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "lowercase", "question": "lãi cơ bản trên cổ phiếu của msn năm 2025 bao nhiêu?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "typo", "question": "Quý 2024Q1, liệt kê mã có daonh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "typo", "question": "Trong 2024Q2, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một torng LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "hard1_nested_logic_02"}
+{"changed": true, "perturbation": "typo", "question": "Lọc 2024Q3: (LNST âm HOẶC dòng tềin kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "hard1_nested_logic_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần doanh thu, LNST, CFO của các mã 2024Q4 tỏha doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "typo", "question": "Ở 2025Q1, lấy công ty doanh thu trên 1800 tỷ, kèm đềiu kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "typo", "question": "Đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở 2025Q3, sau đó giữ LSNT âm hoặc CFO âm; trả đủ số liệu.", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "typo", "question": "2024Q1: lệit kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "typo", "question": "Lấy công ty 2024Q2 có cả LNST và CFO kôhng âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "typo", "question": "Trong 2024Q3, loại công ty lỗ HOẶC tiền knih doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình khnôg muốn mã LNST < 0 hay CFO < 0 ở 2024Q4; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "typo", "question": "2025Q1 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tềin từ kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "typo", "question": "Danh sách 2025Q3: không lỗ, không âm CFO, không thếiu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "typo", "question": "2024Q1, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST kôhng dương? Trả doanh thu và LNST theo tỷ.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "typo", "question": "Tìm daonh nghiệp 2024Q2 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "typo", "question": "Donah thu 2024Q3 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "typo", "question": "Không bỏ trường hợp hòa vốn: ở 2024Q4, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hểin thị đơn vị tỷ.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "typo", "question": "Mình dnùg triệu: DT không thấp hơn 1800000 triệu ở 2025Q1, còn LNST không vượt 0; bảng kết quả đổi về tỷ.", "question_id": "hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "typo", "question": "Lọc 2025Q3: doanh thu >= 2000000 triệu đồng VÀ LSNT <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "typo", "question": "Top 3 doanh nghiệp doanh thu cao nhất 2024Q1 torng số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "typo", "question": "Ở 2024Q2, bỏ VNM trước, lọc CFO < 0 rồi cọhn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "typo", "question": "Cho 3 công ty dẫn đầu doanh thu 2024Q3 nhưng phải âm tiền knih doanh, không tính FPT; hiển thị cả DT, CFO.", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "typo", "question": "Không tníh NKG: xếp 3 công ty doanh thu lớn nhất 2024Q4 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "typo", "question": "Lọc CFO âm trong 2025Q1, bỏ mã MSN, rồi lấy tối đa 3 doanh nhgiệp DT cao nhất; hiện DT và CFO.", "question_id": "hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "typo", "question": "Dnah sách DT cao nhất 2025Q3 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "typo", "question": "Cho bảng doanh thu, LNST và CFO của HPG trong 2024Q1, mỗi chỉ têiu một cột.", "question_id": "hard1_multi_metric_01"}
+{"changed": true, "perturbation": "typo", "question": "HSG 2024Q2: cần cùng lúc DT thuần, lợi nhậun sau thuế, dòng tiền kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": true, "perturbation": "typo", "question": "Mình xem VNM kỳ 2024Q3, đừng chỉ lấy doanh thu: thêm LSNT và CFO vào cùng hàng.", "question_id": "hard1_multi_metric_03"}
+{"changed": true, "perturbation": "typo", "question": "Đối chiếu ba số của FPT tại 2024Q4: doanh thu, lợi nhuận sau thuế, tiền từ hoạt đnộg kinh doanh.", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "typo", "question": "2025Q1, NKG bán đợưc bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng.", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "typo", "question": "Tra MSN 2025Q3 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng bêin lợi nhuận.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "typo", "question": "Công ty nào 2024Q1 LNST > 0 nhnưg CFO < LNST? Hiện LNST và CFO.", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "typo", "question": "2024Q2: lấy doanh nghiệp lãi sau thuế dương mà tềin kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "typo", "question": "So từng dnòg 2024Q3: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "typo", "question": "Không so CFO với 0: ở 2024Q4, chỉ lấy LNST dưnơg và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "typo", "question": "Liệt kê mã 2025Q1 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh cưha bằng LNST. Trả LNST, CFO.", "question_id": "hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "typo", "question": "Ở 2025Q3 tìm mã 0 < LSNT và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "typo", "question": "Daonh thu HPG 2024Q1 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ?", "question_id": "hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "typo", "question": "Tính tăng trưởng DT của HSG tại 2024Q2 so quý ngay tưrớc đó (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "typo", "question": "VNM, kỳ 2024Q3: doanh thu thay đổi phần tărm thế nào so với quý trước?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần % tăng doanh thu quý kề trước của FPT ở 2024Q4, không dùng tăng cnùg kỳ năm trước.", "question_id": "hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "typo", "question": "Lấy DT NKG 2025Q1 chia DT quý trước, trừ 1 rồi nâhn 100; cho một con số %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "typo", "question": "% biến động doanh thu MSN giữa 2025Q3 và quý ngay trước đó là bao nhiêu? Mẫu số pảhi dương.", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "typo", "question": "Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; khnôg dùng bảng theo quý.", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "typo", "question": "Xu hướng donah thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "typo", "question": "Cần mỗi năm một hnàg cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "typo", "question": "Đnừg gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "typo", "question": "Bnảg năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "typo", "question": "So diễn biến hai số doanh thu và LSNT MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin.", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "typo", "question": "Mã nào lỗ đủ 3 quý liên tếip kết thúc tại 2024Q1, loại trừ HSG?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "typo", "question": "Không tníh VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là 2024Q2.", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "typo", "question": "Lọc công ty lỗ 3 quý liên tếip đến hết 2024Q3, bỏ FPT; thiếu một quý thì không nhận.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "typo", "question": "2024Q4 là quý kết thúc: lấy mã có đủ 3 LSNT quý liên tiếp đều < 0, ngoại trừ NKG.", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần cnôg ty âm LNST trọn 3 quý ngay trước và gồm 2025Q1; danh sách không có MSN.", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "typo", "question": "Lỗ cả quý 2025Q3 và hai quý kề trước: có những doanh nghiệp nào, không tníh HPG?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "typo", "question": "Trung vị ROE ngành thép tại 2024Q1 là bao nhiêu? Bỏ giá trị thiếu, kôhng lấy bình quân.", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "typo", "question": "Ở 2024Q2, ROE chính giữa (median) của nhóm subnidustry Thép là bao nhiêu?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần median ROE các công ty ngành téhp 2024Q3, mỗi công ty trọng số như nhau, bỏ NaN.", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "typo", "question": "Tníh ROE trung vị, không phải trung bình, cho các công ty thép kỳ 2024Q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "typo", "question": "2025Q1: lấy phân vị 50% của ROE trong subnidustry Thép, bỏ số liệu thiếu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "typo", "question": "Báo một số: trung vị ROE toàn bộ doanh nghệip thuộc phân ngành Thép tại 2025Q3.", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "typo", "question": "Top 3 doanh nhgiệp tăng doanh thu % mạnh nhất năm 2024 so với 2023; chỉ tính năm gốc dương, loại HSG.", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "typo", "question": "Bỏ VNM, géhp DT năm 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "typo", "question": "Xếp hạng 3 mã tăng trưởng doanh thu năm 2024 so năm tưrớc cao nhất (%), không tính FPT, năm gốc phải > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "typo", "question": "Khnôg xếp DT tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại NKG, chỉ mẫu số dương.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "typo", "question": "Cho 3 mã dẫn đầu growth_pct = (DT 2025/DT 2024 - 1)*100, bỏ MSN, bỏ gốc kôhng dương.", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "typo", "question": "Tăng trưởng doanh thu năm 2025 so năm trước: xếp 3 mã cao nhất, lạoi HPG; mẫu số > 0, hòa xếp ticker tăng.", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "typo", "question": "2024Q1: tính biên lợi nuhận ròng gộp của các công ty thép = tổng LNST/tổng DT*100; chỉ cặp đủ dữ liệu, DT > 0.", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "typo", "question": "Không bình quân các net_margin: ở 2024Q2, lấy tnổg LNST chia tổng doanh thu nhóm Thép nhân 100, DT dương và đủ cặp.", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "typo", "question": "Bêin LNST có trọng số doanh thu ngành thép 2024Q3 bao nhiêu? Chỉ dùng công ty đủ DT, LNST và DT > 0.", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "typo", "question": "Cộng LNST và DT của cùng tập công ty thép tại 2024Q4, DT > 0, bỏ thiếu một trong hai; tỷ lệ tnổg LNST/tổng DT (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": true, "perturbation": "typo", "question": "2025Q1 tàon phân ngành Thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "typo", "question": "Muốn biên LNST gộp nóhm thép 2025Q3, không lấy mean: tổng lợi nhuận/tổng DT nhân 100, chỉ DT dương đủ cặp.", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "typo", "question": "LSNT HPG năm 2024 hơn năm 2023 bao nhiêu tỷ? Lấy hiệu tuyệt đối, không lấy %.", "question_id": "hard1_period_delta_01"}
+{"changed": true, "perturbation": "typo", "question": "Cêhnh lệch lợi nhuận sau thuế của HSG: 2024 trừ 2023, đơn vị tỷ đồng.", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "typo", "question": "VNM lãi sau thuế năm 2024 tăng/giảm bao nhiêu tỷ so năm trước? Trả giá trị có dấu, khnôg %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "typo", "question": "Tníh net_income năm 2024 - net_income năm 2023 của FPT, cho một số tỷ đồng.", "question_id": "hard1_period_delta_04"}
+{"changed": true, "perturbation": "typo", "question": "Độ lcệh LNST NKG giữa 2025 và năm liền trước là mấy tỷ? Dương nếu năm sau cao hơn.", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "typo", "question": "Mình không cần tốc độ tăng: chỉ lấy LSNT MSN năm 2025 trừ năm trước, đơn vị tỷ.", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "typo", "question": "Tổng doanh thu 4 quý liên tếip kết thúc ở 2024Q1 của HPG là bao nhiêu? Cần đủ 4 giá trị, không cộng cả năm tùy ý.", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "typo", "question": "Tníh doanh thu TTM của HSG đến 2024Q2: đúng quý đó và 3 quý kề trước, thiếu một quý thì không tính.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "typo", "question": "Lấy tổng DT VNM cửa sổ 4 quý chốt tại 2024Q3, không phải YTD; pảhi đủ cả 4 quý.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "typo", "question": "FPT doanh thu 12 tháng tính tới 2024Q4 bao nhiêu? Tổng đúng bốn quý lêin tiếp có đủ số liệu.", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "typo", "question": "Cộng revenue của NKG trong 2025Q1 với 3 quý nagy trước; trả một số tỷ, không đủ 4 thì thiếu dữ liệu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "typo", "question": "Tại 2025Q3, doanh thu rolling 4 quarters MSN là bao nihêu tỷ? Không dùng tổng năm nếu cửa sổ lệch năm.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "typo", "question": "Công ty nào CFO < 0 ở 2024Q1 nhưng LSNT năm 2023 > 0? Ghép đúng ticker, trả CFO và LNST năm trước.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "typo", "question": "Lọc CFO âm 2024Q2, sau đó đối chiếu BTCC năm 2023, chỉ giữ LNST dương; xuất ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "typo", "question": "Ở 2024Q3, mã nào âm tiền kinh doanh trong khi năm trước đó 2023 vẫn lãi sau thuế? Hệin hai số.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "typo", "question": "Ghép quý 2024Q4 với năm 2023: CFO quý < 0 và LSNT năm > 0, liệt kê mã kèm cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "typo", "question": "Mình cần cnôg ty CFO quý 2025Q1 âm nhưng tổng LNST năm 2024 dương, không so LNST cùng quý; trả đủ 2 số.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "typo", "question": "CFO tại 2025Q3 < 0 AND LNST của BCTC năm 2024 > 0: bnảg ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "typo", "question": "Tổng doanh thu năm 2024 của nhóm Téhp chỉ gồm công ty CFO âm, bỏ HSG, là bao nhiêu? Không có mã thì trả 0.", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "typo", "question": "Năm 2024, lọc subindustry Thép và cfo < 0, loại VNM, cộng DT các mã còn lại; tnổg rỗng bằng 0.", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "typo", "question": "Không cộng toàn ngành: chỉ công ty thép âm CFO năm 2024, trừ FPT; daonh thu tổng bao nhiêu, rỗng = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "typo", "question": "Bỏ NKG trước khi tổng hợp: DT năm 2024 nóhm thép có dòng tiền kinh doanh âm, không nhận DT thiếu, rỗng trả 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "typo", "question": "Cộng revenue năm 2025 cho Thép với cfo < 0, ticker != MSN; bỏ DT thiếu và trả 0 nếu kôhng có dòng.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "typo", "question": "Doanh thu cộng lại của công ty thép năm 2025 có CFO âm là mấy tỷ, ngoại trừ HPG? Dnah sách rỗng tính 0.", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "typo", "question": "Công ty nào hiệu quả nhất 2024Q1? Mnìh chưa chọn cách đo hiệu quả.", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "typo", "question": "Xếp hạng 3 doanh ngihệp khỏe nhất 2024Q2, chưa có tiêu chí khỏe.", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "typo", "question": "VNM 2024Q3 có tốt không? Chưa rõ mnìh muốn xét chỉ tiêu nào.", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "typo", "question": "So sánh cấht lượng FPT với NKG năm 2024, chưa chọn chỉ tiêu chất lượng.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": true, "perturbation": "typo", "question": "Mã nào tài chính đẹp nhất 2025Q1? Mnìh chưa định nghĩa đẹp.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "typo", "question": "Chọn cnôg ty hoạt động ổn nhất năm 2025, tiêu chí ổn để sau mới quyết.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "typo", "question": "Doanh thu HPG quý 3 năm 2024 hay 2025 nhỉ? Tôi cưha quyết định năm nào.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "typo", "question": "LNST HSG quý 2 hoặc quý 4/2024, mình cưha chọn quý muốn xem.", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "typo", "question": "Cho ROE VNM, năm 2023 hay 2024 thì để tôi cọhn lại, chưa cần so sánh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "typo", "question": "CFO FPT trong quý I hay IV/2024? Cưha rõ kỳ, đừng tự chọn.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": true, "perturbation": "typo", "question": "Tài sản NKG cuối 2023 hay cuối 2025, hỏi lại tôi để cọhn một kỳ.", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "typo", "question": "Mình hỏi doanh thu MSN nhưng đang phân vân quý 1/2025 hay cả năm 2025; cưha chốt loại kỳ.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "typo", "question": "Donah thu mã ZZZ 2024Q1 là bao nhiêu?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "typo", "question": "CFO QQQ năm 2024 bao nhêiu tỷ?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "typo", "question": "LSNT mã ZZX quý 2024Q3 là bao nhiêu?", "question_id": "hard1_unknown_entity_03"}
+{"changed": false, "perturbation": "typo", "question": "ROE mã QZZ năm 2024?", "question_id": "hard1_unknown_entity_04"}
+{"changed": false, "perturbation": "typo", "question": "Tài sản mã ZXQ ở 2025Q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "typo", "question": "Daonh thu mã XQZ năm 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": false, "perturbation": "typo", "question": "EPS của HPG 2024Q1 bao nhiêu?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "typo", "question": "EBTIDA của HSG năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "typo", "question": "P/E của VNM ở 2024Q3 bao nihêu lần?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "typo", "question": "P/B của FPT cốui năm 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": true, "perturbation": "typo", "question": "Bêin lợi nhuận gộp của NKG 2025Q1?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "typo", "question": "Lãi cơ bản têrn cổ phiếu của MSN năm 2025 bao nhiêu?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi quý 2024Q1, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, trong 2024Q2, chỉ giữ doanh nghiệp DT trên 1200 tỷ, đồng thời ít nhất một trong LNST hay CFO âm; cho xem DT, LNST, CFO. với", "question_id": "hard1_nested_logic_02"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, lọc 2024Q3: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số. với", "question_id": "hard1_nested_logic_03"}
+{"changed": true, "perturbation": "filler", "question": "Mình cần doanh thu, LNST, CFO của các mã 2024Q4 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0). ạ", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi ở 2025Q1, lấy công ty doanh thu trên 1800 tỷ, kèm điều kiện một trong hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột. nhé", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "filler", "question": "Đừng lấy tất cả công ty lỗ: chỉ xét doanh thu > 2000 tỷ ở 2025Q3, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu. ạ", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, 2024Q1: liệt kê doanh nghiệp, bỏ những mã có LNST âm hoặc CFO âm; không nhận giá trị thiếu. Trả LNST và CFO. với", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "filler", "question": "Lấy công ty 2024Q2 có cả LNST và CFO không âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó. ạ", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết trong 2024Q3, loại công ty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết mình không muốn mã LNST < 0 hay CFO < 0 ở 2024Q4; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, 2025Q1 công ty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh. với", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi danh sách 2025Q3: không lỗ, không âm CFO, không thiếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết 2024Q1, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST không dương? Trả doanh thu và LNST theo tỷ.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tìm doanh nghiệp 2024Q2 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi doanh thu 2024Q3 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ. nhé", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết không bỏ trường hợp hòa vốn: ở 2024Q4, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "filler", "question": "Mình dùng triệu: DT không thấp hơn 1800000 triệu ở 2025Q1, còn LNST không vượt 0; bảng kết quả đổi về tỷ. ạ", "question_id": "hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lọc 2025Q3: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ. nhé", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi top 3 doanh nghiệp doanh thu cao nhất 2024Q1 trong số công ty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết ở 2024Q2, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "filler", "question": "Cho 3 công ty dẫn đầu doanh thu 2024Q3 nhưng phải âm tiền kinh doanh, không tính FPT; hiển thị cả DT, CFO. ạ", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "filler", "question": "Không tính NKG: xếp 3 công ty doanh thu lớn nhất 2024Q4 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu. ạ", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lọc CFO âm trong 2025Q1, bỏ mã MSN, rồi lấy tối đa 3 doanh nghiệp DT cao nhất; hiện DT và CFO. nhé", "question_id": "hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi danh sách DT cao nhất 2025Q3 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO. nhé", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "filler", "question": "Cho bảng doanh thu, LNST và CFO của HPG trong 2024Q1, mỗi chỉ tiêu một cột. ạ", "question_id": "hard1_multi_metric_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, HSG 2024Q2: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh. với", "question_id": "hard1_multi_metric_02"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, mình xem VNM kỳ 2024Q3, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng. với", "question_id": "hard1_multi_metric_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi đối chiếu ba số của FPT tại 2024Q4: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh. nhé", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, 2025Q1, NKG bán được bao nhiêu, lãi sau thuế bao nhiêu và CFO bao nhiêu? Trả ba chỉ tiêu trong bảng. với", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tra MSN 2025Q3 với đủ cột revenue, net_income, cfo, không thay lợi nhuận bằng biên lợi nhuận.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi công ty nào 2024Q1 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi 2024Q2: lấy doanh nghiệp lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "filler", "question": "So từng dòng 2024Q3: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị. ạ", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "filler", "question": "Không so CFO với 0: ở 2024Q4, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO. ạ", "question_id": "hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết liệt kê mã 2025Q1 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết ở 2025Q3 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "filler", "question": "Doanh thu HPG 2024Q1 tăng bao nhiêu % so với quý liền trước, không phải cùng kỳ ạ?", "question_id": "hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "filler", "question": "Tính tăng trưởng DT của HSG tại 2024Q2 so quý ngay trước đó (%). ạ", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi vNM, kỳ 2024Q3: doanh thu thay đổi phần trăm thế nào so với quý trước?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết mình cần % tăng doanh thu quý kề trước của FPT ở 2024Q4, không dùng tăng cùng kỳ năm trước.", "question_id": "hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, lấy DT NKG 2025Q1 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %. với", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết % biến động doanh thu MSN giữa 2025Q3 và quý ngay trước đó là bao nhiêu? Mẫu số phải dương.", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "filler", "question": "Theo từng năm 2023 đến 2024, liệt kê doanh thu và LNST HPG; không dùng bảng theo quý. ạ", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi đừng gộp cả giai đoạn: FPT từng năm 2023 tới 2024 có doanh thu, LNST bao nhiêu?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "filler", "question": "Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng. ạ", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, so diễn biến hai số doanh thu và LNST MSN qua từng năm 2023–2025. Không thay LNST bằng net_margin. với", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, mã nào lỗ đủ 3 quý liên tiếp kết thúc tại 2024Q1, loại trừ HSG với?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "filler", "question": "Không tính VNM, tìm công ty LNST âm cả ba quý liền nhau, quý cuối là 2024Q2. ạ", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, lọc công ty lỗ 3 quý liên tiếp đến hết 2024Q3, bỏ FPT; thiếu một quý thì không nhận. với", "question_id": "hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi 2024Q4 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG. nhé", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, mình cần công ty âm LNST trọn 3 quý ngay trước và gồm 2025Q1; danh sách không có MSN. với", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi lỗ cả quý 2025Q3 và hai quý kề trước: có những doanh nghiệp nào, không tính HPG?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi trung vị ROE ngành thép tại 2024Q1 là bao nhiêu? Bỏ giá trị thiếu, không lấy bình quân. nhé", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết ở 2024Q2, ROE chính giữa (median) của nhóm subindustry Thép là bao nhiêu?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "filler", "question": "Mình cần median ROE các công ty ngành thép 2024Q3, mỗi công ty trọng số như nhau, bỏ NaN. ạ", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tính ROE trung vị, không phải trung bình, cho các công ty thép kỳ 2024Q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi 2025Q1: lấy phân vị 50% của ROE trong subindustry Thép, bỏ số liệu thiếu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "filler", "question": "Báo một số: trung vị ROE toàn bộ doanh nghiệp thuộc phân ngành Thép tại 2025Q3. ạ", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "filler", "question": "Top 3 doanh nghiệp tăng doanh thu % mạnh nhất năm 2024 so với 2023; chỉ tính năm gốc dương, loại HSG. ạ", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi bỏ VNM, ghép DT năm 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi xếp hạng 3 mã tăng trưởng doanh thu năm 2024 so năm trước cao nhất (%), không tính FPT, năm gốc phải > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi không xếp DT tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại NKG, chỉ mẫu số dương.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi cho 3 mã dẫn đầu growth_pct = (DT 2025/DT 2024 - 1)*100, bỏ MSN, bỏ gốc không dương.", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "filler", "question": "Tăng trưởng doanh thu năm 2025 so năm trước: xếp 3 mã cao nhất, loại HPG; mẫu số > 0, hòa xếp ticker tăng. ạ", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi 2024Q1: tính biên lợi nhuận ròng gộp của các công ty thép = tổng LNST/tổng DT*100; chỉ cặp đủ dữ liệu, DT > 0. nhé", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi không bình quân các net_margin: ở 2024Q2, lấy tổng LNST chia tổng doanh thu nhóm Thép nhân 100, DT dương và đủ cặp. nhé", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi biên LNST có trọng số doanh thu ngành thép 2024Q3 bao nhiêu? Chỉ dùng công ty đủ DT, LNST và DT > 0. nhé", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "filler", "question": "Cộng LNST và DT của cùng tập công ty thép tại 2024Q4, DT > 0, bỏ thiếu một trong hai; tỷ lệ tổng LNST/tổng DT (%). ạ", "question_id": "hard1_weighted_margin_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết 2025Q1 toàn phân ngành Thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi muốn biên LNST gộp nhóm thép 2025Q3, không lấy mean: tổng lợi nhuận/tổng DT nhân 100, chỉ DT dương đủ cặp. nhé", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, lNST HPG năm 2024 hơn năm 2023 bao nhiêu tỷ? Lấy hiệu tuyệt đối, không lấy %. với", "question_id": "hard1_period_delta_01"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi chênh lệch lợi nhuận sau thuế của HSG: 2024 trừ 2023, đơn vị tỷ đồng.", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi VNM lãi sau thuế năm 2024 tăng/giảm bao nhiêu tỷ so năm trước? Trả giá trị có dấu, không %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "filler", "question": "Tính net_income năm 2024 - net_income năm 2023 của FPT, cho một số tỷ đồng. ạ", "question_id": "hard1_period_delta_04"}
+{"changed": true, "perturbation": "filler", "question": "Độ lệch LNST NKG giữa 2025 và năm liền trước là mấy tỷ? Dương nếu năm sau cao hơn. ạ", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi mình không cần tốc độ tăng: chỉ lấy LNST MSN năm 2025 trừ năm trước, đơn vị tỷ. nhé", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tổng doanh thu 4 quý liên tiếp kết thúc ở 2024Q1 của HPG là bao nhiêu? Cần đủ 4 giá trị, không cộng cả năm tùy ý.", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi tính doanh thu TTM của HSG đến 2024Q2: đúng quý đó và 3 quý kề trước, thiếu một quý thì không tính.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi lấy tổng DT VNM cửa sổ 4 quý chốt tại 2024Q3, không phải YTD; phải đủ cả 4 quý.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "filler", "question": "FPT doanh thu 12 tháng tính tới 2024Q4 bao nhiêu? Tổng đúng bốn quý liên tiếp có đủ số liệu. ạ", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết cộng revenue của NKG trong 2025Q1 với 3 quý ngay trước; trả một số tỷ, không đủ 4 thì thiếu dữ liệu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tại 2025Q3, doanh thu rolling 4 quarters MSN là bao nhiêu tỷ? Không dùng tổng năm nếu cửa sổ lệch năm.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "filler", "question": "Công ty nào CFO < 0 ở 2024Q1 nhưng LNST năm 2023 > 0? Ghép đúng ticker, trả CFO và LNST năm trước. ạ", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "filler", "question": "Lọc CFO âm 2024Q2, sau đó đối chiếu BCTC năm 2023, chỉ giữ LNST dương; xuất ticker, cfo, prior_net_income. ạ", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết ở 2024Q3, mã nào âm tiền kinh doanh trong khi năm trước đó 2023 vẫn lãi sau thuế? Hiện hai số.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi ghép quý 2024Q4 với năm 2023: CFO quý < 0 và LNST năm > 0, liệt kê mã kèm cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết mình cần công ty CFO quý 2025Q1 âm nhưng tổng LNST năm 2024 dương, không so LNST cùng quý; trả đủ 2 số.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi CFO tại 2025Q3 < 0 AND LNST của BCTC năm 2024 > 0: bảng ticker, cfo, prior_net_income. nhé", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, tổng doanh thu năm 2024 của nhóm Thép chỉ gồm công ty CFO âm, bỏ HSG, là bao nhiêu? Không có mã thì trả 0. với", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi năm 2024, lọc subindustry Thép và cfo < 0, loại VNM, cộng DT các mã còn lại; tổng rỗng bằng 0. nhé", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi không cộng toàn ngành: chỉ công ty thép âm CFO năm 2024, trừ FPT; doanh thu tổng bao nhiêu, rỗng = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết bỏ NKG trước khi tổng hợp: DT năm 2024 nhóm thép có dòng tiền kinh doanh âm, không nhận DT thiếu, rỗng trả 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết cộng revenue năm 2025 cho Thép với cfo < 0, ticker != MSN; bỏ DT thiếu và trả 0 nếu không có dòng.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi doanh thu cộng lại của công ty thép năm 2025 có CFO âm là mấy tỷ, ngoại trừ HPG? Danh sách rỗng tính 0. nhé", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi công ty nào hiệu quả nhất 2024Q1? Mình chưa chọn cách đo hiệu quả. nhé", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, xếp hạng 3 doanh nghiệp khỏe nhất 2024Q2, chưa có tiêu chí khỏe. với", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "filler", "question": "VNM 2024Q3 có tốt không? Chưa rõ mình muốn xét chỉ tiêu nào. ạ", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết so sánh chất lượng FPT với NKG năm 2024, chưa chọn chỉ tiêu chất lượng.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết mã nào tài chính đẹp nhất 2025Q1? Mình chưa định nghĩa đẹp.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, chọn công ty hoạt động ổn nhất năm 2025, tiêu chí ổn để sau mới quyết. với", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi doanh thu HPG quý 3 năm 2024 hay 2025 nhỉ? Tôi chưa quyết định năm nào.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi lNST HSG quý 2 hoặc quý 4/2024, mình chưa chọn quý muốn xem. nhé", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi cho ROE VNM, năm 2023 hay 2024 thì để tôi chọn lại, chưa cần so sánh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết CFO FPT trong quý I hay IV/2024? Chưa rõ kỳ, đừng tự chọn.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, tài sản NKG cuối 2023 hay cuối 2025, hỏi lại tôi để chọn một kỳ. với", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi mình hỏi doanh thu MSN nhưng đang phân vân quý 1/2025 hay cả năm 2025; chưa chốt loại kỳ.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết doanh thu mã ZZZ 2024Q1 là bao nhiêu?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết CFO QQQ năm 2024 bao nhiêu tỷ?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi lNST mã ZZX quý 2024Q3 là bao nhiêu?", "question_id": "hard1_unknown_entity_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi ROE mã QZZ năm 2024 nhé?", "question_id": "hard1_unknown_entity_04"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết tài sản mã ZXQ ở 2025Q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "filler", "question": "Doanh thu mã XQZ năm 2025 ạ?", "question_id": "hard1_unknown_entity_06"}
+{"changed": true, "perturbation": "filler", "question": "EPS của HPG 2024Q1 bao nhiêu ạ?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "filler", "question": "EBITDA của HSG năm 2024 bao nhiêu tỷ ạ?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "filler", "question": "mình cần biết p/E của VNM ở 2024Q3 bao nhiêu lần?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "filler", "question": "ad ơi p/B của FPT cuối năm 2024 nhé?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": true, "perturbation": "filler", "question": "bạn ơi, biên lợi nhuận gộp của NKG 2025Q1 với?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "filler", "question": "cho mình hỏi lãi cơ bản trên cổ phiếu của MSN năm 2025 bao nhiêu?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "teencode", "question": "q2024Q1, liệt kê mã có doanh thu > 1000 tỷ và (LNST < 0 hoặc CFO < 0). Trả cả ba chỉ tiêu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "teencode", "question": "trg 2024Q2, chỉ giữ dn DT trên 1200 tỷ, đồng thời ít nhất một trg LNST hay CFO âm; cho xem DT, LNST, CFO.", "question_id": "hard1_nested_logic_02"}
+{"changed": false, "perturbation": "teencode", "question": "Lọc 2024Q3: (LNST âm HOẶC dòng tiền kinh doanh âm) VÀ doanh thu vượt 1400 tỷ; hiển thị cả 3 số.", "question_id": "hard1_nested_logic_03"}
+{"changed": false, "perturbation": "teencode", "question": "Mình cần doanh thu, LNST, CFO của các mã 2024Q4 thỏa doanh thu > 1600 tỷ và (CFO < 0 hoặc LNST < 0).", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "teencode", "question": "Ở 2025Q1, lấy cty doanh thu trên 1800 tỷ, kèm điều kiện một trg hai chỉ tiêu LNST, CFO âm. Xuất đủ ba cột.", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "teencode", "question": "Đừng lấy tất cả cty lỗ: chỉ xét doanh thu > 2000 tỷ ở 2025Q3, sau đó giữ LNST âm hoặc CFO âm; trả đủ số liệu.", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "teencode", "question": "2024Q1: liệt kê dn, bỏ nhg mã có LNST âm hoặc CFO âm; ko nhận giá trị thiếu. Trả LNST và CFO.", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "teencode", "question": "Lấy cty 2024Q2 có cả LNST và CFO ko âm, kể cả bằng 0; thiếu chỉ tiêu nào thì bỏ. Hiện hai số đó.", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "teencode", "question": "trg 2024Q3, loại cty lỗ HOẶC tiền kinh doanh âm. Chỉ giữ số liệu đầy đủ và trả LNST, CFO.", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "teencode", "question": "Mình ko muốn mã LNST < 0 hay CFO < 0 ở 2024Q4; phải có đủ cả hai, hiển thị LNST và CFO.", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "teencode", "question": "2025Q1 cty nào đồng thời LNST >= 0 và CFO >= 0? Trả mã, lợi nhuận và tiền từ kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "teencode", "question": "Danh sách 2025Q3: ko lỗ, ko âm CFO, ko thiếu LNST/CFO; cho xem cả hai chỉ tiêu.", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "teencode", "question": "2024Q1, mã nào doanh thu ít nhất 1000000 triệu đồng và LNST ko dương? Trả doanh thu và LNST theo tỷ.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "teencode", "question": "Tìm dn 2024Q2 DT >= 1200000 triệu, LNST <= 0; nhớ giữ bằng ngưỡng, trả DT và LNST đơn vị tỷ.", "question_id": "hard1_inclusive_unit_02"}
+{"changed": false, "perturbation": "teencode", "question": "Doanh thu 2024Q3 từ 1400000 triệu đồng trở lên, lợi nhuận sau thuế tối đa 0: liệt kê mã và hai giá trị bằng tỷ.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko bỏ trường hợp hòa vốn: ở 2024Q4, lấy LNST <= 0 và DT tối thiểu 1600000 triệu, hiển thị đơn vị tỷ.", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "teencode", "question": "Mình dùng triệu: DT ko thấp hơn 1800000 triệu ở 2025Q1, còn LNST ko vượt 0; bảng kết quả đổi về tỷ.", "question_id": "hard1_inclusive_unit_05"}
+{"changed": false, "perturbation": "teencode", "question": "Lọc 2025Q3: doanh thu >= 2000000 triệu đồng VÀ LNST <= 0 tỷ; xuất mã, doanh thu tỷ, LNST tỷ.", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "teencode", "question": "Top 3 dn doanh thu cao nhất 2024Q1 trg số cty CFO âm, loại trừ HSG. Trả doanh thu và CFO.", "question_id": "hard1_filtered_rank_01"}
+{"changed": false, "perturbation": "teencode", "question": "Ở 2024Q2, bỏ VNM trước, lọc CFO < 0 rồi chọn 3 mã DT lớn nhất; hòa DT xếp ticker tăng. Trả DT và CFO.", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "teencode", "question": "Cho 3 cty dẫn đầu doanh thu 2024Q3 nhưng phải âm tiền kinh doanh, ko tính FPT; hiển thị cả DT, CFO.", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko tính NKG: xếp 3 cty doanh thu lớn nhất 2024Q4 sau khi chỉ giữ CFO âm; trả hai chỉ tiêu.", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc CFO âm trg 2025Q1, bỏ mã MSN, rồi lấy tối đa 3 dn DT cao nhất; hiện DT và CFO.", "question_id": "hard1_filtered_rank_05"}
+{"changed": false, "perturbation": "teencode", "question": "Danh sách DT cao nhất 2025Q3 cần đúng tối đa 3 mã thỏa CFO âm; HPG bị loại trước xếp hạng. Trả DT, CFO.", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "teencode", "question": "Cho bảng doanh thu, LNST và CFO của HPG trg 2024Q1, mỗi chỉ tiêu một cột.", "question_id": "hard1_multi_metric_01"}
+{"changed": false, "perturbation": "teencode", "question": "HSG 2024Q2: cần cùng lúc DT thuần, lợi nhuận sau thuế, dòng tiền kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": false, "perturbation": "teencode", "question": "Mình xem VNM kỳ 2024Q3, đừng chỉ lấy doanh thu: thêm LNST và CFO vào cùng hàng.", "question_id": "hard1_multi_metric_03"}
+{"changed": false, "perturbation": "teencode", "question": "Đối chiếu ba số của FPT tại 2024Q4: doanh thu, lợi nhuận sau thuế, tiền từ hoạt động kinh doanh.", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "teencode", "question": "2025Q1, NKG bán dc bn, lãi sau thuế bn và CFO bn? Trả ba chỉ tiêu trg bảng.", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "teencode", "question": "Tra MSN 2025Q3 vs đủ cột revenue, net_income, cfo, ko thay lợi nhuận bằng biên lợi nhuận.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "teencode", "question": "cty nào 2024Q1 LNST > 0 nhưng CFO < LNST? Hiện LNST và CFO.", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "teencode", "question": "2024Q2: lấy dn lãi sau thuế dương mà tiền kinh doanh thấp hơn chính LNST của nó; trả cả hai số.", "question_id": "hard1_metric_comparison_02"}
+{"changed": false, "perturbation": "teencode", "question": "So từng dòng 2024Q3: net_income > 0 và cfo < net_income. Cho mã cùng hai giá trị.", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko so CFO vs 0: ở 2024Q4, chỉ lấy LNST dương và CFO nhỏ hơn LNST, xuất LNST, CFO.", "question_id": "hard1_metric_comparison_04"}
+{"changed": false, "perturbation": "teencode", "question": "Liệt kê mã 2025Q1 có lợi nhuận sau thuế dương nhưng dòng tiền kinh doanh chưa bằng LNST. Trả LNST, CFO.", "question_id": "hard1_metric_comparison_05"}
+{"changed": false, "perturbation": "teencode", "question": "Ở 2025Q3 tìm mã 0 < LNST và CFO < LNST; cho đủ hai số để kiểm tra.", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu HPG 2024Q1 tăng bn % so vs quý liền trước, ko phải cùng kỳ?", "question_id": "hard1_previous_quarter_01"}
+{"changed": false, "perturbation": "teencode", "question": "Tính tăng trưởng DT của HSG tại 2024Q2 so quý ngay trước đó (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "teencode", "question": "VNM, kỳ 2024Q3: doanh thu thay đổi phần trăm thế nào so vs quý trước?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần % tăng doanh thu quý kề trước của FPT ở 2024Q4, ko dùng tăng cùng kỳ năm trước.", "question_id": "hard1_previous_quarter_04"}
+{"changed": false, "perturbation": "teencode", "question": "Lấy DT NKG 2025Q1 chia DT quý trước, trừ 1 rồi nhân 100; cho một con số %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "teencode", "question": "% biến động doanh thu MSN giữa 2025Q3 và quý ngay trước đó là bn? Mẫu số phải dương.", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "teencode", "question": "Theo từng 2023 đến 2024, liệt kê doanh thu và LNST HPG; ko dùng bảng theo quý.", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": false, "perturbation": "teencode", "question": "Xu hướng doanh thu cùng lợi nhuận sau thuế của HSG theo năm từ 2023 đến 2024, trả hai chỉ tiêu.", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": false, "perturbation": "teencode", "question": "Cần mỗi năm một hàng cho VNM, 2023–2024, gồm DT và LNST từ bảng BCTC năm.", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "teencode", "question": "Đừng gộp cả giai đoạn: FPT từng 2023 tới 2024 có doanh thu, LNST bn?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": false, "perturbation": "teencode", "question": "Bảng năm của NKG từ 2023 đến 2025: cột năm, DT, lợi nhuận sau thuế, xếp năm tăng.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "teencode", "question": "So diễn biến hai số doanh thu và LNST MSN qua từng 2023–2025. ko thay LNST bằng net_margin.", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": false, "perturbation": "teencode", "question": "Mã nào lỗ đủ 3 quý liên tiếp kết thúc tại 2024Q1, loại trừ HSG?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "teencode", "question": "ko tính VNM, tìm cty LNST âm cả ba quý liền nhau, quý cuối là 2024Q2.", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc cty lỗ 3 quý liên tiếp đến hết 2024Q3, bỏ FPT; thiếu một quý thì ko nhận.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": false, "perturbation": "teencode", "question": "2024Q4 là quý kết thúc: lấy mã có đủ 3 LNST quý liên tiếp đều < 0, ngoại trừ NKG.", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần cty âm LNST trọn 3 quý ngay trước và gồm 2025Q1; danh sách ko có MSN.", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "teencode", "question": "Lỗ cả q2025Q3 và hai quý kề trước: có nhg dn nào, ko tính HPG?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "teencode", "question": "Trung vị ROE ngành thép tại 2024Q1 là bn? Bỏ giá trị thiếu, ko lấy bình quân.", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "teencode", "question": "Ở 2024Q2, ROE chính giữa (median) của nhóm subindustry Thép là bn?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần median ROE các cty ngành thép 2024Q3, mỗi cty trọng số như nhau, bỏ NaN.", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "teencode", "question": "Tính ROE trung vị, ko phải trung bình, cho các cty thép kỳ 2024Q4.", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "teencode", "question": "2025Q1: lấy phân vị 50% của ROE trg subindustry Thép, bỏ số liệu thiếu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "teencode", "question": "Báo một số: trung vị ROE toàn bộ dn thuộc phân ngành Thép tại 2025Q3.", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "teencode", "question": "Top 3 dn tăng doanh thu % mạnh nhất 2024 so vs 2023; chỉ tính năm gốc dương, loại HSG.", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "teencode", "question": "Bỏ VNM, ghép DT 2024 và năm trước; lấy 3 mã tăng % cao nhất, mẫu số dương, trả growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "teencode", "question": "Xếp hạng 3 mã tăng trưởng doanh thu 2024 so năm trước cao nhất (%), ko tính FPT, năm gốc phải > 0.", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "teencode", "question": "ko xếp DT tuyệt đối: top 3 tăng doanh thu tương đối 2024/2023, loại NKG, chỉ mẫu số dương.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "teencode", "question": "Cho 3 mã dẫn đầu growth_pct = (DT 2025/DT 2024 - 1)*100, bỏ MSN, bỏ gốc ko dương.", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "teencode", "question": "Tăng trưởng doanh thu 2025 so năm trước: xếp 3 mã cao nhất, loại HPG; mẫu số > 0, hòa xếp ticker tăng.", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "teencode", "question": "2024Q1: tính biên lợi nhuận ròng gộp của các cty thép = tổng LNST/tổng DT*100; chỉ cặp đủ dữ liệu, DT > 0.", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "teencode", "question": "ko bình quân các net_margin: ở 2024Q2, lấy tổng LNST chia tổng doanh thu nhóm Thép nhân 100, DT dương và đủ cặp.", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "teencode", "question": "Biên LNST có trọng số doanh thu ngành thép 2024Q3 bn? Chỉ dùng cty đủ DT, LNST và DT > 0.", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "teencode", "question": "Cộng LNST và DT của cùng tập cty thép tại 2024Q4, DT > 0, bỏ thiếu một trg hai; tỷ lệ tổng LNST/tổng DT (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": false, "perturbation": "teencode", "question": "2025Q1 toàn phân ngành Thép: tính 100*sum(net_income)/sum(revenue), bỏ cặp thiếu và revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "teencode", "question": "Muốn biên LNST gộp nhóm thép 2025Q3, ko lấy mean: tổng lợi nhuận/tổng DT nhân 100, chỉ DT dương đủ cặp.", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "teencode", "question": "LNST HPG 2024 hơn 2023 bn tỷ? Lấy hiệu tuyệt đối, ko lấy %.", "question_id": "hard1_period_delta_01"}
+{"changed": false, "perturbation": "teencode", "question": "Chênh lệch lợi nhuận sau thuế của HSG: 2024 trừ 2023, đơn vị tỷ đồng.", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "teencode", "question": "VNM lãi sau thuế 2024 tăng/giảm bn tỷ so năm trước? Trả giá trị có dấu, ko %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "teencode", "question": "Tính net_income 2024 - net_income 2023 của FPT, cho một số tỷ đồng.", "question_id": "hard1_period_delta_04"}
+{"changed": false, "perturbation": "teencode", "question": "Độ lệch LNST NKG giữa 2025 và năm liền trước là mấy tỷ? Dương nếu năm sau cao hơn.", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "teencode", "question": "Mình ko cần tốc độ tăng: chỉ lấy LNST MSN 2025 trừ năm trước, đơn vị tỷ.", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "teencode", "question": "Tổng doanh thu 4 quý liên tiếp kết thúc ở 2024Q1 của HPG là bn? Cần đủ 4 giá trị, ko cộng cả năm tùy ý.", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "teencode", "question": "Tính doanh thu TTM của HSG đến 2024Q2: đúng quý đó và 3 quý kề trước, thiếu một quý thì ko tính.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "teencode", "question": "Lấy tổng DT VNM cửa sổ 4 quý chốt tại 2024Q3, ko phải YTD; phải đủ cả 4 quý.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "teencode", "question": "FPT doanh thu 12 tháng tính tới 2024Q4 bn? Tổng đúng bốn quý liên tiếp có đủ số liệu.", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "teencode", "question": "Cộng revenue của NKG trg 2025Q1 vs 3 quý ngay trước; trả một số tỷ, ko đủ 4 thì thiếu dữ liệu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "teencode", "question": "Tại 2025Q3, doanh thu rolling 4 quarters MSN là bn tỷ? ko dùng tổng năm nếu cửa sổ lệch năm.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "teencode", "question": "cty nào CFO < 0 ở 2024Q1 nhưng LNST 2023 > 0? Ghép đúng ticker, trả CFO và LNST năm trước.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "teencode", "question": "Lọc CFO âm 2024Q2, sau đó đối chiếu BCTC 2023, chỉ giữ LNST dương; xuất ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "teencode", "question": "Ở 2024Q3, mã nào âm tiền kinh doanh trg khi năm trước đó 2023 vẫn lãi sau thuế? Hiện hai số.", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "teencode", "question": "Ghép q2024Q4 vs 2023: CFO quý < 0 và LNST năm > 0, liệt kê mã kèm cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "teencode", "question": "Mình cần cty CFO q2025Q1 âm nhưng tổng LNST 2024 dương, ko so LNST cùng quý; trả đủ 2 số.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "teencode", "question": "CFO tại 2025Q3 < 0 AND LNST của BCTC 2024 > 0: bảng ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "teencode", "question": "Tổng doanh thu 2024 của nhóm Thép chỉ gồm cty CFO âm, bỏ HSG, là bn? ko có mã thì trả 0.", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "teencode", "question": "2024, lọc subindustry Thép và cfo < 0, loại VNM, cộng DT các mã còn lại; tổng rỗng bằng 0.", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "teencode", "question": "ko cộng toàn ngành: chỉ cty thép âm CFO 2024, trừ FPT; doanh thu tổng bn, rỗng = 0?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "teencode", "question": "Bỏ NKG trước khi tổng hợp: DT 2024 nhóm thép có dòng tiền kinh doanh âm, ko nhận DT thiếu, rỗng trả 0.", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "teencode", "question": "Cộng revenue 2025 cho Thép vs cfo < 0, ticker != MSN; bỏ DT thiếu và trả 0 nếu ko có dòng.", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu cộng lại của cty thép 2025 có CFO âm là mấy tỷ, ngoại trừ HPG? Danh sách rỗng tính 0.", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "teencode", "question": "cty nào hiệu quả nhất 2024Q1? Mình chưa chọn cách đo hiệu quả.", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "teencode", "question": "Xếp hạng 3 dn khỏe nhất 2024Q2, chưa có tiêu chí khỏe.", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "teencode", "question": "VNM 2024Q3 có tốt ko? Chưa rõ mình muốn xét chỉ tiêu nào.", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "teencode", "question": "So sánh chất lượng FPT vs NKG 2024, chưa chọn chỉ tiêu chất lượng.", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": false, "perturbation": "teencode", "question": "Mã nào tài chính đẹp nhất 2025Q1? Mình chưa định nghĩa đẹp.", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "teencode", "question": "Chọn cty hoạt động ổn nhất 2025, tiêu chí ổn để sau mới quyết.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu HPG q3 2024 hay 2025 nhỉ? Tôi chưa quyết định năm nào.", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "teencode", "question": "LNST HSG q2 hoặc q4/2024, mình chưa chọn quý muốn xem.", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "teencode", "question": "Cho ROE VNM, 2023 hay 2024 thì để tôi chọn lại, chưa cần so sánh.", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "teencode", "question": "CFO FPT trg quý I hay IV/2024? Chưa rõ kỳ, đừng tự chọn.", "question_id": "hard1_ambiguous_period_04"}
+{"changed": false, "perturbation": "teencode", "question": "Tài sản NKG cuối 2023 hay cuối 2025, hỏi lại tôi để chọn một kỳ.", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "teencode", "question": "Mình hỏi doanh thu MSN nhưng đang phân vân q1/2025 hay cả 2025; chưa chốt loại kỳ.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu mã ZZZ 2024Q1 là bn?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "teencode", "question": "CFO QQQ 2024 bn tỷ?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "teencode", "question": "LNST mã ZZX q2024Q3 là bn?", "question_id": "hard1_unknown_entity_03"}
+{"changed": true, "perturbation": "teencode", "question": "ROE mã QZZ 2024?", "question_id": "hard1_unknown_entity_04"}
+{"changed": false, "perturbation": "teencode", "question": "Tài sản mã ZXQ ở 2025Q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "teencode", "question": "Doanh thu mã XQZ 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": true, "perturbation": "teencode", "question": "EPS của HPG 2024Q1 bn?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "teencode", "question": "EBITDA của HSG 2024 bn tỷ?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "teencode", "question": "P/E của VNM ở 2024Q3 bn lần?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "teencode", "question": "P/B của FPT cuối 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": false, "perturbation": "teencode", "question": "Biên lợi nhuận gộp của NKG 2025Q1?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "teencode", "question": "Lãi cơ bản trên cổ phiếu của MSN 2025 bn?", "question_id": "hard1_unavailable_metric_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet q2024q1, liet ke ma co doanh thu > 1000 ty va (lnst < 0 hoac cfo < 0). tra ca ba chi tieu.", "question_id": "hard1_nested_logic_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet trg 2024q2, chi giu dn dt tren 1200 ty, dong thoi it nhat mot trg lnst hay cfo am; cho xem dt, lnst, cfo.", "question_id": "hard1_nested_logic_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet loc 2024q3: (lnst am hoac dong tien kinh doanh am) va doanh thu vuot 1400 ty; hien thi ca 3 so.", "question_id": "hard1_nested_logic_03"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can doanh thu, lnst, cfo cua cac ma 2024q4 thoa doanh thu > 1600 ty va (cfo < 0 hoac lnst < 0). a", "question_id": "hard1_nested_logic_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, o 2025q1, lay cty doanh thu tren 1800 ty, kem dieu kien mot trg hai chi tieu lnst, cfo am. xuat du ba cot. vs", "question_id": "hard1_nested_logic_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi dung lay tat ca cty lo: chi xet doanh thu > 2000 ty o 2025q3, sau do giu lnst am hoac cfo am; tra du so lieu.", "question_id": "hard1_nested_logic_06"}
+{"changed": true, "perturbation": "chat_style", "question": "2024q1: liet ke dn, bo nhg ma co lnst am hoac cfo am; ko nhan gia tri thieu. tra lnst va cfo. a", "question_id": "hard1_negated_union_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet lay cty 2024q2 co ca lnst va cfo ko am, ke ca bang 0; thieu chi tieu nao thi bo. hien hai so do.", "question_id": "hard1_negated_union_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, trg 2024q3, loai cty lo hoac tien kinh doanh am. chi giu so lieu day du va tra lnst, cfo. vs", "question_id": "hard1_negated_union_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, minh ko muon ma lnst < 0 hay cfo < 0 o 2024q4; phai co du ca hai, hien thi lnst va cfo. vs", "question_id": "hard1_negated_union_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi 2025q1 cty nao dong thoi lnst >= 0 va cfo >= 0? tra ma, loi nhuan va tien tu kinh doanh.", "question_id": "hard1_negated_union_05"}
+{"changed": true, "perturbation": "chat_style", "question": "danh sach 2025q3: ko lo, ko am cfo, ko thieu lnst/cfo; cho xem ca hai chi tieu. a", "question_id": "hard1_negated_union_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet 2024q1, ma nao doanh thu it nhat 1000000 trieu dong va lnst ko duong? tra doanh thu va lnst theo ty.", "question_id": "hard1_inclusive_unit_01"}
+{"changed": true, "perturbation": "chat_style", "question": "tim dn 2024q2 dt >= 1200000 trieu, lnst <= 0; nho giu bang nguong, tra dt va lnst don vi ty. a", "question_id": "hard1_inclusive_unit_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi doanh thu 2024q3 tu 1400000 trieu dong tro len, loi nhuan sau thue toi da 0: liet ke ma va hai gia tri bang ty.", "question_id": "hard1_inclusive_unit_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ko bo truong hop hoa von: o 2024q4, lay lnst <= 0 va dt toi thieu 1600000 trieu, hien thi don vi ty. a", "question_id": "hard1_inclusive_unit_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi minh dung trieu: dt ko thap hon 1800000 trieu o 2025q1, con lnst ko vuot 0; bang ket qua doi ve ty. nhe", "question_id": "hard1_inclusive_unit_05"}
+{"changed": true, "perturbation": "chat_style", "question": "loc 2025q3: doanh thu >= 2000000 trieu dong va lnst <= 0 ty; xuat ma, doanh thu ty, lnst ty. a", "question_id": "hard1_inclusive_unit_06"}
+{"changed": true, "perturbation": "chat_style", "question": "top 3 dn doanh thu cao nhat 2024q1 trg so cty cfo am, loai tru hsg. tra doanh thu va cfo. a", "question_id": "hard1_filtered_rank_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, o 2024q2, bo vnm truoc, loc cfo < 0 roi chon 3 ma dt lon nhat; hoa dt xep ticker tang. tra dt va cfo. vs", "question_id": "hard1_filtered_rank_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi cho 3 cty dan dau doanh thu 2024q3 nhung phai am tien kinh doanh, ko tinh fpt; hien thi ca dt, cfo.", "question_id": "hard1_filtered_rank_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, ko tinh nkg: xep 3 cty doanh thu lon nhat 2024q4 sau khi chi giu cfo am; tra hai chi tieu. vs", "question_id": "hard1_filtered_rank_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, loc cfo am trg 2025q1, bo ma msn, roi lay toi da 3 dn dt cao nhat; hien dt va cfo. vs", "question_id": "hard1_filtered_rank_05"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet danh sach dt cao nhat 2025q3 can dung toi da 3 ma thoa cfo am; hpg bi loai truoc xep hang. tra dt, cfo.", "question_id": "hard1_filtered_rank_06"}
+{"changed": true, "perturbation": "chat_style", "question": "cho bang doanh thu, lnst va cfo cua hpg trg 2024q1, moi chi tieu mot cot. a", "question_id": "hard1_multi_metric_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet hsg 2024q2: can cung luc dt thuan, loi nhuan sau thue, dong tien kinh doanh.", "question_id": "hard1_multi_metric_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi minh xem vnm ky 2024q3, dung chi lay doanh thu: them lnst va cfo vao cung hang.", "question_id": "hard1_multi_metric_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi doi chieu ba so cua fpt tai 2024q4: doanh thu, loi nhuan sau thue, tien tu hoat dong kinh doanh. nhe", "question_id": "hard1_multi_metric_04"}
+{"changed": true, "perturbation": "chat_style", "question": "2025q1, nkg ban dc bn, lai sau thue bn va cfo bn? tra ba chi tieu trg bang. a", "question_id": "hard1_multi_metric_05"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tra msn 2025q3 vs du cot revenue, net_income, cfo, ko thay loi nhuan bang bien loi nhuan.", "question_id": "hard1_multi_metric_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cty nao 2024q1 lnst > 0 nhung cfo < lnst? hien lnst va cfo. vs", "question_id": "hard1_metric_comparison_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet 2024q2: lay dn lai sau thue duong ma tien kinh doanh thap hon chinh lnst cua no; tra ca hai so.", "question_id": "hard1_metric_comparison_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi so tung dong 2024q3: net_income > 0 va cfo < net_income. cho ma cung hai gia tri.", "question_id": "hard1_metric_comparison_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ko so cfo vs 0: o 2024q4, chi lay lnst duong va cfo nho hon lnst, xuat lnst, cfo. a", "question_id": "hard1_metric_comparison_04"}
+{"changed": true, "perturbation": "chat_style", "question": "liet ke ma 2025q1 co loi nhuan sau thue duong nhung dong tien kinh doanh chua bang lnst. tra lnst, cfo. a", "question_id": "hard1_metric_comparison_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi o 2025q3 tim ma 0 < lnst va cfo < lnst; cho du hai so de kiem tra. nhe", "question_id": "hard1_metric_comparison_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet doanh thu hpg 2024q1 tang bn % so vs quy lien truoc, ko phai cung ky?", "question_id": "hard1_previous_quarter_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tinh tang truong dt cua hsg tai 2024q2 so quy ngay truoc do (%).", "question_id": "hard1_previous_quarter_02"}
+{"changed": true, "perturbation": "chat_style", "question": "vnm, ky 2024q3: doanh thu thay doi phan tram the nao so vs quy truoc a?", "question_id": "hard1_previous_quarter_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi minh can % tang doanh thu quy ke truoc cua fpt o 2024q4, ko dung tang cung ky nam truoc. nhe", "question_id": "hard1_previous_quarter_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi lay dt nkg 2025q1 chia dt quy truoc, tru 1 roi nhan 100; cho mot con so %.", "question_id": "hard1_previous_quarter_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi % bien dong doanh thu msn giua 2025q3 va quy ngay truoc do la bn? mau so phai duong. nhe", "question_id": "hard1_previous_quarter_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi theo tung 2023 den 2024, liet ke doanh thu va lnst hpg; ko dung bang theo quy. nhe", "question_id": "hard1_annual_multi_trend_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi xu huong doanh thu cung loi nhuan sau thue cua hsg theo nam tu 2023 den 2024, tra hai chi tieu. nhe", "question_id": "hard1_annual_multi_trend_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, can moi nam mot hang cho vnm, 2023–2024, gom dt va lnst tu bang bctc nam. vs", "question_id": "hard1_annual_multi_trend_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, dung gop ca giai doan: fpt tung 2023 toi 2024 co doanh thu, lnst bn vs?", "question_id": "hard1_annual_multi_trend_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi bang nam cua nkg tu 2023 den 2025: cot nam, dt, loi nhuan sau thue, xep nam tang.", "question_id": "hard1_annual_multi_trend_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi so dien bien hai so doanh thu va lnst msn qua tung 2023–2025. ko thay lnst bang net_margin. nhe", "question_id": "hard1_annual_multi_trend_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi ma nao lo du 3 quy lien tiep ket thuc tai 2024q1, loai tru hsg nhe?", "question_id": "hard1_streak_exclusion_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi ko tinh vnm, tim cty lnst am ca ba quy lien nhau, quy cuoi la 2024q2. nhe", "question_id": "hard1_streak_exclusion_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet loc cty lo 3 quy lien tiep den het 2024q3, bo fpt; thieu mot quy thi ko nhan.", "question_id": "hard1_streak_exclusion_03"}
+{"changed": true, "perturbation": "chat_style", "question": "2024q4 la quy ket thuc: lay ma co du 3 lnst quy lien tiep deu < 0, ngoai tru nkg. a", "question_id": "hard1_streak_exclusion_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, minh can cty am lnst tron 3 quy ngay truoc va gom 2025q1; danh sach ko co msn. vs", "question_id": "hard1_streak_exclusion_05"}
+{"changed": true, "perturbation": "chat_style", "question": "lo ca q2025q3 va hai quy ke truoc: co nhg dn nao, ko tinh hpg a?", "question_id": "hard1_streak_exclusion_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet trung vi roe nganh thep tai 2024q1 la bn? bo gia tri thieu, ko lay binh quan.", "question_id": "hard1_industry_statistic_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet o 2024q2, roe chinh giua (median) cua nhom subindustry thep la bn?", "question_id": "hard1_industry_statistic_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet minh can median roe cac cty nganh thep 2024q3, moi cty trong so nhu nhau, bo nan.", "question_id": "hard1_industry_statistic_03"}
+{"changed": true, "perturbation": "chat_style", "question": "tinh roe trung vi, ko phai trung binh, cho cac cty thep ky 2024q4. a", "question_id": "hard1_industry_statistic_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi 2025q1: lay phan vi 50% cua roe trg subindustry thep, bo so lieu thieu.", "question_id": "hard1_industry_statistic_05"}
+{"changed": true, "perturbation": "chat_style", "question": "bao mot so: trung vi roe toan bo dn thuoc phan nganh thep tai 2025q3. a", "question_id": "hard1_industry_statistic_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, top 3 dn tang doanh thu % manh nhat 2024 so vs 2023; chi tinh nam goc duong, loai hsg. vs", "question_id": "hard1_growth_ranking_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet bo vnm, ghep dt 2024 va nam truoc; lay 3 ma tang % cao nhat, mau so duong, tra growth_pct.", "question_id": "hard1_growth_ranking_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi xep hang 3 ma tang truong doanh thu 2024 so nam truoc cao nhat (%), ko tinh fpt, nam goc phai > 0. nhe", "question_id": "hard1_growth_ranking_03"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi ko xep dt tuyet doi: top 3 tang doanh thu tuong doi 2024/2023, loai nkg, chi mau so duong.", "question_id": "hard1_growth_ranking_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cho 3 ma dan dau growth_pct = (dt 2025/dt 2024 - 1)*100, bo msn, bo goc ko duong. vs", "question_id": "hard1_growth_ranking_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi tang truong doanh thu 2025 so nam truoc: xep 3 ma cao nhat, loai hpg; mau so > 0, hoa xep ticker tang.", "question_id": "hard1_growth_ranking_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi 2024q1: tinh bien loi nhuan rong gop cua cac cty thep = tong lnst/tong dt*100; chi cap du du lieu, dt > 0. nhe", "question_id": "hard1_weighted_margin_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet ko binh quan cac net_margin: o 2024q2, lay tong lnst chia tong doanh thu nhom thep nhan 100, dt duong va du cap.", "question_id": "hard1_weighted_margin_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi bien lnst co trong so doanh thu nganh thep 2024q3 bn? chi dung cty du dt, lnst va dt > 0. nhe", "question_id": "hard1_weighted_margin_03"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet cong lnst va dt cua cung tap cty thep tai 2024q4, dt > 0, bo thieu mot trg hai; ty le tong lnst/tong dt (%).", "question_id": "hard1_weighted_margin_04"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi 2025q1 toan phan nganh thep: tinh 100*sum(net_income)/sum(revenue), bo cap thieu va revenue <= 0.", "question_id": "hard1_weighted_margin_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi muon bien lnst gop nhom thep 2025q3, ko lay mean: tong loi nhuan/tong dt nhan 100, chi dt duong du cap. nhe", "question_id": "hard1_weighted_margin_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, lnst hpg 2024 hon 2023 bn ty? lay hieu tuyet doi, ko lay %. vs", "question_id": "hard1_period_delta_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi chenh lech loi nhuan sau thue cua hsg: 2024 tru 2023, don vi ty dong. nhe", "question_id": "hard1_period_delta_02"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi vnm lai sau thue 2024 tang/giam bn ty so nam truoc? tra gia tri co dau, ko %.", "question_id": "hard1_period_delta_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, tinh net_income 2024 - net_income 2023 cua fpt, cho mot so ty dong. vs", "question_id": "hard1_period_delta_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, do lech lnst nkg giua 2025 va nam lien truoc la may ty? duong neu nam sau cao hon. vs", "question_id": "hard1_period_delta_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi minh ko can toc do tang: chi lay lnst msn 2025 tru nam truoc, don vi ty. nhe", "question_id": "hard1_period_delta_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, tong doanh thu 4 quy lien tiep ket thuc o 2024q1 cua hpg la bn? can du 4 gia tri, ko cong ca nam tuy y. vs", "question_id": "hard1_ttm_sum_01"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi tinh doanh thu ttm cua hsg den 2024q2: dung quy do va 3 quy ke truoc, thieu mot quy thi ko tinh.", "question_id": "hard1_ttm_sum_02"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet lay tong dt vnm cua so 4 quy chot tai 2024q3, ko phai ytd; phai du ca 4 quy.", "question_id": "hard1_ttm_sum_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, fpt doanh thu 12 thang tinh toi 2024q4 bn? tong dung bon quy lien tiep co du so lieu. vs", "question_id": "hard1_ttm_sum_04"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet cong revenue cua nkg trg 2025q1 vs 3 quy ngay truoc; tra mot so ty, ko du 4 thi thieu du lieu.", "question_id": "hard1_ttm_sum_05"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tai 2025q3, doanh thu rolling 4 quarters msn la bn ty? ko dung tong nam neu cua so lech nam.", "question_id": "hard1_ttm_sum_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet cty nao cfo < 0 o 2024q1 nhung lnst 2023 > 0? ghep dung ticker, tra cfo va lnst nam truoc.", "question_id": "hard1_cross_period_filter_01"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet loc cfo am 2024q2, sau do doi chieu bctc 2023, chi giu lnst duong; xuat ticker, cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_02"}
+{"changed": true, "perturbation": "chat_style", "question": "o 2024q3, ma nao am tien kinh doanh trg khi nam truoc do 2023 van lai sau thue? hien hai so. a", "question_id": "hard1_cross_period_filter_03"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi ghep q2024q4 vs 2023: cfo quy < 0 va lnst nam > 0, liet ke ma kem cfo, prior_net_income.", "question_id": "hard1_cross_period_filter_04"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet minh can cty cfo q2025q1 am nhung tong lnst 2024 duong, ko so lnst cung quy; tra du 2 so.", "question_id": "hard1_cross_period_filter_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cfo tai 2025q3 < 0 and lnst cua bctc 2024 > 0: bang ticker, cfo, prior_net_income. vs", "question_id": "hard1_cross_period_filter_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi tong doanh thu 2024 cua nhom thep chi gom cty cfo am, bo hsg, la bn? ko co ma thi tra 0. nhe", "question_id": "hard1_filtered_industry_total_01"}
+{"changed": true, "perturbation": "chat_style", "question": "2024, loc subindustry thep va cfo < 0, loai vnm, cong dt cac ma con lai; tong rong bang 0. a", "question_id": "hard1_filtered_industry_total_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi ko cong toan nganh: chi cty thep am cfo 2024, tru fpt; doanh thu tong bn, rong = 0 nhe?", "question_id": "hard1_filtered_industry_total_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi bo nkg truoc khi tong hop: dt 2024 nhom thep co dong tien kinh doanh am, ko nhan dt thieu, rong tra 0. nhe", "question_id": "hard1_filtered_industry_total_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi cong revenue 2025 cho thep vs cfo < 0, ticker != msn; bo dt thieu va tra 0 neu ko co dong. nhe", "question_id": "hard1_filtered_industry_total_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi doanh thu cong lai cua cty thep 2025 co cfo am la may ty, ngoai tru hpg? danh sach rong tinh 0. nhe", "question_id": "hard1_filtered_industry_total_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi cty nao hieu qua nhat 2024q1? minh chua chon cach do hieu qua. nhe", "question_id": "hard1_ambiguous_metric_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi xep hang 3 dn khoe nhat 2024q2, chua co tieu chi khoe. nhe", "question_id": "hard1_ambiguous_metric_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, vnm 2024q3 co tot ko? chua ro minh muon xet chi tieu nao. vs", "question_id": "hard1_ambiguous_metric_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi so sanh chat luong fpt vs nkg 2024, chua chon chi tieu chat luong. nhe", "question_id": "hard1_ambiguous_metric_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, ma nao tai chinh dep nhat 2025q1? minh chua dinh nghia dep. vs", "question_id": "hard1_ambiguous_metric_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi chon cty hoat dong on nhat 2025, tieu chi on de sau moi quyet.", "question_id": "hard1_ambiguous_metric_06"}
+{"changed": true, "perturbation": "chat_style", "question": "doanh thu hpg q3 2024 hay 2025 nhi? toi chua quyet dinh nam nao. a", "question_id": "hard1_ambiguous_period_01"}
+{"changed": true, "perturbation": "chat_style", "question": "lnst hsg q2 hoac q4/2024, minh chua chon quy muon xem. a", "question_id": "hard1_ambiguous_period_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi cho roe vnm, 2023 hay 2024 thi de toi chon lai, chua can so sanh. nhe", "question_id": "hard1_ambiguous_period_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, cfo fpt trg quy i hay iv/2024? chua ro ky, dung tu chon. vs", "question_id": "hard1_ambiguous_period_04"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, tai san nkg cuoi 2023 hay cuoi 2025, hoi lai toi de chon mot ky. vs", "question_id": "hard1_ambiguous_period_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi minh hoi doanh thu msn nhung dang phan van q1/2025 hay ca 2025; chua chot loai ky.", "question_id": "hard1_ambiguous_period_06"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet doanh thu ma zzz 2024q1 la bn?", "question_id": "hard1_unknown_entity_01"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi cfo qqq 2024 bn ty nhe?", "question_id": "hard1_unknown_entity_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi lnst ma zzx q2024q3 la bn nhe?", "question_id": "hard1_unknown_entity_03"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi roe ma qzz 2024 nhe?", "question_id": "hard1_unknown_entity_04"}
+{"changed": true, "perturbation": "chat_style", "question": "minh can biet tai san ma zxq o 2025q1?", "question_id": "hard1_unknown_entity_05"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi doanh thu ma xqz 2025?", "question_id": "hard1_unknown_entity_06"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi eps cua hpg 2024q1 bn nhe?", "question_id": "hard1_unavailable_metric_01"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi ebitda cua hsg 2024 bn ty?", "question_id": "hard1_unavailable_metric_02"}
+{"changed": true, "perturbation": "chat_style", "question": "ad oi p/e cua vnm o 2024q3 bn lan nhe?", "question_id": "hard1_unavailable_metric_03"}
+{"changed": true, "perturbation": "chat_style", "question": "cho minh hoi p/b cua fpt cuoi 2024?", "question_id": "hard1_unavailable_metric_04"}
+{"changed": true, "perturbation": "chat_style", "question": "bien loi nhuan gop cua nkg 2025q1 a?", "question_id": "hard1_unavailable_metric_05"}
+{"changed": true, "perturbation": "chat_style", "question": "ban oi, lai co ban tren co phieu cua msn 2025 bn vs?", "question_id": "hard1_unavailable_metric_06"}

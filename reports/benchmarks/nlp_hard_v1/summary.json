@@ -1,0 +1,485 @@
+{
+  "version": "nlp_hard_v1",
+  "created_at": "2026-12-28T11:21:40.177078+00:00",
+  "questions": 120,
+  "questions_sha256": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+  "ground_truth_sha256": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40",
+  "feature_version": "features_519_v2",
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "git_head": "104009ce92babac79df6243153cbd3d6d7eb45cc",
+  "source_sha256": "072a5df77be23b00bd9abe35a5c4f2fc0edf6a560170df3638847fc14170dca4",
+  "runner_sha256": "59c2912405ffc534c59dcbbd2486ac11726a9ae59061f1a0858c00a8d18c30de",
+  "protocol": "first locally authored challenge measurement; no parser changes or question selection after scoring",
+  "scoring": "strict named-column scoring for hard suite; original contract for original-test comparison",
+  "not_measured": [
+    "hybrid",
+    "llm_full",
+    "gemini"
+  ],
+  "methods": {
+    "rule_based": {
+      "questions": 120,
+      "correct": 21,
+      "overall_accuracy": 0.175,
+      "action_accuracy": 0.20833333333333334,
+      "execute_questions": 90,
+      "execution_accuracy": 0.044444444444444446,
+      "runtime_errors": 0,
+      "period_format_diagnostic": {
+        "questions": 120,
+        "correct": 31,
+        "overall_accuracy": 0.25833333333333336,
+        "action_accuracy": 0.375,
+        "execute_questions": 90,
+        "execution_accuracy": 0.14444444444444443,
+        "runtime_errors": 0,
+        "by_track": {
+          "supported": {
+            "questions": 60,
+            "correct": 15,
+            "overall_accuracy": 0.25,
+            "action_accuracy": 0.38333333333333336,
+            "execute_questions": 57,
+            "execution_accuracy": 0.22807017543859648,
+            "runtime_errors": 0
+          },
+          "frontier": {
+            "questions": 36,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 33,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "abstention": {
+            "questions": 24,
+            "correct": 16,
+            "overall_accuracy": 0.6666666666666666,
+            "action_accuracy": 0.6666666666666666,
+            "execute_questions": 0,
+            "execution_accuracy": null,
+            "runtime_errors": 0
+          }
+        },
+        "by_family": {
+          "ambiguous_metric": {
+            "questions": 6,
+            "correct": 6,
+            "overall_accuracy": 1.0,
+            "action_accuracy": 1.0,
+            "execute_questions": 0,
+            "execution_accuracy": null,
+            "runtime_errors": 0
+          },
+          "ambiguous_period": {
+            "questions": 6,
+            "correct": 1,
+            "overall_accuracy": 0.16666666666666666,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 0,
+            "execution_accuracy": null,
+            "runtime_errors": 0
+          },
+          "annual_multi_trend": {
+            "questions": 6,
+            "correct": 4,
+            "overall_accuracy": 0.6666666666666666,
+            "action_accuracy": 1.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.6666666666666666,
+            "runtime_errors": 0
+          },
+          "cross_period_filter": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "filtered_industry_total": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "filtered_rank": {
+            "questions": 6,
+            "correct": 1,
+            "overall_accuracy": 0.16666666666666666,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.16666666666666666,
+            "runtime_errors": 0
+          },
+          "growth_ranking": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "inclusive_unit": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "industry_statistic": {
+            "questions": 6,
+            "correct": 2,
+            "overall_accuracy": 0.3333333333333333,
+            "action_accuracy": 0.6666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.3333333333333333,
+            "runtime_errors": 0
+          },
+          "metric_comparison": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "multi_metric": {
+            "questions": 6,
+            "correct": 3,
+            "overall_accuracy": 0.5,
+            "action_accuracy": 0.8333333333333334,
+            "execute_questions": 5,
+            "execution_accuracy": 0.4,
+            "runtime_errors": 0
+          },
+          "negated_union": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.0,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "nested_logic": {
+            "questions": 6,
+            "correct": 3,
+            "overall_accuracy": 0.5,
+            "action_accuracy": 0.5,
+            "execute_questions": 6,
+            "execution_accuracy": 0.5,
+            "runtime_errors": 0
+          },
+          "period_delta": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "previous_quarter": {
+            "questions": 6,
+            "correct": 1,
+            "overall_accuracy": 0.16666666666666666,
+            "action_accuracy": 0.5,
+            "execute_questions": 4,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "streak_exclusion": {
+            "questions": 6,
+            "correct": 1,
+            "overall_accuracy": 0.16666666666666666,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.16666666666666666,
+            "runtime_errors": 0
+          },
+          "ttm_sum": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.5,
+            "execute_questions": 3,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          },
+          "unavailable_metric": {
+            "questions": 6,
+            "correct": 3,
+            "overall_accuracy": 0.5,
+            "action_accuracy": 0.5,
+            "execute_questions": 0,
+            "execution_accuracy": null,
+            "runtime_errors": 0
+          },
+          "unknown_entity": {
+            "questions": 6,
+            "correct": 6,
+            "overall_accuracy": 1.0,
+            "action_accuracy": 1.0,
+            "execute_questions": 0,
+            "execution_accuracy": null,
+            "runtime_errors": 0
+          },
+          "weighted_margin": {
+            "questions": 6,
+            "correct": 0,
+            "overall_accuracy": 0.0,
+            "action_accuracy": 0.16666666666666666,
+            "execute_questions": 6,
+            "execution_accuracy": 0.0,
+            "runtime_errors": 0
+          }
+        },
+        "post_hoc": true,
+        "changed_questions": 82,
+        "questions_sha256": "3bd1544277053193c25f8d20cdc8de79f9523e109d3e7b2b25790297cf566975"
+      },
+      "completed": true,
+      "by_track": {
+        "supported": {
+          "questions": 60,
+          "correct": 7,
+          "overall_accuracy": 0.11666666666666667,
+          "action_accuracy": 0.15,
+          "execute_questions": 57,
+          "execution_accuracy": 0.07017543859649122,
+          "runtime_errors": 0
+        },
+        "frontier": {
+          "questions": 36,
+          "correct": 2,
+          "overall_accuracy": 0.05555555555555555,
+          "action_accuracy": 0.1111111111111111,
+          "execute_questions": 33,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "abstention": {
+          "questions": 24,
+          "correct": 12,
+          "overall_accuracy": 0.5,
+          "action_accuracy": 0.5,
+          "execute_questions": 0,
+          "execution_accuracy": null,
+          "runtime_errors": 0
+        }
+      },
+      "by_family": {
+        "ambiguous_metric": {
+          "questions": 6,
+          "correct": 2,
+          "overall_accuracy": 0.3333333333333333,
+          "action_accuracy": 0.3333333333333333,
+          "execute_questions": 0,
+          "execution_accuracy": null,
+          "runtime_errors": 0
+        },
+        "ambiguous_period": {
+          "questions": 6,
+          "correct": 1,
+          "overall_accuracy": 0.16666666666666666,
+          "action_accuracy": 0.16666666666666666,
+          "execute_questions": 0,
+          "execution_accuracy": null,
+          "runtime_errors": 0
+        },
+        "annual_multi_trend": {
+          "questions": 6,
+          "correct": 4,
+          "overall_accuracy": 0.6666666666666666,
+          "action_accuracy": 1.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.6666666666666666,
+          "runtime_errors": 0
+        },
+        "cross_period_filter": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "filtered_industry_total": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.16666666666666666,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "filtered_rank": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "growth_ranking": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "inclusive_unit": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "industry_statistic": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "metric_comparison": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "multi_metric": {
+          "questions": 6,
+          "correct": 1,
+          "overall_accuracy": 0.16666666666666666,
+          "action_accuracy": 0.16666666666666666,
+          "execute_questions": 5,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "negated_union": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "nested_logic": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "period_delta": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.16666666666666666,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "previous_quarter": {
+          "questions": 6,
+          "correct": 2,
+          "overall_accuracy": 0.3333333333333333,
+          "action_accuracy": 0.3333333333333333,
+          "execute_questions": 4,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "streak_exclusion": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "ttm_sum": {
+          "questions": 6,
+          "correct": 2,
+          "overall_accuracy": 0.3333333333333333,
+          "action_accuracy": 0.3333333333333333,
+          "execute_questions": 3,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        },
+        "unavailable_metric": {
+          "questions": 6,
+          "correct": 3,
+          "overall_accuracy": 0.5,
+          "action_accuracy": 0.5,
+          "execute_questions": 0,
+          "execution_accuracy": null,
+          "runtime_errors": 0
+        },
+        "unknown_entity": {
+          "questions": 6,
+          "correct": 6,
+          "overall_accuracy": 1.0,
+          "action_accuracy": 1.0,
+          "execute_questions": 0,
+          "execution_accuracy": null,
+          "runtime_errors": 0
+        },
+        "weighted_margin": {
+          "questions": 6,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "action_accuracy": 0.0,
+          "execute_questions": 6,
+          "execution_accuracy": 0.0,
+          "runtime_errors": 0
+        }
+      },
+      "original_test": {
+        "questions": 60,
+        "execution_accuracy": 1.0,
+        "execute_questions": 51,
+        "action_accuracy": 1.0,
+        "overall_accuracy": 1.0,
+        "runtime_error_rate": 0.0,
+        "mean_latency_ms": 87.76349833339434,
+        "llm_input_tokens": 0,
+        "llm_output_tokens": 0
+      },
+      "llm_enabled": false,
+      "model": null
+    }
+  }
+}

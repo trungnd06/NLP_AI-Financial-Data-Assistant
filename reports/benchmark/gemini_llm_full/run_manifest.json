@@ -1,0 +1,22 @@
+{
+  "signature": "7e237d47b42e4a8aa7d720e40b5997784d7edd2908e4ff695769a121a96d02a2",
+  "contract": {
+    "version": "nlp_balanced_v2",
+    "method": "llm_full",
+    "model": "gemini-3.5-flash-lite",
+    "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+    "gold_sha256": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6",
+    "variants_sha256": "44a2d8f0ac08786fcde2ef0fa04e7ed39c17872b27c89f92aea74835de2c12cf",
+    "examples_sha256": "2d0275fe200c42661c75784cf0390c7ed8807b041b071b1b2e855c0d14a80a39",
+    "snapshot": {
+      "feature_version": "features_519_v2",
+      "files": {
+        "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+        "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+        "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+      }
+    },
+    "max_repairs": 2,
+    "source_sha256": "1f652feb5db51a9e4cd2eb569e57af94a70a6500031136e9788ff70675b77df1"
+  }
+}

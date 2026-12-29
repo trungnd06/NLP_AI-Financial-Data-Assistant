@@ -764,7 +764,7 @@
     root.innerHTML = loading();
     try {
       const d = await cached("eval", "/api/evaluation");
-      const bm = d.benchmark;
+      const bm = d.template_benchmark;
       const nlpSplits = Object.keys(d.nlp);
       let html = `<div class="section-title" style="margin-top:0">Text-to-Pandas: benchmark ${esc(bm?.benchmark_version || "")}</div>`;
       if (bm) {
@@ -782,6 +782,37 @@
           <div class="card flush mt"><div class="card-head"><div><h3>Độ chính xác theo loại truy vấn</h3><p>Tỷ lệ đúng (overall) · màu đậm hơn = đúng nhiều hơn</p></div></div><div class="table-wrap mt" id="ev-types"></div></div>`;
       } else {
         html += `<div class="card mt"><div class="empty">Chưa chạy đánh giá NLP: <code>python scripts/evaluate_nlp.py --split dev</code></div></div>`;
+      }
+      if (d.benchmark?.results) {
+        const benchmark = d.benchmark, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
+        const pct = (v) => v == null ? "Chưa đủ dữ liệu" : nfmt(v * 100, 1) + "%";
+        const original = benchmark.results.find((r) => r.perturbation === "original");
+        html += `<div class="section-title">Benchmark — 90 cơ bản / 30 tổ hợp</div>
+          <div class="card mt"><div class="card-head"><div><h3>Bộ luật: ${pct(original?.accuracy)} trên câu gốc</h3>
+          <p>120 mục: 90 cơ bản và 30 tổ hợp; bảy kiểu diễn đạt, cùng đáp án chuẩn và cách chấm theo kết quả thực thi.</p></div></div>
+          <div id="ev-benchmark"></div>
+          <div class="table-wrap"><table><thead><tr><th>Biến đổi</th><th>Bộ luật</th><th>Gemini · llm_full</th><th>Nguồn Gemini</th></tr></thead><tbody>
+          ${benchmark.results.map((r) => { const g = gem?.results?.find((x) => x.perturbation === r.perturbation), c = comparison?.results?.find((x) => x.perturbation === r.perturbation); const value = c ? c.gemini_accuracy_percent / 100 : g?.complete ? g.accuracy : null; const source = c?.gemini_source === "user_reported_other_machine" ? "Kết quả từ máy khác" : g?.complete ? "Checkpoint" : g ? `${g.completed}/${g.questions} đã lưu` : "Chưa chạy"; return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`; }).join("")}
+          </tbody></table></div>
+          ${gem ? `<p class="small">Checkpoint trên máy này: ${esc(gem.completed_runs)}/${esc(gem.planned_runs)} lượt đã lưu.</p>` : ""}
+          <p class="small muted">Gemini tự sinh truy vấn (llm_full), khác chế độ web ưu tiên luật. Chưa chạy đủ thì không báo điểm toàn bộ. Bộ hiệu chỉnh/phát triển đã biết, không phải đánh giá độc lập.</p></div>`;
+      }
+      if (d.hard_benchmark?.methods) {
+        const hard = d.hard_benchmark;
+        const percent = (v) => v == null ? "—" : nfmt(v * 100, 1) + "%";
+        html += `<div class="section-title">Benchmark khó: ${esc(hard.version)}</div>
+          <div class="card mt"><div class="card-head"><div><h3>${esc(hard.questions)} câu mới · tách theo phạm vi</h3>
+          <p>60 câu chức năng đã có · 36 câu phép tính mở rộng · 24 câu thiếu thông tin/dữ liệu. Đóng băng trước khi chạy; không chọn câu theo lỗi đã quan sát.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Test cũ</th><th>Đã hỗ trợ (60)</th><th>Mở rộng (36)</th><th>Hỏi lại/thiếu dữ liệu (24)</th><th>Toàn bộ (120)</th></tr></thead>
+          <tbody>${Object.entries(hard.methods).map(([m, s]) => `<tr><td>${esc(methodLabel(m))}</td><td>${percent(s.original_test?.overall_accuracy)}</td><td>${percent(s.by_track?.supported?.overall_accuracy)}</td><td>${percent(s.by_track?.frontier?.overall_accuracy)}</td><td>${percent(s.by_track?.abstention?.overall_accuracy)}</td><td>${percent(s.overall_accuracy)}</td></tr>`).join("")}</tbody></table></div>
+          ${Object.entries(hard.methods).filter(([, s]) => s.period_format_diagnostic).map(([m, s]) => `<p class="small">Đối chứng hậu kiểm ${esc(m)}: đổi YYYYQn thành quý n/YYYY cho mọi câu, giữ nguyên gold → <b>${percent(s.period_format_diagnostic.overall_accuracy)}</b>. Điểm nguyên bản bị ảnh hưởng nhiều bởi lỗi đọc định dạng kỳ; đây không phải một test held-out mới.</p>`).join("")}
+          <p class="small muted">Bộ tự biên soạn, chưa được người gán nhãn độc lập duyệt. Bộ khó chấm đúng tên cột và đủ điều kiện; test cũ giữ cách chấm gốc. Kết quả chỉ thuộc phương pháp đã đo, không phải độ chính xác của mọi chế độ trên web. Điểm nhóm mở rộng phản ánh khoảng trống tính năng.</p></div>`;
+      }
+      if (d.hard_robustness?.results) {
+        html += `<div class="card mt"><div class="card-head"><div><h3>Hiểu tiếng Việt đời thường — benchmark khó</h3>
+          <p>${esc(d.hard_robustness.questions)} câu mỗi kiểu · ${esc(d.hard_robustness.runs)} lượt · chỉ dùng bộ luật. Câu gốc và đáp án của bộ khó giữ nguyên.</p></div></div>
+          <div id="ev-hard-robustness"></div>
+          <p class="small muted">Có cả yêu cầu mở rộng và lỗi đọc kỳ YYYYQn. Đây không phải điểm Gemini; không so chênh lệch với bộ cũ như tác động riêng của nhiễu.</p></div>`;
       }
       if (d.nlp_lexicon) {
         html += `<div class="card mt"><div class="card-head"><div><h3>Ablation từ điển tài chính (rule_based)</h3><p>Bỏ từng tài nguyên từ vựng, cùng câu hỏi và cùng hợp đồng chấm điểm · * khác biệt có ý nghĩa so với đầy đủ (McNemar, p&lt;0,05)</p></div></div><div id="ev-lexicon"></div><div class="table-wrap short mt" id="ev-lexicon-table"></div></div>`;
@@ -810,6 +841,18 @@
       } else html += `<div class="card"><div class="empty">Chưa đánh giá trên test.</div></div>`;
       root.innerHTML = html;
 
+      if (d.hard_robustness?.results) {
+        const rows = d.hard_robustness.results;
+        C.hbars($("#ev-hard-robustness"), { labels: rows.map((r) => r.label), unit: "%", max: 100, digits: 1,
+          name: "Luật · benchmark khó", values: rows.map((r) => r.accuracy * 100),
+          sub: rows.map((r) => `${r.correct}/${r.questions} câu đúng · ${r.changed_questions} câu có đổi chữ`) });
+      }
+      if (d.benchmark?.results) {
+        const rows = d.benchmark.results, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
+        const series = [{ name: "Bộ luật", values: rows.map((r) => r.accuracy * 100) }];
+        if (comparison?.results?.length || gem?.completed) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return c ? c.gemini_accuracy_percent : g?.complete ? g.accuracy * 100 : null; }), colorIndex: 2 });
+        C.bars($("#ev-benchmark"), { labels: rows.map((r) => ({ original: "Gốc", no_diacritics: "Không dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat" })[r.perturbation] || r.label), unit: "%", height: 300, digits: 1, series });
+      }
       const drawNlp = (split) => {
         $$("#ev-split button").forEach((b) => b.classList.toggle("active", b.dataset.s === split));
         const s = d.nlp[split].summary.methods;

@@ -1,0 +1,12 @@
+{
+  "version": "benchmark",
+  "method": "llm_full",
+  "source": "user_reported_other_machine",
+  "description": "Kết quả Gemini do người dùng cung cấp từ máy khác, theo thứ tự bốn kiểu cuối trong biểu đồ. Chưa có checkpoint từng câu từ máy đó; giữ nguyên tỷ lệ được cung cấp, không suy ra số câu đúng.",
+  "results": [
+    {"perturbation": "typo", "accuracy_percent": 94.5},
+    {"perturbation": "filler", "accuracy_percent": 96.5},
+    {"perturbation": "teencode", "accuracy_percent": 97.0},
+    {"perturbation": "chat_style", "accuracy_percent": 94.3}
+  ]
+}

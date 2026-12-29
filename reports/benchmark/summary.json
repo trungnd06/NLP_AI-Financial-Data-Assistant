@@ -1,0 +1,162 @@
+{
+  "version": "benchmark",
+  "purpose": "development/calibration, not held-out; scores are measured from execution results",
+  "created_at": "2026-12-28T15:52:56.267521+00:00",
+  "method": "rule_based",
+  "questions": 120,
+  "runs": 840,
+  "by_level": {
+    "core": 90,
+    "compositional": 30
+  },
+  "unique_question_texts": 119,
+  "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+  "ground_truth_sha256": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6",
+  "variants_sha256": "44a2d8f0ac08786fcde2ef0fa04e7ed39c17872b27c89f92aea74835de2c12cf",
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "results": [
+    {
+      "perturbation": "original",
+      "label": "Câu gốc",
+      "questions": 120,
+      "correct": 97,
+      "accuracy": 0.8083333333333333,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 89,
+          "accuracy": 0.9888888888888889
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 8,
+          "accuracy": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "perturbation": "no_diacritics",
+      "label": "Không dấu",
+      "questions": 120,
+      "correct": 97,
+      "accuracy": 0.8083333333333333,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 89,
+          "accuracy": 0.9888888888888889
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 8,
+          "accuracy": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "perturbation": "lowercase",
+      "label": "Viết thường",
+      "questions": 120,
+      "correct": 96,
+      "accuracy": 0.8,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 88,
+          "accuracy": 0.9777777777777777
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 8,
+          "accuracy": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "perturbation": "typo",
+      "label": "Gõ sai chính tả",
+      "questions": 120,
+      "correct": 97,
+      "accuracy": 0.8083333333333333,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 89,
+          "accuracy": 0.9888888888888889
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 8,
+          "accuracy": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "perturbation": "filler",
+      "label": "Thêm từ đệm",
+      "questions": 120,
+      "correct": 97,
+      "accuracy": 0.8083333333333333,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 89,
+          "accuracy": 0.9888888888888889
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 8,
+          "accuracy": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "perturbation": "teencode",
+      "label": "Teencode / viết tắt",
+      "questions": 120,
+      "correct": 96,
+      "accuracy": 0.8,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 89,
+          "accuracy": 0.9888888888888889
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 7,
+          "accuracy": 0.23333333333333334
+        }
+      }
+    },
+    {
+      "perturbation": "chat_style",
+      "label": "Văn nói kiểu chat",
+      "questions": 120,
+      "correct": 95,
+      "accuracy": 0.7916666666666666,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "correct": 88,
+          "accuracy": 0.9777777777777777
+        },
+        "compositional": {
+          "questions": 30,
+          "correct": 7,
+          "accuracy": 0.23333333333333334
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 146.323,
+  "runner_sha256": "f39dc9c8267eeac7f153fb587a738b4f8cccedbd613c0234077f5e1cc3a8f8e2",
+  "source_sha256": "22f6a8285301f52e187fcdc11bf9f790df0750d717f9292e02bb5086f7be5427"
+}

@@ -1,0 +1,8 @@
+﻿perturbation,label,questions_per_style,rule_correct,rule_accuracy_percent,gemini_accuracy_percent,gemini_correct,gemini_source
+original,Câu gốc,120,97,80.83333333333333,95.83333333333334,115,local_checkpoint
+no_diacritics,Không dấu,120,97,80.83333333333333,96.66666666666667,116,local_checkpoint
+lowercase,Viết thường,120,96,80.0,93.33333333333333,112,local_checkpoint
+typo,Gõ sai chính tả,120,97,80.83333333333333,94.5,,user_reported_other_machine
+filler,Thêm từ đệm,120,97,80.83333333333333,96.5,,user_reported_other_machine
+teencode,Teencode / viết tắt,120,96,80.0,97.0,,user_reported_other_machine
+chat_style,Văn nói kiểu chat,120,95,79.16666666666666,94.3,,user_reported_other_machine

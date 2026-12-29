@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-29T03:11:48.845903+00:00",
+  "local_checkpoint_rows": 491,
+  "local_planned_runs": 840,
+  "local_summary_completed": false,
+  "all_local_scores_reproduced": true,
+  "unique_local_inputs": 491,
+  "external_source": "user_reported_other_machine",
+  "external_per_question_results_present": false,
+  "external_total_counts_provided": false,
+  "external_question_hash_provided": false,
+  "external_percentage_checks": [
+    {
+      "perturbation": "typo",
+      "reported_percent": 94.5,
+      "compatible_correct_counts_if_binary_accuracy_n120_rounded_1_decimal": [],
+      "needs_metric_or_denominator_clarification": true
+    },
+    {
+      "perturbation": "filler",
+      "reported_percent": 96.5,
+      "compatible_correct_counts_if_binary_accuracy_n120_rounded_1_decimal": [],
+      "needs_metric_or_denominator_clarification": true
+    },
+    {
+      "perturbation": "teencode",
+      "reported_percent": 97.0,
+      "compatible_correct_counts_if_binary_accuracy_n120_rounded_1_decimal": [],
+      "needs_metric_or_denominator_clarification": true
+    },
+    {
+      "perturbation": "chat_style",
+      "reported_percent": 94.3,
+      "compatible_correct_counts_if_binary_accuracy_n120_rounded_1_decimal": [],
+      "needs_metric_or_denominator_clarification": true
+    }
+  ],
+  "status": "needs_external_counts_or_per_question_results",
+  "note": "External percentages are user-provided aggregates, not rejected as false. They cannot currently be verified as binary execution accuracy on the same 120-item groups; a different denominator or averaging metric may explain them.",
+  "cleanup_performed": false,
+  "commits_created": false,
+  "pushed": false
+}

@@ -1,0 +1,19 @@
+{
+  "benchmark_version": "nlp_hard_v1",
+  "salt": "hard-v1-robustness-first",
+  "questions_sha256": "1cac17d64c12478c56195ebbf737babf7d5c1dc5af729ec3f01e35afff76945f",
+  "ground_truth_sha256": "e553d77043c8ef1fe7462d8a90c51fcb2625c3243b6a458fe52b341d3fa2eb40",
+  "variants_sha256": "2d72d1f516f3f0358caa244e349d9f0db11695a6d8827e394654d2a42a569934",
+  "styles": {
+    "original": "Câu gốc",
+    "no_diacritics": "Không dấu",
+    "lowercase": "Viết thường",
+    "typo": "Gõ sai chính tả",
+    "filler": "Thêm từ đệm",
+    "teencode": "Teencode / viết tắt",
+    "chat_style": "Văn nói kiểu chat"
+  },
+  "questions_per_style": 120,
+  "runs": 840,
+  "note": "All seven styles, all items; frozen before predictions; no selection by outcome."
+}

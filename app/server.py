@@ -282,6 +282,12 @@ def patterns(mode: str = "industry"):
 def evaluation():
     a = fa()
     out = {"nlp": {}}
+    benchmark = ROOT / "reports" / "benchmark"
+    out["benchmark"] = _read_json(benchmark / "summary.json")
+    out["benchmark_gemini"] = _read_json(benchmark / "gemini_llm_full" / "summary.json")
+    out["benchmark_comparison"] = _read_json(benchmark / "gemini_llm_full" / "comparison.summary.json")
+    out["hard_benchmark"] = _read_json(ROOT / "reports" / "benchmarks" / "nlp_hard_v1" / "summary.json")
+    out["hard_robustness"] = _read_json(ROOT / "reports" / "benchmarks" / "nlp_hard_v1" / "robustness" / "summary.json")
     base = ROOT / "evaluation" / "results" / a.config["benchmark_version"]
     for split in ("dev", "test", "stress", "stress_v2", "stress_v3"):
         summary = _read_json(base / f"nlp_{split}" / "summary.json")
@@ -295,7 +301,7 @@ def evaluation():
     analysis = base / "nlp_analysis"
     out["analysis"] = {"errors": _csv(analysis / "errors.csv"), "cost": _csv(analysis / "cost.csv"),
                        "pairwise": _csv(analysis / "pairwise.csv"), "oracle": _csv(analysis / "oracle.csv")}
-    out["benchmark"] = _read_json(ROOT / "evaluation" / "questions" / a.config["benchmark_version"] / "benchmark_manifest.json")
+    out["template_benchmark"] = _read_json(ROOT / "evaluation" / "questions" / a.config["benchmark_version"] / "benchmark_manifest.json")
     out["nlp_lexicon"] = _read_json(base / "nlp_ablation" / "summary.json")
     if a.risk.config:
         rv = a.risk.config["risk_version"]

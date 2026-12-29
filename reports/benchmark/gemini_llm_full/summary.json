@@ -1,0 +1,200 @@
+{
+  "status": "blocked",
+  "completed": false,
+  "planned_runs": 840,
+  "completed_runs": 491,
+  "overall_accuracy": null,
+  "results": [
+    {
+      "perturbation": "original",
+      "questions": 120,
+      "completed": 120,
+      "correct": 115,
+      "complete": true,
+      "accuracy": 0.9583333333333334,
+      "partial_accuracy": 0.9583333333333334,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 90,
+          "correct": 88
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 30,
+          "correct": 27
+        }
+      },
+      "label": "Câu gốc"
+    },
+    {
+      "perturbation": "no_diacritics",
+      "questions": 120,
+      "completed": 120,
+      "correct": 116,
+      "complete": true,
+      "accuracy": 0.9666666666666667,
+      "partial_accuracy": 0.9666666666666667,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 90,
+          "correct": 88
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 30,
+          "correct": 28
+        }
+      },
+      "label": "Không dấu"
+    },
+    {
+      "perturbation": "lowercase",
+      "questions": 120,
+      "completed": 120,
+      "correct": 112,
+      "complete": true,
+      "accuracy": 0.9333333333333333,
+      "partial_accuracy": 0.9333333333333333,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 90,
+          "correct": 84
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 30,
+          "correct": 28
+        }
+      },
+      "label": "Viết thường"
+    },
+    {
+      "perturbation": "typo",
+      "questions": 120,
+      "completed": 70,
+      "correct": 66,
+      "complete": false,
+      "accuracy": null,
+      "partial_accuracy": 0.9428571428571428,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 70,
+          "correct": 66
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 0,
+          "correct": 0
+        }
+      },
+      "label": "Gõ sai chính tả"
+    },
+    {
+      "perturbation": "filler",
+      "questions": 120,
+      "completed": 0,
+      "correct": 0,
+      "complete": false,
+      "accuracy": null,
+      "partial_accuracy": null,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 0,
+          "correct": 0
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 0,
+          "correct": 0
+        }
+      },
+      "label": "Thêm từ đệm"
+    },
+    {
+      "perturbation": "teencode",
+      "questions": 120,
+      "completed": 61,
+      "correct": 59,
+      "complete": false,
+      "accuracy": null,
+      "partial_accuracy": 0.9672131147540983,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 59,
+          "correct": 57
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 2,
+          "correct": 2
+        }
+      },
+      "label": "Teencode / viết tắt"
+    },
+    {
+      "perturbation": "chat_style",
+      "questions": 120,
+      "completed": 0,
+      "correct": 0,
+      "complete": false,
+      "accuracy": null,
+      "partial_accuracy": null,
+      "by_level": {
+        "core": {
+          "questions": 90,
+          "completed": 0,
+          "correct": 0
+        },
+        "compositional": {
+          "questions": 30,
+          "completed": 0,
+          "correct": 0
+        }
+      },
+      "label": "Văn nói kiểu chat"
+    }
+  ],
+  "input_tokens": 2490867,
+  "output_tokens": 70703,
+  "completion_calls": 491,
+  "cache_hits": 110,
+  "version": "benchmark",
+  "method": "llm_full",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_signature": "7e237d47b42e4a8aa7d720e40b5997784d7edd2908e4ff695769a121a96d02a2",
+  "questions": 120,
+  "unique_question_texts": 119,
+  "by_level": {
+    "core": 90,
+    "compositional": 30
+  },
+  "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+  "ground_truth_sha256": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6",
+  "variants_sha256": "44a2d8f0ac08786fcde2ef0fa04e7ed39c17872b27c89f92aea74835de2c12cf",
+  "snapshot": {
+    "feature_version": "features_519_v2",
+    "files": {
+      "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+      "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+      "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+    }
+  },
+  "updated_at": "2026-12-29T03:05:55.004246+00:00",
+  "current_question": {
+    "question_id": "balanced2_core_265987987338",
+    "perturbation": "typo"
+  },
+  "error": "Gemini đã hết hạn mức miễn phí trong ngày trên mọi khóa; chạy lại sau (câu đã trả lời được lưu đệm, không tốn lượt lại).",
+  "process_elapsed_seconds": 8.03,
+  "model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "note": "Gemini llm_full (self-generated Pandas), not the rule-prioritizing web mode. Calibration data already known, not held-out. Partial accuracy is not a completed benchmark score."
+}
