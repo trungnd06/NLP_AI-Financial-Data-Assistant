@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SLIDES = ROOT / 'reports/slides_ipbeja'
 BUILD = ROOT / 'reports/build/slides_update'
 REPLACED = (9, 10, 11, 18)
+DEMO_URL = 'https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing'
+UPDATED = (*REPLACED, 20)
 
 
 def digest(path):
@@ -205,6 +207,52 @@ def replacement_pages(width, height, rows):
     return buffer.getvalue()
 
 
+def add_demo_link(document):
+    """Add a clickable demo card and vector QR code to the closing slide."""
+    import pymupdf
+    from reportlab.pdfgen import canvas
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.lib.colors import HexColor, white
+    from reportlab.graphics.shapes import Drawing
+    from reportlab.graphics.barcode.qr import QrCodeWidget
+    from reportlab.graphics import renderPDF
+
+    page = document[-1]
+    if any(link.get('uri') == DEMO_URL for link in page.get_links()):
+        return
+    fonts = Path('C:/Windows/Fonts')
+    pdfmetrics.registerFont(TTFont('Demo-Regular', str(fonts / 'segoeui.ttf')))
+    pdfmetrics.registerFont(TTFont('Demo-Bold', str(fonts / 'seguisb.ttf')))
+    width, height = page.rect.width, page.rect.height
+    buffer = BytesIO()
+    c = canvas.Canvas(buffer, pagesize=(width, height))
+    c.setFillColor(HexColor('#f3f5fb'))
+    c.roundRect(300, height - 635, 600, 190, 18, fill=1, stroke=0)
+    c.setFillColor(HexColor('#25346f'))
+    c.setFont('Demo-Bold', 26)
+    c.drawString(328, height - 486, 'Demo của nhóm')
+    c.setFillColor(HexColor('#69738b'))
+    c.setFont('Demo-Regular', 15.5)
+    c.drawString(328, height - 519, 'Nhấn để mở demo hoặc quét mã QR')
+    c.setFillColor(HexColor('#25346f'))
+    c.roundRect(328, height - 590, 360, 45, 10, fill=1, stroke=0)
+    c.setFillColor(white)
+    c.setFont('Demo-Bold', 17)
+    c.drawCentredString(508, height - 574, 'Xem demo trên Google Drive')
+    qr = QrCodeWidget(DEMO_URL)
+    bounds = qr.getBounds()
+    scale = 160 / (bounds[2] - bounds[0])
+    drawing = Drawing(160, 160, transform=[scale, 0, 0, scale, 0, 0])
+    drawing.add(qr)
+    renderPDF.draw(drawing, c, 728, height - 620)
+    c.save()
+    overlay = pymupdf.open(stream=buffer.getvalue(), filetype='pdf')
+    page.show_pdf_page(page.rect, overlay, 0)
+    page.insert_link({'kind': pymupdf.LINK_URI, 'from': pymupdf.Rect(300, 445, 900, 635), 'uri': DEMO_URL})
+    overlay.close()
+
+
 def build(source, output, rows):
     import pymupdf
 
@@ -228,6 +276,7 @@ def build(source, output, rows):
         chart = pymupdf.open(SLIDES / 'resources' / f'{name}.pdf')
         result[page - 1].show_pdf_page(pymupdf.Rect(60, 141, 843, 582), chart, 0, keep_proportion=True)
         chart.close()
+    add_demo_link(result)
     result.set_metadata({**original.metadata, 'title': 'AI Financial Data Assistant — Benchmark',
                          'subject': 'Benchmark: 120 questions, 7 input styles; saved results',
                          'creator': 'scripts/update_benchmark_slides.py'})
@@ -236,6 +285,8 @@ def build(source, output, rows):
     result.close()
     replacement.close()
     updated = pymupdf.open(output)
+    if not any(link.get('uri') == DEMO_URL for link in updated[-1].get_links()):
+        raise ValueError('The final slide is missing the clickable demo link')
     page_text = updated[9].get_text()
     for row in rows:
         for key in ('rule_accuracy_percent', 'gemini_accuracy_percent'):
@@ -246,7 +297,7 @@ def build(source, output, rows):
         raise ValueError('Obsolete benchmark claims remain on updated slides')
     same_pages = []
     for i in range(20):
-        if i + 1 in REPLACED:
+        if i + 1 in UPDATED:
             updated[i].get_pixmap(matrix=pymupdf.Matrix(.9, .9)).save(BUILD / f'page_{i + 1:02}.png')
         else:
             before = original[i].get_pixmap(matrix=pymupdf.Matrix(.25, .25)).samples
@@ -313,7 +364,8 @@ def main():
         'updated_at': datetime.now(timezone.utc).isoformat(), 'pdf_pages': 20,
         'pdf_path': args.output.relative_to(ROOT).as_posix(), 'pdf_sha256': digest(args.output),
         'source_backup': backup.relative_to(ROOT).as_posix(), 'source_sha256': digest(backup),
-        'updated_slides': list(REPLACED), 'unchanged_pages_visual_match': same_pages,
+        'updated_slides': list(UPDATED), 'unchanged_pages_visual_match': same_pages,
+        'demo_slide': 20, 'demo_url': DEMO_URL,
         'benchmark_source': 'reports/benchmark/gemini_llm_full/comparison.summary.json',
         'benchmark_source_sha256': digest(ROOT / 'reports/benchmark/gemini_llm_full/comparison.summary.json'),
         'model_calls': 0, 'benchmark_rerun': False, 'comparison_styles': 7,

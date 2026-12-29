@@ -59,3 +59,7 @@ Không chạy lại toàn bộ thí nghiệm NLP/Gemini, thu thập dữ liệu 
 - Bỏ số 100%/96,6% và các thống kê tốc độ, token của phép đo 60 câu khỏi các trang benchmark đã thay. 120 là số mục, 840 là số đầu vào mỗi phương pháp; không phải số câu độc lập hoặc số kiểm thử phần mềm.
 - `benchmark_validation.json` ghi checksum PDF và kiểm tra 16 trang không đổi hình ảnh. Chỉ đọc kết quả đã lưu, không gọi Gemini, chạy lại benchmark hoặc train mô hình.
 - Nguồn Beamer và gói Overleaf được đồng bộ số liệu. Không có XeLaTeX trên máy này nên chưa biên dịch lại nguồn TeX; PDF hiện dùng được cập nhật trực tiếp, giữ bố cục màu xanh của bản gốc.
+
+## Liên kết demo của nhóm
+
+Trang 20 có nút bấm và mã QR cùng mở liên kết Google Drive do người dùng cung cấp: https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing. Khi thêm demo, đã đối chiếu hình ảnh và xác nhận 19 trang trước không đổi so với PDF ngay trước bước cập nhật này. Nguồn Beamer và lời thuyết trình cũng chứa cùng liên kết.

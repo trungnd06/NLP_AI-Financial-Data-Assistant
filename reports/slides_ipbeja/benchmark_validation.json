@@ -1,15 +1,16 @@
 {
-  "updated_at": "2026-12-29T03:44:34.683750+00:00",
+  "updated_at": "2026-12-29T04:20:55.557640+00:00",
   "pdf_pages": 20,
   "pdf_path": "reports/slides_ipbeja/slide.pdf",
-  "pdf_sha256": "c02d4c8bdc446c8db57200bb0543a37d65e1bceadd89c8bed4b9cd6992eb805a",
+  "pdf_sha256": "2447031a758c8f54f2494ae8b5d75b8b293e0550bc28752f1fb53bcbfcb7df30",
   "source_backup": "reports/build/slides_update/source_original.pdf",
   "source_sha256": "1075b6679228212c7c14efda8553754d75a54c0f9bb5c4f99fa7a650558964d9",
   "updated_slides": [
     9,
     10,
     11,
-    18
+    18,
+    20
   ],
   "unchanged_pages_visual_match": [
     1,
@@ -26,9 +27,10 @@
     15,
     16,
     17,
-    19,
-    20
+    19
   ],
+  "demo_slide": 20,
+  "demo_url": "https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing",
   "benchmark_source": "reports/benchmark/gemini_llm_full/comparison.summary.json",
   "benchmark_source_sha256": "a7bad4546b2b8bebf55fbc24cf59d1886dbac5ebdcce2ba9443a4c2320daba69",
   "model_calls": 0,
@@ -38,6 +40,27 @@
   "synchronized_pdfs": [],
   "latex_compiled_locally": false,
   "source_zip": "reports/slides_ipbeja/ai_financial_assistant_overleaf.zip",
-  "source_zip_sha256": "c7c3746a40b42ff7b5382d8375c14b93384c45d83e940c5fcd7bcfc964c21e16",
-  "source_files": 23
+  "source_zip_sha256": "e2c24ac2beac929fa2ec75005eb112a4a8a927e833b589bd2e023308d19b3f34",
+  "source_files": 23,
+  "demo_update_unchanged_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
 }

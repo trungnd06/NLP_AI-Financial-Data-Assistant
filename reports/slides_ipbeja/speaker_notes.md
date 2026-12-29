@@ -339,13 +339,15 @@ Trang hồ sơ đặt số liệu và điểm cảnh báo cạnh nhau để ngư
 
 **Thời lượng:** 15 giây.
 
+**Thao tác:** Nhấn nút **“Xem demo trên Google Drive”** trên slide hoặc mời người xem quét mã QR. Cả hai mở [demo của nhóm](https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing).
+
 **Lời nói:**
 
 Qua sản phẩm này, nhóm em đã kết nối dữ liệu tài chính, hỏi đáp tiếng Việt, hội thoại có ngữ cảnh và cảnh báo sớm trong cùng một ứng dụng.
 
 Kết quả NLP tích cực trong phạm vi đã kiểm tra. Với cảnh báo sớm, lịch sử bốn quý vượt xa quy tắc quý cuối; giá trị dự báo bổ sung của mẫu tuần tự vẫn cần thêm quý kết quả để xác nhận.
 
-Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin tiếp nhận câu hỏi và mời mọi người trải nghiệm sản phẩm.
+Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin tiếp nhận câu hỏi; thầy/cô và các bạn có thể xem demo qua liên kết hoặc mã QR trên slide.
 
 
 ---
