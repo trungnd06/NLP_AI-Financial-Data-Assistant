@@ -755,3 +755,26 @@ Notebook `12_conversation.ipynb` gọi module `nlp/conversation.py` và `assista
 ## 13 — Hỏi tiếp trên bảng kết quả
 
 Notebook `13_result_context.ipynb` gọi module `nlp/result_context.py` dùng chung với web để kiểm tra tham chiếu `trong số đó`, `những công ty trên`, chọn công ty theo thứ tự, giữ đúng kỳ và phạm vi. Mỗi phiên chỉ giữ tối đa 100 mã và metadata kỳ/thứ tự/chỉ tiêu, không sao chép bảng số liệu; bảng rỗng, bị cắt hoặc quá lớn được hỏi lại. Có markdown trước từng cell; chạy offline với dữ liệu hiện có. Xem [thiết kế và giới hạn](docs/result-context.md).
+
+
+## Bổ sung đánh giá khó `nlp_hard_v1` (sau bước 04/09)
+
+1. Giữ nguyên benchmark `nlp_bench_v2` và các kết quả đã công bố.
+2. Đóng băng 120 câu tự biên soạn: 60 supported, 36 frontier, 24 abstention; gold tính độc lập trên snapshot trước khi chạy mô hình.
+3. Chạy `python scripts/evaluate_hard_benchmark.py` (thêm `--data-root` nếu dữ liệu ở repo khác). Không huấn luyện/sửa parser trên bộ này trước lần đo đầu.
+4. Chấm đủ hàng, đúng metric và thứ tự, báo riêng từng nhóm và từng họ; ghi rõ scorer chặt hơn scorer test cũ. Không cố đạt một tỷ lệ thấp định trước.
+5. Chỉ khi chủ động chọn `--allow-network` mới đo LLM. Không dùng số của luật thay cho Gemini/hybrid; không thêm câu khó vào examples.
+6. Đọc báo cáo CSV/Markdown trong `reports/benchmarks/nlp_hard_v1/`, xem trên trang Đánh giá. Phép đổi định dạng kỳ là đối chứng hậu kiểm, không phải test độc lập.
+
+Chi tiết: [benchmark khó](docs/benchmark_hard_v1.md). Sau khi dùng bộ này để phát triển parser, cần bộ câu mới cho lần đánh giá độc lập tiếp theo.
+
+## Benchmark và đối chiếu Gemini
+
+- Benchmark có **120 mục: 90 cơ bản / 30 tổ hợp**; bảy kiểu diễn đạt tạo thành **840 đầu vào** cho mỗi phương pháp. Câu hỏi, gold và manifest nằm trong `evaluation/questions/benchmark/`.
+- Chạy luật: `python scripts/evaluate_benchmark.py --robustness`.
+- Chạy Gemini: `python scripts/evaluate_gemini.py --robustness --allow-network`; thêm `--data-root` và `--env-root` nếu dữ liệu/khóa ở repo khác.
+- Gemini `llm_full` tự sinh truy vấn. Hai phương pháp dùng cùng đầu vào, gold, snapshot và cách chấm; examples không trùng ID đánh giá.
+- Báo cáo nằm trong `reports/benchmark/`. Kết quả từ máy khác có nguồn riêng; không biến tỷ lệ tổng hợp thành checkpoint từng câu.
+- Vẽ biểu đồ từ kết quả đã có, không gọi API: `python scripts/plot_benchmark_comparison.py`.
+
+Chi tiết: [benchmark](docs/benchmark.md). Đây là bộ development/calibration đã biết, không phải đánh giá độc lập.

@@ -33,6 +33,24 @@ Lịch sử 8 quý của doanh nghiệp → mỗi quý 6 tín hiệu (1/0/x = th
 
 Sau khi bỏ các số 0 giả, CFO quý thiếu ở 31% doanh nghiệp–quý (nguồn không có LCTT, đặc biệt 2023Q3 và 2025Q2), nên số cửa sổ đủ tín hiệu giảm mạnh so với `risk_519_v1` (1.069 → 297 mẫu test); kết quả v1 dựa trên CFO bị làm sai nên đã bị loại khỏi repo. Kết quả rủi ro là **backtest hồi cứu**: ngày khả dụng ước tính bằng hạn công bố luật định (+45 ngày), không phải ngày công bố thật. Con số 100% trên test của benchmark sinh từ khuôn mẫu là cận trên; bộ câu viết tay cho ước lượng thực tế hơn. Chi tiết: tab **Đánh giá** trong web app, [notebook 09](notebooks/09_final_evaluation.ipynb), `reports/paper/tables/`.
 
+## Benchmark và đối chiếu Gemini
+
+`benchmark` dùng **90 mục cơ bản + 30 mục tổ hợp**, chọn theo quy tắc ID/họ cố định và chuẩn hóa kỳ;
+đây là bộ phát triển đã biết với 120 mục và bảy kiểu diễn đạt, không phải phép đo độc lập hoặc bằng chứng mô hình cải thiện.
+[Thiết kế và lệnh chạy luật/Gemini](docs/benchmark.md), [kết quả luật](reports/benchmark/RESULTS.md).
+Runner Gemini `llm_full` dùng đúng cùng đầu vào/gold, lưu từng câu và tiếp tục được; lỗi quota không bị tính là câu trả lời sai.
+Trang Đánh giá hiển thị so sánh đủ bảy kiểu cùng nguồn kết quả Gemini; checkpoint cục bộ giữ tiến độ thực có trên máy.
+
+## Benchmark khó bổ sung
+
+Bộ `nlp_hard_v1` thêm **120 câu / 20 họ**: 60 câu chức năng hiện có với cách diễn đạt/tổ hợp khó hơn,
+36 câu tính toán mở rộng và 24 câu cần hỏi lại/báo thiếu dữ liệu. Có gold tính độc lập, khóa câu hỏi
+trước khi đo, chấm chặt theo tên chỉ tiêu và báo riêng từng nhóm. Các số 99–100% ở bảng nhiễu cũ
+chỉ thuộc bộ khuôn mẫu; không dùng chúng để khẳng định hiểu tốt mọi câu đời thường.
+Xem [thiết kế và lệnh chạy](docs/benchmark_hard_v1.md), [kết quả đo thật](reports/benchmarks/nlp_hard_v1/RESULTS.md).
+Kết quả đo luật chưa phải độ chính xác chế độ Gemini trên web. Bộ khó hiện phát hiện lỗi đọc kỳ `YYYYQn`;
+có đối chứng đổi cách ghi kỳ cho toàn bộ câu, được ghi rõ là hậu kiểm.
+
 ## Chế độ hội thoại trên web
 
 App mặc định dùng `gemini`: mọi câu hỏi đều đến Gemini, gồm cả trò chuyện ngoài tài chính.
