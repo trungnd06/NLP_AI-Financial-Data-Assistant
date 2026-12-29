@@ -49,3 +49,13 @@ Tải trang hồ sơ HPG và cảnh báo để kiểm tra giao diện. Ảnh t�
 ## Giới hạn
 
 Không chạy lại toàn bộ thí nghiệm NLP/Gemini, thu thập dữ liệu hoặc train mô hình để tạo slide. Số thực nghiệm là artifact đã lưu của phiên bản được nêu, không khẳng định toàn bộ các chỉ số đã được đo lại sau mọi lần sửa parser. Không đo RAM của Render. Ngày công bố là proxy luật định, không có lịch công bố/sửa BCTC thật; không đưa ra kết luận đầu tư, gian lận hay quan hệ nhân quả từ điểm cảnh báo.
+
+## Cập nhật benchmark — 29/12/2026
+
+- PDF hiện dùng: `slide.pdf`; thay các trang 9, 10, 11 và 18. Các trang ngoài phạm vi này được giữ nguyên từ PDF đầu vào.
+- Bộ luật: `reports/benchmark/summary.json`, đủ 840 lượt; bảy tỷ lệ lần lượt 80,8%; 80,8%; 80,0%; 80,8%; 80,8%; 80,0%; 79,2%.
+- Đối chiếu Gemini: `reports/benchmark/gemini_llm_full/comparison.summary.json`; bảy tỷ lệ 95,8%; 96,7%; 93,3%; 94,5%; 96,5%; 97,0%; 94,3%.
+- Ba nhóm Gemini đầu có checkpoint đầy đủ trong repo. Bốn nhóm cuối dùng tỷ lệ tổng hợp do người dùng đã chạy ở máy khác; không gán số câu đúng, token, độ trễ hoặc dự đoán từng câu cho các tỷ lệ này.
+- Bỏ số 100%/96,6% và các thống kê tốc độ, token của phép đo 60 câu khỏi các trang benchmark đã thay. 120 là số mục, 840 là số đầu vào mỗi phương pháp; không phải số câu độc lập hoặc số kiểm thử phần mềm.
+- `benchmark_validation.json` ghi checksum PDF và kiểm tra 16 trang không đổi hình ảnh. Chỉ đọc kết quả đã lưu, không gọi Gemini, chạy lại benchmark hoặc train mô hình.
+- Nguồn Beamer và gói Overleaf được đồng bộ số liệu. Không có XeLaTeX trên máy này nên chưa biên dịch lại nguồn TeX; PDF hiện dùng được cập nhật trực tiếp, giữ bố cục màu xanh của bản gốc.

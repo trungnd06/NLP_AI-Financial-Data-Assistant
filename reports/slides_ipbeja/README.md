@@ -2,11 +2,13 @@
 
 Bộ mới nằm riêng tại `reports/slides_ipbeja/`, không ghi đè bộ cũ trong `reports/slides/`.
 
-- `main.pdf`: bản trình chiếu đã biên dịch và kiểm tra, **20 trang**.
-- `main.tex`: điểm vào của Beamer; dùng XeLaTeX, tỉ lệ 16:9.
+- `slide.pdf`: bản PDF trình chiếu hiện dùng, **20 trang**; các trang 9–11 và 18 đã cập nhật theo benchmark.
+- `benchmark_validation.json`: checksum, trang đã thay và kiểm tra 16 trang còn lại không đổi hình ảnh.
+- `main.tex`: nguồn Beamer thay thế, đã đồng bộ số liệu benchmark; chưa biên dịch XeLaTeX lại trên máy này.
+- Nguồn Beamer dùng XeLaTeX, tỉ lệ 16:9; bố cục và thứ tự trang khác bản PDF màu xanh hiện dùng.
 - `metadata.tex`: sửa tên và lớp/giảng viên tại đây; ngày đã được ẩn. Tên được cung cấp: Trần Hồng Việt.
 - `slides/01_overview.tex`: bài toán, kiến trúc, dữ liệu, pipeline.
-- `slides/02_nlp.tex`: QueryFrame, hybrid, sandbox, hội thoại, thực nghiệm NLP.
+- `slides/02_nlp.tex`: QueryFrame, sinh mã, sandbox, hội thoại và kết quả benchmark đủ bảy kiểu.
 - `slides/03_risk.tex`: nhãn khởi phát suy giảm, 6 tín hiệu, emerging patterns, kết quả v3 và lý do thiết kế lại từ v2.
 - `slides/04_product.tex`: web, kiểm chứng, triển khai, giới hạn và kết luận.
 - `main.bib`: thông tin đầy đủ của ba tài liệu phương pháp để tra cứu; bản slide dùng tên ngắn và link ở trang cuối.
@@ -16,7 +18,7 @@ Bộ mới nằm riêng tại `reports/slides_ipbeja/`, không ghi đè bộ cũ
 - `evidence.md`: nguồn số liệu, phiên bản và phạm vi kiểm tra.
 - `cap_nhat_v3.md`: danh sách chữ/số cần đổi trên `slides (1).pdf` (bản xuất từ HTML, không có nguồn trong repo) để khớp v3.
 
-Số liệu cảnh báo trong bộ LaTeX, `resources/risk_results.pdf`, `web_overview.png`, `web_risk.png` và `speaker_notes.md` đã theo `risk_519_v3` (16/12/2026). `validation.json` và `main.pdf` thuộc lần biên dịch trước, cần biên dịch lại trên Overleaf.
+Số liệu cảnh báo trong bộ LaTeX, `resources/risk_results.pdf`, `web_overview.png`, `web_risk.png` và `speaker_notes.md` đã theo `risk_519_v3` (16/12/2026). Bản PDF màu xanh chỉ được thay các trang benchmark nêu trên; phần cảnh báo của PDF đầu vào được giữ nguyên. Nguồn LaTeX cảnh báo dùng risk_519_v3 và cần biên dịch trên Overleaf nếu chọn bản Beamer.
 
 ## Mở trên Overleaf
 
@@ -48,3 +50,9 @@ Thông tin giảng viên/lớp và các thành viên khác chưa được xác n
 ## Lưu ý trước khi thuyết trình
 
 Mở web trước để kiểm tra server. Dữ liệu đóng băng đến 2025Q4; cảnh báo 2026Q1 là kết quả suy luận của snapshot, không phải dự báo quý kế tiếp so với ngày trình bày. Các số liệu thực nghiệm là kết quả đã lưu, không được tính lại bằng cách gọi Gemini trong quá trình làm slide. Xem `speaker_notes.md` để trình bày đúng giới hạn và kết quả âm.
+
+## Cập nhật benchmark trong PDF hiện dùng
+
+`python scripts/update_benchmark_slides.py` đọc kết quả từ `reports/benchmark/`, thay các trang 9–11 và 18, kiểm tra số trang và giữ nguyên 16 trang còn lại. Bản gốc được lưu trong `reports/build/slides_update/source_original.pdf`. Lệnh dùng các thư viện trong extra `report`, không gọi API.
+
+Nguồn số liệu: `reports/benchmark/summary.json` và `gemini_llm_full/comparison.summary.json`. Bốn tỷ lệ Gemini từ máy khác giữ nguyên 94,5%; 96,5%; 97,0%; 94,3%; nguồn chi tiết nằm trong speaker_notes.md và evidence.md.

@@ -15,30 +15,19 @@
 
 \end{frame}
 % 18
-\begin{frame}{Kiểm chứng và triển khai: cùng module, khác môi trường}
-\begin{columns}[T,onlytextwidth]
-\column{0.48\textwidth}
-\begin{block}{Đã kiểm tra}
-\small
-\begin{itemize}
-  \item 482 tests qua trong lượt kiểm tra local gần nhất (có 8 test cho cảnh báo v3).
-  \item 74 tests liên quan hội thoại qua trên Conda data\_processing.
-  \item Notebook 13 và kiểm tra giao diện JS chạy thành công.
-  \item Web US: các trang dữ liệu phản hồi; chuỗi 3 câu hội thoại đã thử trực tiếp.
-\end{itemize}
+\begin{frame}{Tái lập benchmark và sản phẩm}
+\stat{120}{câu hỏi: 90 cơ bản / 30 tổ hợp}\hfill
+\stat{840}{đầu vào mỗi phương pháp}\hfill
+\stat{14}{notebook 00--13}\hfill
+\stat{7}{trang web FastAPI}
+\vspace{0.4cm}
+\begin{block}{Quy trình tái lập}
+\small Snapshot $\to$ câu hỏi + gold $\to$ luật / Gemini $\to$ sandbox $\to$ CSV và biểu đồ.
 \end{block}
-\column{0.48\textwidth}
-\begin{block}{Thiết kế cho môi trường hạn chế tài nguyên}
-\small
-\begin{itemize}
-  \item FastAPI + HTML/CSS/JS, một Uvicorn worker.
-  \item Đọc dữ liệu và mô hình đóng băng; không train lúc phục vụ.
-  \item Gemini gọi qua REST; ngữ cảnh giữ metadata có giới hạn.
-  \item Deploy/restart có thể làm mất phiên; dữ liệu hiện tại đến 2025Q4.
-\end{itemize}
+\begin{block}{Xuất lại biểu đồ từ kết quả đã lưu, không gọi API}
+\small\texttt{python scripts/plot\_benchmark\_comparison.py}
 \end{block}
-\end{columns}
-
+\small Checkpoint cục bộ và kết quả từ máy khác được giữ theo đúng nguồn để kiểm tra lại.
 \end{frame}
 % 19
 \begin{frame}{Kết luận và hướng hoàn thiện}

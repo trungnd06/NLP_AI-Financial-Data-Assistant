@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình theo bản slides (1).pdf mới
 
-**Bản áp dụng:** `reports/slides_ipbeja/slides (1).pdf`, 20 trang, bố cục màu xanh “Báo cáo sản phẩm”. Không dùng thứ tự của bản slide.pdf cũ.
+**Bản áp dụng:** `reports/slides_ipbeja/slide.pdf`, 20 trang, bố cục màu xanh “Báo cáo sản phẩm”. Không dùng thứ tự của bản slide.pdf cũ.
 
 **Thời lượng:** khoảng 16–18 phút, gồm demo 2 phút 30 giây. Đoạn “Lời nói” có thể dùng trực tiếp. Đoạn “Thao tác / lưu ý” không đọc thành tiếng. Kịch bản đã giới hạn các nhận định về độ chính xác, độ trễ, mẫu emerging và mô hình đang chạy để khớp repo. Phần cảnh báo (slide 12–17) dùng số liệu `risk_519_v3`; danh sách nội dung cần sửa trên PDF nằm trong `cap_nhat_v3.md`.
 
@@ -133,53 +133,49 @@ Mỗi tab có phiên riêng. Ngữ cảnh nhóm chỉ giữ tối đa 100 mã c�
 
 **Chuyển ý:** Ngoài ngữ cảnh, cách viết tiếng Việt thực tế cũng là một thách thức.
 
-## Slide 09 — Hiểu tiếng Việt đời thường
+## Slide 09 — Benchmark: hiểu tiếng Việt đời thường
 
-**Thời lượng:** 40 giây.
-
-**Lời nói:**
-
-Người dùng thường viết thiếu dấu, viết tắt hoặc gõ nhầm. Ví dụ, “dthu” có thể được mở rộng thành “doanh thu”, “q3 2025” được nhận thành quý ba năm 2025, còn tên thương hiệu như Vinamilk được liên kết với mã VNM.
-
-Nhóm kiểm tra các biến đổi này trên 120 câu dev và test. Sau khi bổ sung chuẩn hóa, kết quả được cải thiện rõ trên các dạng nhiễu đã đánh giá.
-
-Cần phân biệt rằng lỗi gõ và từ đệm có thể được rút ngẫu nhiên lại; còn biến đổi cố định như bỏ dấu vẫn là kiểm tra hồi quy sau sửa.
-
-Nếu cách diễn đạt vẫn chưa được luật hiểu rõ, hệ thống có thể chuyển sang Gemini. Ảnh bên phải minh họa một trường hợp như vậy.
-
-**Chuyển ý:** Trang tiếp theo tổng hợp độ chính xác trên các bộ câu hỏi.
-
-## Slide 10 — Độ chính xác: hệ thống lai dẫn đầu
-
-**Thời lượng:** 55 giây.
+**Thời lượng:** 45 giây.
 
 **Lời nói:**
 
-Trong các phương pháp và bộ câu hỏi đã đánh giá, hệ thống lai đạt kết quả cao. Trên 60 câu test khuôn mẫu, hybrid và luật đạt 100%, trong khi LLM chỉ có schema đạt 65%.
+Benchmark hiện dùng có 120 mục, gồm 90 mục cơ bản và 30 mục tổ hợp. Mỗi mục được thể hiện theo bảy kiểu: câu gốc, không dấu, viết thường, gõ sai chính tả, thêm từ đệm, teencode hoặc viết tắt, và văn nói kiểu chat. Mỗi phương pháp có 840 đầu vào.
 
-Trên bộ 29 câu chat viết tay được khóa trước khi chạy, hybrid đạt 96,6%. Như vậy, kết quả tốt không chỉ xuất hiện ở một vài câu demo.
+Các biến thể giữ nguyên đáp án chuẩn và snapshot. Bộ chấm kiểm tra đúng hành động, kỳ, chỉ tiêu, điều kiện, tập doanh nghiệp và thứ tự, chứ không chỉ so câu trả lời bằng văn bản.
 
-Tuy nhiên, 100% ở đây là kết quả trên một bộ test cụ thể, không phải cam kết với mọi câu hỏi tiếng Việt. Các bộ đã được dùng để tìm và sửa lỗi cũng không còn là dữ liệu hoàn toàn chưa từng thấy.
+Bộ luật đạt 80,8% ở câu gốc, không dấu, gõ sai và từ đệm; 80,0% ở viết thường và teencode; 79,2% ở văn nói kiểu chat. Không dùng các số 99–100% từ phép đo trước cho biểu đồ này.
 
-Vì vậy, kết luận của nhóm là hybrid phù hợp trong phạm vi đã kiểm tra, còn khả năng tổng quát hóa cần tiếp tục được đánh giá bằng câu hỏi và người dùng độc lập.
+**Chuyển ý:** Tiếp theo là đối chiếu Gemini trên cùng thiết kế đánh giá.
 
-**Chuyển ý:** Bên cạnh độ đúng, nhóm còn đo thời gian và mức sử dụng LLM.
+## Slide 10 — Benchmark: so sánh bộ luật và Gemini
 
-## Slide 11 — Nhanh, tiết kiệm và an toàn
-
-**Thời lượng:** 50 giây.
-
-**Thao tác / lưu ý:** Khi nói dùng khoảng 0,095 giây hoặc gần một phần mười giây; số chính xác là 94,898ms. Không khẳng định web miễn phí luôn phản hồi trong thời gian này.
+**Thời lượng:** 60 giây.
 
 **Lời nói:**
 
-Trong phép đo 60 câu test, thời gian phản hồi trung vị của hybrid khoảng một phần mười giây, trong khi LLM đầy đủ khoảng 4,93 giây. Trên bộ này, hybrid nhanh hơn khoảng 50 lần theo thời gian trung vị.
+Gemini trong bảng này là phương pháp llm_full, tự sinh mã Pandas với schema, từ điển và ví dụ. Đây là phép so sánh bộ luật và Gemini, không phải bảng xếp hạng hybrid với các biến thể prompt.
 
-Lý do là 95% câu hỏi được luật xử lý mà không gọi LLM. Tổng token trung bình mỗi câu khoảng 235, so với khoảng 4.775 của LLM đầy đủ, tương đương chênh lệch khoảng 20 lần.
+Theo thứ tự bảy kiểu, tỷ lệ đúng của Gemini là 95,8%; 96,7%; 93,3%; 94,5%; 96,5%; 97,0%; và 94,3%. Bộ luật đạt từ 79,2% đến 80,8%, còn Gemini đạt từ 93,3% đến 97,0%.
 
-Các con số này phụ thuộc bộ câu hỏi, môi trường và mạng. Câu trả lời Gemini đã có cache có thể phát lại mà không gọi API.
+Gemini cao hơn bộ luật ở cả bảy kiểu trong bảng kết quả này, với chênh lệch từ 13,3 đến 17,0 điểm phần trăm. Đây là mô tả các tỷ lệ đã có, không phải kết luận kiểm định ý nghĩa thống kê.
 
-Về kiểm soát thực thi, sandbox đã chặn 23 trên 23 chương trình tấn công trong bộ kiểm thử. Đây là bằng chứng cho các trường hợp đã kiểm tra, không phải bảo đảm chống được mọi dạng tấn công.
+**Thao tác / lưu ý:** Ba nhóm đầu đối chiếu được với checkpoint trong repo; bốn nhóm cuối là kết quả đã chạy ở máy khác do người dùng cung cấp. Nguồn được lưu trong comparison.csv và external_results.json. Không nói repo đã có đủ 840 dự đoán Gemini, không suy số câu đúng từ bốn tỷ lệ tổng hợp. Bộ này là development/calibration đã biết, không phải held-out độc lập.
+
+**Chuyển ý:** Để các con số có thể kiểm tra, hệ thống lưu cả đầu vào và kết quả từng lần thực thi.
+
+## Slide 11 — Đánh giá có thể kiểm chứng
+
+**Thời lượng:** 45 giây.
+
+**Lời nói:**
+
+Thứ nhất, hai phương pháp dùng cùng câu hỏi, gold, dữ liệu đóng băng và cách chấm. Thứ hai, bộ chấm đối chiếu hành động và kết quả: đúng kỳ, chỉ tiêu, điều kiện, tập doanh nghiệp và thứ tự.
+
+Thứ ba, mã sinh được kiểm tra AST rồi chạy trong tiến trình riêng có giới hạn thời gian; mạng và thao tác đọc/ghi file bị chặn. Thứ tư, hệ thống lưu mã, kết quả dự đoán và lý do đúng hoặc sai để đối chiếu lại; kết quả từ máy khác có nguồn riêng.
+
+Benchmark này chưa phải một tập người dùng độc lập. Khả năng hội thoại nhiều lượt và an toàn phần mềm cũng không được suy ra chỉ từ tỷ lệ đúng của benchmark một lượt.
+
+**Thao tác / lưu ý:** Không dùng các số trung vị độ trễ, tỷ lệ tránh gọi LLM hoặc số token của phép đo 60 câu trước đó như kết quả của benchmark hiện tại.
 
 **Chuyển ý:** Sau phần hỏi đáp, em chuyển sang chức năng cảnh báo sớm.
 
@@ -271,21 +267,19 @@ Nút “Hỏi về HPG” chuyển sang trợ lý và gửi một câu hỏi xu 
 
 **Chuyển ý:** Để sản phẩm có thể sử dụng và kiểm tra lại, nhóm tổ chức thêm kiểm thử và tài nguyên tái lập.
 
-## Slide 18 — Sẵn sàng sử dụng và tái lập
+## Slide 18 — Tái lập benchmark và sản phẩm
 
-**Thời lượng:** 50 giây.
-
-**Thao tác / lưu ý:** Chỉ bốn con số trên cùng, ảnh trang Đánh giá, giao diện tối và hàng công nghệ bên dưới. Phân biệt số kiểm thử phần mềm với số câu hỏi đánh giá NLP.
+**Thời lượng:** 45 giây.
 
 **Lời nói:**
 
-Dự án có bộ kiểm thử tự động và workflow GitHub Actions. Trong lượt kiểm tra local gần nhất, có 482 tests chạy thành công, gồm các test cho cảnh báo phiên bản v3. Ngoài ra, 14 notebook từ 00 đến 13 chia pipeline thành từng bước để chạy lại khi có đủ dữ liệu và artifact.
+Bốn con số trên slide lần lượt là 120 câu hỏi, 840 đầu vào cho mỗi phương pháp, 14 notebook từ 00 đến 13 và bảy trang web. 840 là số đầu vào theo thiết kế, không phải 840 câu hỏi độc lập hoặc số kiểm thử phần mềm.
 
-Về đánh giá NLP, nhóm có 180 câu benchmark và 103 câu viết tay thuộc ba bộ, tổng cộng 283 câu. Các bộ có mục đích khác nhau, không nên gộp để coi là 283 câu kiểm tra độc lập chưa từng thấy.
+Quy trình đi từ snapshot và bộ câu hỏi có gold, qua bộ luật hoặc Gemini, vào sandbox, rồi lưu kết quả thành CSV và biểu đồ. Các notebook điều phối module Python dùng chung với web.
 
-Ảnh bên trái là trang Đánh giá, cho phép xem kết quả giữa các phương pháp. Ảnh bên phải minh họa giao diện tối; người dùng có thể chuyển giữa giao diện sáng và tối.
+Biểu đồ có thể tạo lại hoàn toàn offline bằng lệnh python scripts/plot_benchmark_comparison.py. Việc tạo slide chỉ đọc kết quả đã lưu, không chạy lại benchmark, gọi Gemini hoặc huấn luyện mô hình.
 
-Về công nghệ, Python và Pandas phụ trách dữ liệu, FastAPI cung cấp backend, Gemini hỗ trợ ngôn ngữ, scikit-learn phục vụ mô hình và truy hồi ví dụ. GitHub Actions chạy kiểm thử, còn Render triển khai ứng dụng web.
+Checkpoint cục bộ và kết quả từ máy khác được giữ theo đúng nguồn. Không gộp các tập câu hỏi khác nhau để đưa ra một tổng số câu đánh giá của benchmark này.
 
 **Chuyển ý:** Sau đây, em xin minh họa một luồng trải nghiệm sản phẩm.
 
@@ -360,14 +354,14 @@ Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin ti�
 
 | Tránh nói | Nên nói |
 | --- | --- |
-| Hệ thống chính xác 100% | Đạt 100% trên 60 câu template test được đánh giá |
-| Mọi câu trả lời đều dưới 0,1 giây | p50 hybrid khoảng 0,095 giây trên phép đo 60 câu |
+| Một tỷ lệ đúng áp dụng cho mọi câu hỏi | Trên benchmark này, luật đạt 79,2–80,8%; Gemini llm_full đạt 93,3–97,0% theo từng kiểu |
+| Benchmark hiện tại xác nhận web nhanh hơn 50 lần | Không chuyển các số độ trễ/token của phép đo khác sang benchmark hiện tại |
 | Mẫu tuần tự giúp mô hình tốt hơn hẳn | B2 đạt 0,279 so với 0,263 của B1, chênh +0,016 với khoảng tin cậy chứa 0: chưa có ý nghĩa |
 | Mô hình trên web dùng mẫu emerging theo ngành | App chọn B2 trên validation: lịch sử 4 quý + 40 mẫu phổ biến; mẫu emerging theo ngành là cấu hình đối chứng |
 | GR 4,55 nghĩa rủi ro cao gấp 4,55 lần | Mẫu xuất hiện ở nhóm sắp suy giảm nhiều gấp khoảng 4,55 lần nhóm bình thường trên tập huấn luyện |
 | Điểm 0,979 của HTN là xác suất 97,9% | Đây là điểm mô hình chưa được hiệu chỉnh xác suất |
 | Có checksum nên mọi thứ đều chạy offline | Cần đủ snapshot, artifact và cache; câu Gemini mới cần API |
-| Toàn bộ kiểm thử GitHub mới nhất đã qua | Có workflow CI; 482 tests local đã được ghi nhận, chỉ nói CI qua nếu đã kiểm tra đúng run |
+| Toàn bộ kiểm thử GitHub mới nhất đã qua | Có workflow CI; chỉ nói CI qua nếu đã kiểm tra đúng run |
 | API key chỉ có thể đặt trong .env | Local có thể dùng .env; triển khai dùng biến môi trường |
 | Sandbox bảo đảm an toàn tuyệt đối | Chặn được 23/23 chương trình trong bộ tấn công đã kiểm tra |
 

@@ -72,62 +72,45 @@ Giữ tối đa 100 mã, kỳ và thứ tự gốc; không giữ bản sao bản
 
 \end{frame}
 % 10
-\begin{frame}{Đánh giá NLP: chấm kết quả, không chỉ chấm câu trả lời}
+\begin{frame}{Benchmark: hiểu tiếng Việt đời thường}
 \begin{columns}[T,onlytextwidth]
-\column{0.48\textwidth}
-\begin{block}{Benchmark sinh từ khuôn mẫu}
-\small
-\begin{itemize}
-  \item 180 câu, 60 họ mẫu, 20 loại truy vấn.
-  \item 60 ví dụ / 60 dev / 60 test.
-  \item Tách theo họ mẫu để giảm trùng khuôn.
-  \item Mã vàng riêng; so sánh kết quả thực thi và hành động trả lời/từ chối.
-\end{itemize}
+\column{0.70\textwidth}
+\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{resources/benchmark_rule.pdf}
+\column{0.27\textwidth}
+\begin{block}{120 câu hỏi}
+\small 90 mục cơ bản\\30 mục tổ hợp
 \end{block}
-\column{0.48\textwidth}
-\begin{block}{Đánh giá bổ sung}
-\small
-\begin{itemize}
-  \item Câu viết tay: v1 (36), v2 (38), v3 (29).
-  \item Nhiễu: thiếu dấu, lỗi gõ, viết tắt chat.
-  \item Ablation: bỏ từ đồng nghĩa / alias.
-  \item Kết quả trước sửa và sau sửa được tách riêng; sau sửa không còn held-out.
-\end{itemize}
+\begin{block}{7 kiểu diễn đạt}
+\small 840 đầu vào cho mỗi phương pháp; giữ cùng gold và snapshot.
+\end{block}
+\begin{block}{Bộ luật}
+\small \key{79,2--80,8\%} theo từng kiểu.
 \end{block}
 \end{columns}
-
 \end{frame}
 % 11
-\begin{frame}{Kết quả NLP: hybrid mạnh trong phạm vi được kiểm tra}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule Phương pháp & Test khuôn mẫu (60) & Stress v3 chat (29) & Stress v2 sau sửa (38)\\\midrule
-Luật & \key{100,0\%} & \key{96,6\%} & \key{100,0\%}\\[3pt]
-LLM + schema & 65,0\% & 75,9\% & 71,1\%\\[3pt]
-LLM + từ điển & 65,0\% & 82,8\% & 71,1\%\\[3pt]
-LLM đầy đủ & 96,7\% & 89,7\% & 89,5\%\\[3pt]
-Hybrid & \key{100,0\%} & \key{96,6\%} & 97,4\%\\\bottomrule
-\end{tabular}
-\vspace{0.16cm}
-\begin{block}{Giới hạn của con số 100\%}
-\small
-Đây là độ đúng tổng thể trên bộ câu hỏi cụ thể. Stress v2 của luật đạt 71,1\% trước sửa; 100\% sau sửa chỉ là kiểm tra hồi quy, không phải ước lượng tổng quát hóa mới.
-\end{block}
-
+\begin{frame}{Benchmark: so sánh bộ luật và Gemini}
+\centering
+\includegraphics[width=0.96\textwidth,height=5.75cm,keepaspectratio]{resources/benchmark_comparison.pdf}
+\vfill
+\small Bộ luật: \key{79,2--80,8\%}. Gemini \texttt{llm\_full}: \key{93,3--97,0\%}.
 \end{frame}
 % 12
-\begin{frame}{Đóng góp NLP: từ điển miền và xử lý cách viết thực tế}
+\begin{frame}{Đánh giá có thể kiểm chứng}
 \begin{columns}[T,onlytextwidth]
-\column{0.53\textwidth}
-\includegraphics[width=\linewidth]{resources/nlp_ablation.pdf}
-\column{0.43\textwidth}
-\small
-\begin{itemize}
-  \item Bỏ đồng nghĩa/viết tắt: test giảm \key{40 điểm phần trăm}.
-  \item Lỗi gõ + kiểu chat: luật từ \key{53,3\%} lên \key{99,2\%} trên bản rút nhiễu mới.
-  \item Sửa chính tả có kiểm soát: giữ mã, số và từ đã biết; không đoán từ mơ hồ.
-  \item So sánh trước--sau không thay thế kiểm thử bằng người dùng độc lập.
-\end{itemize}
+\column{0.48\textwidth}
+\begin{block}{Cùng đầu vào và cách chấm}
+\small Cùng câu hỏi, đáp án, snapshot và các biến thể giữ nghĩa. Đối chiếu hành động, kỳ, chỉ tiêu, tập dòng và thứ tự.
+\end{block}
+\begin{block}{Mã chạy trong sandbox}
+\small AST allow-list, worker riêng, giới hạn thời gian; mã sinh bị chặn đọc/ghi file và gọi mạng.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Lưu lại để đối chiếu}
+\small Lưu mã, kết quả dự đoán và lý do đúng/sai. Kết quả từ máy khác được ghi nguồn riêng.
+\end{block}
+\begin{block}{Phạm vi}
+\small Bộ phát triển/hiệu chỉnh đã biết; cần bộ câu hỏi độc lập để đánh giá khả năng tổng quát hóa.
+\end{block}
 \end{columns}
-
 \end{frame}

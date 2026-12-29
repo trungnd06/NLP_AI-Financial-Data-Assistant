@@ -1,170 +1,43 @@
 {
+  "updated_at": "2026-12-29T03:44:34.683750+00:00",
   "pdf_pages": 20,
-  "pdf_sha256": "086076f4842829522ec347f858d5c81c57ea2f87e9e1329f84a36152eb54a461",
-  "source_zip_sha256": "838078e83307a3427395b66684d317f23b7c3f66e2fb1c6c903b112a395c0dc4",
-  "source_files": 25,
-  "slides": [
-    {
-      "slide": 1,
-      "text_chars": 242,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 2,
-      "text_chars": 263,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 3,
-      "text_chars": 530,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 4,
-      "text_chars": 438,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 5,
-      "text_chars": 493,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 6,
-      "text_chars": 606,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 7,
-      "text_chars": 475,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 8,
-      "text_chars": 507,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 9,
-      "text_chars": 375,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 10,
-      "text_chars": 489,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 11,
-      "text_chars": 490,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 12,
-      "text_chars": 472,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 13,
-      "text_chars": 445,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 14,
-      "text_chars": 659,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 15,
-      "text_chars": 527,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 16,
-      "text_chars": 551,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 17,
-      "text_chars": 189,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 18,
-      "text_chars": 624,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 19,
-      "text_chars": 602,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    },
-    {
-      "slide": 20,
-      "text_chars": 430,
-      "size": [
-        453.5400085449219,
-        255.1199951171875
-      ]
-    }
+  "pdf_path": "reports/slides_ipbeja/slide.pdf",
+  "pdf_sha256": "c02d4c8bdc446c8db57200bb0543a37d65e1bceadd89c8bed4b9cd6992eb805a",
+  "source_backup": "reports/build/slides_update/source_original.pdf",
+  "source_sha256": "1075b6679228212c7c14efda8553754d75a54c0f9bb5c4f99fa7a650558964d9",
+  "updated_slides": [
+    9,
+    10,
+    11,
+    18
   ],
-  "web_checked": "2026-12-08",
-  "repo_commit": "5e30b285b6448077e5cfb1722a9397ab645f3b90"
+  "unchanged_pages_visual_match": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20
+  ],
+  "benchmark_source": "reports/benchmark/gemini_llm_full/comparison.summary.json",
+  "benchmark_source_sha256": "a7bad4546b2b8bebf55fbc24cf59d1886dbac5ebdcce2ba9443a4c2320daba69",
+  "model_calls": 0,
+  "benchmark_rerun": false,
+  "comparison_styles": 7,
+  "external_score_source": "user_reported_other_machine",
+  "synchronized_pdfs": [],
+  "latex_compiled_locally": false,
+  "source_zip": "reports/slides_ipbeja/ai_financial_assistant_overleaf.zip",
+  "source_zip_sha256": "c7c3746a40b42ff7b5382d8375c14b93384c45d83e940c5fcd7bcfc964c21e16",
+  "source_files": 23
 }
