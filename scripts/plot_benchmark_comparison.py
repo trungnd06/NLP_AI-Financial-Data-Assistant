@@ -44,10 +44,10 @@ def comparison_rows(rule, gemini, external):
     rows = []
     for style, label in STYLES.items():
         r, g = prior[style], local[style]
-        if style in overrides:
-            percent, count, source = overrides[style], None, external['source']
-        elif g['complete'] and g['accuracy'] is not None:
+        if g['complete'] and g['accuracy'] is not None:
             percent, count, source = g['accuracy'] * 100, g['correct'], 'local_checkpoint'
+        elif style in overrides:
+            percent, count, source = overrides[style], None, external['source']
         else:
             raise ValueError('No completed or externally reported score: ' + style)
         rows.append({
@@ -114,14 +114,21 @@ def main():
     external_path = args.external_results or output / 'external_results.json'
     rule, gemini, external = read_json(base / 'summary.json'), read_json(output / 'summary.json'), read_json(external_path)
     rows = comparison_rows(rule, gemini, external)
+    local_count = sum(r['gemini_source'] == 'local_checkpoint' for r in rows)
+    external_count = len(rows) - local_count
+    provenance = (
+        'Toàn bộ bảy kiểu lấy từ checkpoint đã hoàn tất và có dự đoán từng câu.'
+        if not external_count else
+        f'{local_count} kiểu lấy từ checkpoint đã hoàn tất; {external_count} kiểu dùng tỷ lệ người dùng cung cấp, chưa có dự đoán từng câu để kiểm chứng.'
+    )
 
     summary = {
         'version': 'benchmark', 'method': gemini['method'], 'model': gemini['model'],
-        'source': 'local_completed_styles_and_user_reported_external_scores',
+        'source': 'local_checkpoint' if not external_count else 'local_completed_styles_and_user_reported_external_scores',
         'rule_summary': 'summary.json', 'local_gemini_summary': f'{args.run_id}/summary.json',
-        'external_results': external_path.name, 'local_completed_runs': gemini['completed_runs'],
+        'external_results': external_path.name if external_count else None, 'local_completed_runs': gemini['completed_runs'],
         'local_planned_runs': gemini['planned_runs'], 'local_completed': gemini['completed'],
-        'note': external['description'], 'results': rows,
+        'note': provenance, 'results': rows,
     }
     (output / 'comparison.summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     with (output / 'comparison.csv').open('w', encoding='utf-8-sig', newline='') as stream:
@@ -130,7 +137,7 @@ def main():
         writer.writerows(rows)
     lines = [
         '# Benchmark — so sánh bộ luật và Gemini', '',
-        'Ba nhóm đầu lấy từ kết quả Gemini đã hoàn tất trong repo; bốn nhóm cuối dùng tỷ lệ người dùng đã chạy trên máy khác. Không gọi API hoặc chạy lại benchmark khi xuất biểu đồ.', '',
+        provenance + ' Không gọi API hoặc chạy lại benchmark khi xuất biểu đồ.', '',
         '| Kiểu | Bộ luật | Gemini · llm_full | Nguồn Gemini |',
         '|---|---:|---:|---|',
     ]
@@ -140,7 +147,7 @@ def main():
         lines.append(f"| {r['label']} | {percent(r['rule_accuracy_percent'])} ({r['rule_correct']}/120) | {percent(r['gemini_accuracy_percent'])} | {source} |")
     lines += [
         '', '![So sánh đủ 7 kiểu](comparison.png)', '',
-        'Bốn tỷ lệ từ máy khác được giữ nguyên, không quy đổi thành số câu đúng hoặc tạo checkpoint giả. Checkpoint và summary tiến độ cục bộ tiếp tục mô tả đúng các lượt thực sự lưu trên máy này.', '',
+        'Ưu tiên kết quả checkpoint đủ 120 câu mỗi kiểu. Tỷ lệ tổng hợp từ máy khác chỉ dùng khi kiểu đó chưa chạy đủ; không quy đổi thành số câu đúng hoặc tạo checkpoint.', '',
         'Bộ hiệu chỉnh/phát triển đã biết, không phải tập kiểm thử độc lập. Gemini llm_full tự sinh mã, khác chế độ web ưu tiên luật.', '',
         'Tái tạo biểu đồ hoàn toàn offline: `python scripts/plot_benchmark_comparison.py`.',
     ]

@@ -60,8 +60,10 @@ def test_api_serves_benchmark_and_comparison(monkeypatch):
     assert data['benchmark_gemini']['version']=='benchmark'
     rows=data['benchmark_comparison']['results']
     assert len(rows)==7
-    assert [r['gemini_accuracy_percent'] for r in rows[3:]]==[94.5,96.5,97.0,94.3]
-    assert all(r['gemini_source']=='user_reported_other_machine' for r in rows[3:])
+    saved=json.loads((ROOT/'reports/benchmark/gemini_llm_full/comparison.summary.json').read_text(encoding='utf-8'))
+    assert rows==saved['results']
+    assert all(r['gemini_source'] in ('local_checkpoint','user_reported_other_machine') for r in rows)
+    assert all(r['gemini_correct'] is None for r in rows if r['gemini_source']=='user_reported_other_machine')
     assert all(key not in data for key in ('balanced_benchmark','balanced_benchmark_v2','balanced_gemini_v2'))
     assert data['hard_benchmark']['version']=='nlp_hard_v1'
 

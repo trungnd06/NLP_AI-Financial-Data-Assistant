@@ -1,7 +1,7 @@
 {
-  "signature": "7e237d47b42e4a8aa7d720e40b5997784d7edd2908e4ff695769a121a96d02a2",
+  "signature": "51d739816b31769881c8f69997694603f2e844979424dd013c5980398f3ae164",
   "contract": {
-    "version": "nlp_balanced_v2",
+    "version": "benchmark",
     "method": "llm_full",
     "model": "gemini-3.5-flash-lite",
     "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
@@ -17,6 +17,7 @@
       }
     },
     "max_repairs": 2,
-    "source_sha256": "1f652feb5db51a9e4cd2eb569e57af94a70a6500031136e9788ff70675b77df1"
-  }
+    "source_sha256": "52f56341a1da30c1c08faea9badf5751211c1707b27e0d3307dfa8205277fa66"
+  },
+  "migration": "checkpoint_migration.json"
 }

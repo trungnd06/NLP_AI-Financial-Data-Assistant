@@ -1,0 +1,49 @@
+{
+  "migrated_at": "2026-12-30T11:30:29.194272+00:00",
+  "reason": "metadata-only benchmark rename",
+  "preserved_prediction_rows": 491,
+  "old_signature": "7e237d47b42e4a8aa7d720e40b5997784d7edd2908e4ff695769a121a96d02a2",
+  "new_signature": "51d739816b31769881c8f69997694603f2e844979424dd013c5980398f3ae164",
+  "old_contract": {
+    "version": "nlp_balanced_v2",
+    "method": "llm_full",
+    "model": "gemini-3.5-flash-lite",
+    "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+    "gold_sha256": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6",
+    "variants_sha256": "44a2d8f0ac08786fcde2ef0fa04e7ed39c17872b27c89f92aea74835de2c12cf",
+    "examples_sha256": "2d0275fe200c42661c75784cf0390c7ed8807b041b071b1b2e855c0d14a80a39",
+    "snapshot": {
+      "feature_version": "features_519_v2",
+      "files": {
+        "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+        "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+        "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+      }
+    },
+    "max_repairs": 2,
+    "source_sha256": "1f652feb5db51a9e4cd2eb569e57af94a70a6500031136e9788ff70675b77df1"
+  },
+  "new_contract": {
+    "version": "benchmark",
+    "method": "llm_full",
+    "model": "gemini-3.5-flash-lite",
+    "questions_sha256": "c135bc49503e7bc468709dc72387e382f36cce7452e1479ff911d184a1c3cf6f",
+    "gold_sha256": "58de9c3f7b3edc1a356d8c9b44a57ec596cc237b43aec053b208f9dbcb7f6ae6",
+    "variants_sha256": "44a2d8f0ac08786fcde2ef0fa04e7ed39c17872b27c89f92aea74835de2c12cf",
+    "examples_sha256": "2d0275fe200c42661c75784cf0390c7ed8807b041b071b1b2e855c0d14a80a39",
+    "snapshot": {
+      "feature_version": "features_519_v2",
+      "files": {
+        "analytics.parquet": "06e28cdafcf20e14ec7caef72c27d4f5a74c852e67bdc84802651d5055a2b5ad",
+        "annual.parquet": "e79aa0dc82eae536b2aa6361a6276762c9bf43a1a342fb76c5967343278faae9",
+        "companies.parquet": "640a31589d90abcb08a198023e9a1eef98050589a317cdb731ab53be2c83e523"
+      }
+    },
+    "max_repairs": 2,
+    "source_sha256": "52f56341a1da30c1c08faea9badf5751211c1707b27e0d3307dfa8205277fa66"
+  },
+  "backup": "reports/build/checkpoint_backups/7e237d47b42e4a8aa7d720e40b5997784d7edd2908e4ff695769a121a96d02a2",
+  "verified": "same questions/gold/variants/examples/model/repairs/snapshot; unchanged inference code; all saved scores reproduced",
+  "old_checkpoint_sha256": "b75eab76bbd0a7d7c298caab6fa4077c1a5776d85630300e98a5c7469ae272e8",
+  "new_checkpoint_sha256": "0e6aac2cc9181d08130dbad51955fd54fe94e063db68de9d86deeb6b1a1cf15a"
+}

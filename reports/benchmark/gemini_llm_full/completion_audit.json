@@ -1,0 +1,24 @@
+{
+  "verified_at": "2026-12-30T12:09:15.165343+00:00",
+  "completed_runs": 840,
+  "preserved_original_rows": 491,
+  "new_rows": 349,
+  "all_saved_predictions_rescored": true,
+  "all_comparison_styles_from_local_checkpoint": true,
+  "original_predictions_and_scores_unchanged": true,
+  "run_signature": "51d739816b31769881c8f69997694603f2e844979424dd013c5980398f3ae164",
+  "checkpoint_sha256": "30059d98380cbfd79a64b99ce489186798e98a876c690da34a441f09c05caa99",
+  "gemini_correct": 793,
+  "gemini_accuracy": 0.944047619047619,
+  "rule_correct": 675,
+  "rule_accuracy": 0.8035714285714286,
+  "archived_obsolete_partial_reports": [
+    "RESULTS.partial.md",
+    "results.partial.csv",
+    "partial/comparison.png",
+    "partial/comparison.pdf",
+    "partial/comparison.svg"
+  ],
+  "archive": "reports/build/completed-benchmark-20261230/old_partial_reports",
+  "artifact_line_endings": "LF"
+}
