@@ -30,7 +30,7 @@ Năm vòng có cùng bề rộng để dễ đọc. Điểm được ánh xạ t
 - Danh sách ưu tiên hiển thị toàn bộ kết quả phù hợp, có thể cuộn. Doanh nghiệp đang suy giảm được ưu tiên riêng.
 - Có trạng thái không khớp bộ lọc, thao tác bàn phím và Escape đóng thẻ.
 
-Màu nền chuyển mượt xanh dương → cyan → vàng → cam → đỏ, độ đục 100%, bốn đường tròn bên trong và viền ngoài chia năm mức. Hiệu ứng tia quét quay, bốn vệt sao băng mờ trên phần nền trắng quanh radar (không bắt chuột; vùng tròn dữ liệu bị chặn bằng mask đồng bộ zoom/kéo/thay đổi kích thước), xuất hiện điểm, hover/focus, nhịp sáng tối đa tám điểm rủi ro cao và vòng nhấn điểm được chọn chạy ở trình duyệt; tắt chuyển động khi hệ điều hành bật giảm chuyển động. Chủ đề sáng/tối dùng cùng biến giao diện.
+Màu nền chuyển mượt xanh dương → cyan → vàng → cam → đỏ, độ đục 100%, bốn đường tròn bên trong và viền ngoài chia năm mức. Hiệu ứng tia quét quay, 12 vệt sao băng mờ chạy lệch nhịp trên sáu dải nền trắng quanh radar (không bắt chuột; vùng tròn dữ liệu bị chặn bằng mask đồng bộ zoom/kéo/thay đổi kích thước), xuất hiện điểm, hover/focus, nhịp sáng tối đa tám điểm rủi ro cao và vòng nhấn điểm được chọn chạy ở trình duyệt; tắt chuyển động khi hệ điều hành bật giảm chuyển động. Chủ đề sáng/tối dùng cùng biến giao diện.
 
 ## File và kiểm tra
 
