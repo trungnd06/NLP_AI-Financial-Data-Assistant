@@ -252,7 +252,6 @@
     const meta = state.meta;
     const sel = $("#chat-method");
     sel.innerHTML = meta.methods.map((m) => `<option value="${m.id}" ${m.id === meta.default_method ? "selected" : ""} ${m.needs_llm && !meta.llm_available && ! ["hybrid", "gemini"].includes(m.id) ? "disabled" : ""}>${esc(m.label)}</option>`).join("");
-    $("#llm-status").innerHTML = meta.llm_available ? badge(`${llmName(meta)}: ${meta.llm_model}`, "good") : badge("Chưa có khóa LLM: dùng luật", "watch");
     $("#suggest-panel").innerHTML = `<div class="card-head"><div><h3>Câu hỏi gợi ý</h3><p>Nhấn để hỏi ngay</p></div></div>` + meta.suggestions.map((g) => `
       <div class="suggest-group"><h4>${esc(g.group)}</h4>${g.items.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`).join("");
     const picks = meta.suggestions.map((g) => [g.group, g.items[0]]);
@@ -784,23 +783,26 @@
       }
       if (d.benchmark?.results) {
         const benchmark = d.benchmark, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
-        const pct = (v) => v == null ? "Chưa đủ dữ liệu" : nfmt(v * 100, 1) + "%";
-        const original = benchmark.results.find((r) => r.perturbation === "original");
+        const pct = (v) => v == null ? "Chưa đủ dữ liệu" : new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v * 100) + "%";
+        const ruleCorrect = benchmark.results.reduce((n, r) => n + r.correct, 0);
+        const ruleRuns = benchmark.results.reduce((n, r) => n + r.questions, 0);
+        const gemComplete = gem?.completed && gem.completed_runs === gem.planned_runs && gem.planned_runs > 0 && gem.results?.length === benchmark.results.length && gem.results.every((r) => r.complete && r.accuracy != null);
+        const gemCorrect = gemComplete ? gem.results.reduce((n, r) => n + r.correct, 0) : null;
         html += `<div class="section-title" style="margin-top:0">Benchmark hiện tại</div>
           <div class="grid g-4">
           ${tile("Câu hỏi mỗi kiểu", benchmark.questions, `${benchmark.by_level.core} cơ bản · ${benchmark.by_level.compositional} tổ hợp`)}
-          ${tile("Kiểu diễn đạt", benchmark.results.length, `${benchmark.runs} lượt đánh giá bộ luật đã lưu`)}
-          ${tile("Bộ luật · câu gốc", pct(original?.accuracy), `${original?.correct}/${benchmark.questions} câu đúng`)}
-          ${tile("Chấm điểm", "Tỷ lệ đúng", "Đúng hành động và kết quả thực thi")}
+          ${tile("Bộ luật · tổng thể", pct(ruleRuns ? ruleCorrect / ruleRuns : null), `${ruleCorrect}/${ruleRuns} câu đúng`)}
+          ${tile("Gemini · tổng thể", pct(gemComplete ? gemCorrect / gem.planned_runs : null), gemComplete ? `${gemCorrect}/${gem.planned_runs} câu đúng` : "Chờ đủ tất cả các kiểu diễn đạt")}
+          ${tile("Tiến độ Gemini", gem ? `${gem.completed_runs}/${gem.planned_runs}` : "Chưa chạy", `${benchmark.results.length} kiểu diễn đạt · ${benchmark.runs} lượt đánh giá bộ luật đã lưu`)}
           </div>
           <div class="card mt"><div class="card-head"><div><h3>So sánh bộ luật và Gemini</h3>
           <p>120 câu mỗi kiểu · cùng câu hỏi, đáp án chuẩn và cách chấm. Các điểm dưới đây được đọc từ kết quả đã lưu.</p></div></div>
           <div id="ev-benchmark"></div>
           <div class="table-wrap"><table><thead><tr><th>Biến đổi</th><th>Bộ luật</th><th>Gemini · llm_full</th><th>Nguồn Gemini</th></tr></thead><tbody>
-          ${benchmark.results.map((r) => { const g = gem?.results?.find((x) => x.perturbation === r.perturbation), c = comparison?.results?.find((x) => x.perturbation === r.perturbation); const value = c ? c.gemini_accuracy_percent / 100 : g?.complete ? g.accuracy : null; const source = c?.gemini_source === "user_reported_other_machine" ? "Kết quả từ máy khác" : g?.complete ? "Checkpoint" : g ? `${g.completed}/${g.questions} đã lưu` : "Chưa chạy"; return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`; }).join("")}
+          ${benchmark.results.map((r) => { const g = gem?.results?.find((x) => x.perturbation === r.perturbation), c = comparison?.results?.find((x) => x.perturbation === r.perturbation); const value = g?.complete && g.accuracy != null ? g.accuracy : c?.gemini_source === "user_reported_other_machine" ? c.gemini_accuracy_percent / 100 : null; const source = g?.complete ? `Checkpoint · ${g.correct}/${g.questions} đúng` : c?.gemini_source === "user_reported_other_machine" ? "Kết quả từ máy khác" : g ? `${g.completed}/${g.questions} đã lưu` : "Chưa chạy"; return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`; }).join("")}
           </tbody></table></div>
-          ${gem ? `<p class="small">Checkpoint trên máy này: ${esc(gem.completed_runs)}/${esc(gem.planned_runs)} lượt đã lưu.</p>` : ""}
-          <p class="small muted">Gemini tự sinh truy vấn (llm_full), khác chế độ web ưu tiên luật. Nhóm chỉ có checkpoint chưa đủ không được báo điểm toàn nhóm. Bộ hiệu chỉnh/phát triển đã biết, không phải đánh giá độc lập.</p></div>`;
+          ${gem ? `<p class="small">${gemComplete ? "Đã hoàn tất" : "Tiến độ"}: ${esc(gem.completed_runs)}/${esc(gem.planned_runs)} lượt có dự đoán đã lưu.</p>` : ""}
+          <p class="small muted">Gemini llm_full tự sinh mã Pandas trong phép đo này. Chấm đúng hành động và kết quả thực thi; chỉ công bố điểm tổng thể khi đủ lượt. Đây là bộ hiệu chỉnh/phát triển đã biết, không phải tập kiểm thử độc lập.</p></div>`;
       } else {
         html += `<div class="card"><div class="empty">Chưa có kết quả benchmark hiện tại được lưu.</div></div>`;
       }
@@ -861,7 +863,7 @@
       if (d.benchmark?.results) {
         const rows = d.benchmark.results, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
         const series = [{ name: "Bộ luật", values: rows.map((r) => r.accuracy * 100) }];
-        if (comparison?.results?.length || gem?.results?.some((r) => r.complete)) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return c ? c.gemini_accuracy_percent : g?.complete ? g.accuracy * 100 : null; }), colorIndex: 2 });
+        if (comparison?.results?.length || gem?.results?.some((r) => r.complete)) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return g?.complete && g.accuracy != null ? g.accuracy * 100 : c?.gemini_source === "user_reported_other_machine" ? c.gemini_accuracy_percent : null; }), colorIndex: 2 });
         C.bars($("#ev-benchmark"), { labels: rows.map((r) => ({ original: "Gốc", no_diacritics: "Không dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat" })[r.perturbation] || r.label), unit: "%", height: 300, digits: 1, series });
       }
       const drawLegacy = () => {
@@ -967,7 +969,7 @@
       ];
       root.innerHTML = `
         <div class="steps">${steps.map(([h, p]) => `<div class="step"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>
-        <div class="grid g-2 mt">
+        <div class="mt">
           <div class="card prose">
             <div class="card-head"><div><h3>Giao thức cảnh báo sớm</h3></div></div>
             <dl class="kv">
@@ -979,17 +981,6 @@
               <dt>Tín hiệu mẫu</dt><dd>CFO âm · nợ/TS &gt; phân vị ${Math.round((rc.encoder?.q_high || 0.75) * 100)} · biên LN &lt; phân vị ${Math.round((rc.encoder?.q_low || 0.25) * 100)}</dd>
               <dt>Thống kê</dt><dd>Bootstrap ${esc(rc.bootstrap?.resamples || 1000)} lần theo doanh nghiệp (các cửa sổ cùng DN phụ thuộc nhau)</dd>
             </dl>
-          </div>
-          <div class="card prose">
-            <div class="card-head"><div><h3>Giới hạn cần biết</h3></div></div>
-            <ul>
-              <li>Ngày công bố thực tế không có trong nguồn; dùng hạn luật định làm proxy nên kết quả là <b>backtest hồi cứu</b>, không phải point-in-time.</li>
-              <li>Phân ngành ICB là phân ngành hiện hành, không phải lịch sử ngành.</li>
-              <li>Nhóm ứng viên rủi ro được chọn có chủ đích; nhóm đối chứng và tổng thể thị trường giúp giảm thiên lệch, kết quả theo nhóm được báo cáo riêng.</li>
-              <li>Ngân hàng, bảo hiểm, chứng khoán (ICB 8300/8500/8700) bị loại vì cấu trúc báo cáo khác.</li>
-              <li>Điểm rủi ro dùng để xếp hạng, không phải xác suất đã hiệu chỉnh; không phải khuyến nghị đầu tư.</li>
-              <li>Trợ lý chỉ trả lời trên dữ liệu đã đóng băng; câu hỏi ngoài phạm vi được từ chối thay vì đoán.</li>
-            </ul>
           </div>
         </div>
         ${d.coverage ? `<div class="card flush mt"><div class="card-head"><div><h3>Độ phủ dữ liệu theo ngành</h3><p>${esc(fm.feature_version || "")} · ${esc(fm.created_at || "")}</p></div></div><div class="table-wrap short mt" id="m-cov"></div></div>` : ""}

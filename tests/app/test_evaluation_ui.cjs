@@ -71,10 +71,14 @@ async function render(fixture) {
   assert(html.includes("90 cơ bản · 30 tổ hợp"));
   assert(html.includes("840 lượt đánh giá bộ luật đã lưu"));
   const primary = html.slice(0, html.indexOf("Benchmark khó:"));
-  for (const value of ["95,8%", "96,7%", "93,3%", "94,5%", "96,5%", "97%", "94,3%", "80,8%", "79,2%"]) {
-    assert(primary.includes(value), `Missing saved score ${value}`);
+  const percent = (value) => new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value) + "%";
+  for (const row of comparison.results) {
+    assert(primary.includes(percent(row.gemini_accuracy_percent)), `Missing saved score ${row.perturbation}`);
   }
-  assert.equal((primary.match(/Kết quả từ máy khác/g) || []).length, 4);
+  assert(primary.includes("94,4%") && primary.includes("793/840 câu đúng"));
+  assert(primary.includes("80,4%") && primary.includes("675/840 câu đúng"));
+  assert(primary.includes("Đã hoàn tất: 840/840"));
+  assert.equal((primary.match(/Kết quả từ máy khác/g) || []).length, 0);
   assert(!primary.includes("100%"));
   assert(!primary.includes("hybrid"));
   const archived = html.slice(html.indexOf('<details'), html.indexOf('</details>'));
@@ -101,9 +105,18 @@ async function render(fixture) {
   view.buttons[0].listeners.click();
   assert.deepEqual(view.requests, ["/api/evaluation"]);
 
-  const local = await render({ benchmark, benchmark_gemini: gemini });
+  const stale = structuredClone(comparison);
+  stale.results.forEach((row) => { row.gemini_accuracy_percent = 60; row.gemini_source = "user_reported_other_machine"; });
+  const fresh = await render({ benchmark, benchmark_gemini: gemini, benchmark_comparison: stale });
+  assert.deepEqual(Array.from(fresh.charts.find((c) => c.id === "ev-benchmark").options.series[1].values), gemini.results.map((r) => r.accuracy * 100));
+  assert(!fresh.page.innerHTML.includes("Kết quả từ máy khác"), "Completed predictions supersede stale external percentages");
+  const pending = structuredClone(gemini);
+  Object.assign(pending, { completed: false, status: "blocked", completed_runs: 360, overall_accuracy: null });
+  pending.results.slice(3).forEach((r) => Object.assign(r, { complete: false, completed: 0, correct: 0, accuracy: null }));
+  const local = await render({ benchmark, benchmark_gemini: pending });
   const partial = local.charts.find((c) => c.id === "ev-benchmark").options.series[1];
   assert.equal(partial.values.filter((v) => v === null).length, 4, "Incomplete local groups never become full scores");
+  assert(!local.page.innerHTML.includes("94,4%"), "Partial runs never claim a full aggregate");
   assert(!local.nodes.has("#ev-archive"));
   const missing = await render({ nlp: data.nlp });
   assert(missing.page.innerHTML.includes("Chưa có kết quả benchmark hiện tại"));
