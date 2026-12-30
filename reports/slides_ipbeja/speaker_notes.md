@@ -1,3 +1,9 @@
+**Cập nhật benchmark trong PDF 32 trang:** dùng [benchmark_speaker_notes.md](benchmark_speaker_notes.md) cho các trang 14, 16, 17 và 18. Các phần theo số slide 20 trang bên dưới là tài liệu tham khảo của bộ cũ.
+
+**Bản PDF mới 31 trang:** với `AI_Financial_Assistant_LaTeX_INTER_v3.pdf`, phần trình bày **9 trang đầu PDF** dùng [script_slides_1_9.md](script_slides_1_9.md). Phần [giải thích tổng quan hệ thống](system_overview_for_presenter.md) giúp chuẩn bị câu hỏi phản biện.
+
+---
+
 # Kịch bản thuyết trình theo bản slides (1).pdf mới
 
 **Bản áp dụng:** `reports/slides_ipbeja/slide.pdf`, 20 trang, bố cục màu xanh “Báo cáo sản phẩm”. Không dùng thứ tự của bản slide.pdf cũ.
@@ -155,11 +161,11 @@ Bộ luật đạt 80,8% ở câu gốc, không dấu, gõ sai và từ đệm; 
 
 Gemini trong bảng này là phương pháp llm_full, tự sinh mã Pandas với schema, từ điển và ví dụ. Đây là phép so sánh bộ luật và Gemini, không phải bảng xếp hạng hybrid với các biến thể prompt.
 
-Theo thứ tự bảy kiểu, tỷ lệ đúng của Gemini là 95,8%; 96,7%; 93,3%; 94,5%; 96,5%; 97,0%; và 94,3%. Bộ luật đạt từ 79,2% đến 80,8%, còn Gemini đạt từ 93,3% đến 97,0%.
+Theo thứ tự bảy kiểu, tỷ lệ đúng của Gemini là 95,8%; 96,7%; 93,3%; 95,0%; 95,0%; 96,7%; 88,3%. Bộ luật đạt từ 79,2% đến 80,8%, còn Gemini đạt từ 88,3% đến 96,7%. Tính trên đủ 840 lượt, bộ luật đúng 675/840 (80,4%); Gemini đúng 793/840 (94,4%).
 
-Gemini cao hơn bộ luật ở cả bảy kiểu trong bảng kết quả này, với chênh lệch từ 13,3 đến 17,0 điểm phần trăm. Đây là mô tả các tỷ lệ đã có, không phải kết luận kiểm định ý nghĩa thống kê.
+Gemini cao hơn bộ luật ở cả bảy kiểu trong bảng kết quả này, với chênh lệch từ 9,2 đến 16,7 điểm phần trăm. Đây là mô tả các tỷ lệ đã có, không phải kết luận kiểm định ý nghĩa thống kê.
 
-**Thao tác / lưu ý:** Ba nhóm đầu đối chiếu được với checkpoint trong repo; bốn nhóm cuối là kết quả đã chạy ở máy khác do người dùng cung cấp. Nguồn được lưu trong comparison.csv và external_results.json. Không nói repo đã có đủ 840 dự đoán Gemini, không suy số câu đúng từ bốn tỷ lệ tổng hợp. Bộ này là development/calibration đã biết, không phải held-out độc lập.
+**Thao tác / lưu ý:** Cả bảy nhóm đã có đủ 120 dự đoán trong checkpoint, tổng cộng 840 lượt. Tất cả giá trị trong bảng và biểu đồ lấy từ kết quả đã lưu, được chấm lại; không dùng tỷ lệ tổng hợp từ máy khác. Bộ này là development/calibration đã biết, không phải held-out độc lập.
 
 **Chuyển ý:** Để các con số có thể kiểm tra, hệ thống lưu cả đầu vào và kết quả từng lần thực thi.
 
@@ -171,7 +177,7 @@ Gemini cao hơn bộ luật ở cả bảy kiểu trong bảng kết quả này,
 
 Thứ nhất, hai phương pháp dùng cùng câu hỏi, gold, dữ liệu đóng băng và cách chấm. Thứ hai, bộ chấm đối chiếu hành động và kết quả: đúng kỳ, chỉ tiêu, điều kiện, tập doanh nghiệp và thứ tự.
 
-Thứ ba, mã sinh được kiểm tra AST rồi chạy trong tiến trình riêng có giới hạn thời gian; mạng và thao tác đọc/ghi file bị chặn. Thứ tư, hệ thống lưu mã, kết quả dự đoán và lý do đúng hoặc sai để đối chiếu lại; kết quả từ máy khác có nguồn riêng.
+Thứ ba, mã sinh được kiểm tra AST rồi chạy trong tiến trình riêng có giới hạn thời gian; mạng và thao tác đọc/ghi file bị chặn. Thứ tư, hệ thống lưu mã, kết quả dự đoán và lý do đúng hoặc sai để đối chiếu lại; đủ 840 dự đoán Gemini đã lưu để chấm lại.
 
 Benchmark này chưa phải một tập người dùng độc lập. Khả năng hội thoại nhiều lượt và an toàn phần mềm cũng không được suy ra chỉ từ tỷ lệ đúng của benchmark một lượt.
 
@@ -279,7 +285,7 @@ Quy trình đi từ snapshot và bộ câu hỏi có gold, qua bộ luật hoặ
 
 Biểu đồ có thể tạo lại hoàn toàn offline bằng lệnh python scripts/plot_benchmark_comparison.py. Việc tạo slide chỉ đọc kết quả đã lưu, không chạy lại benchmark, gọi Gemini hoặc huấn luyện mô hình.
 
-Checkpoint cục bộ và kết quả từ máy khác được giữ theo đúng nguồn. Không gộp các tập câu hỏi khác nhau để đưa ra một tổng số câu đánh giá của benchmark này.
+Checkpoint đủ 840 lượt và audit được giữ để kiểm tra từng dự đoán. Không gộp các tập câu hỏi khác nhau để đưa ra một tổng số câu đánh giá của benchmark này.
 
 **Chuyển ý:** Sau đây, em xin minh họa một luồng trải nghiệm sản phẩm.
 
@@ -356,7 +362,7 @@ Nhóm em xin cảm ơn thầy/cô và các bạn đã lắng nghe. Nhóm xin ti�
 
 | Tránh nói | Nên nói |
 | --- | --- |
-| Một tỷ lệ đúng áp dụng cho mọi câu hỏi | Trên benchmark này, luật đạt 79,2–80,8%; Gemini llm_full đạt 93,3–97,0% theo từng kiểu |
+| Một tỷ lệ đúng áp dụng cho mọi câu hỏi | Trên benchmark này, luật đạt 79,2–80,8%; Gemini llm_full đạt 88,3–96,7% theo từng kiểu |
 | Benchmark hiện tại xác nhận web nhanh hơn 50 lần | Không chuyển các số độ trễ/token của phép đo khác sang benchmark hiện tại |
 | Mẫu tuần tự giúp mô hình tốt hơn hẳn | B2 đạt 0,279 so với 0,263 của B1, chênh +0,016 với khoảng tin cậy chứa 0: chưa có ý nghĩa |
 | Mô hình trên web dùng mẫu emerging theo ngành | App chọn B2 trên validation: lịch sử 4 quý + 40 mẫu phổ biến; mẫu emerging theo ngành là cấu hình đối chứng |

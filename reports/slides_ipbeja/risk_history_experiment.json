@@ -1,0 +1,67 @@
+{
+  "risk_version": "risk_519_v3",
+  "metric": "average_precision",
+  "samples": 1216,
+  "companies": 455,
+  "positives": 33,
+  "bootstrap_resamples": 1000,
+  "bootstrap_unit": "company",
+  "selected_method": "B2",
+  "methods": [
+    {
+      "id": "P0",
+      "pr_auc": 0.06901803118908383
+    },
+    {
+      "id": "B0",
+      "pr_auc": 0.11141147617807444
+    },
+    {
+      "id": "B1",
+      "pr_auc": 0.2632246304414618
+    },
+    {
+      "id": "B2",
+      "pr_auc": 0.27931121346534576
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "B1",
+      "b": "B0",
+      "delta": 0.15181315426338737,
+      "ci_low": 0.040736092981017144,
+      "ci_high": 0.2754724791926693
+    },
+    {
+      "a": "B1",
+      "b": "P0",
+      "delta": 0.194206599252378,
+      "ci_low": 0.0920705370590919,
+      "ci_high": 0.3367845608491871
+    },
+    {
+      "a": "B2",
+      "b": "B1",
+      "delta": 0.016086583023883938,
+      "ci_low": -0.020210321064818296,
+      "ci_high": 0.05292617467477089
+    }
+  ],
+  "sources": [
+    {
+      "path": "evaluation/results/risk_519_v3/final/risk_metrics.csv",
+      "sha256": "0c9c8df23df989562d8bf8555ce91f1a7e8816d067e1c464b01d8ea60146a917"
+    },
+    {
+      "path": "evaluation/results/risk_519_v3/final/ablation_deltas.csv",
+      "sha256": "fe44a6cb67b2c16b2223598f984dcba4f1511b6a879bba118bef39c2d1e04367"
+    },
+    {
+      "path": "evaluation/results/risk_519_v3/final/manifest.json",
+      "sha256": "fca15743740cf48501bafe52b0c7fbcdbeecfac1ff5027c2af386f07f3b532f8"
+    }
+  ],
+  "model_calls": 0,
+  "experiments_rerun": false
+}

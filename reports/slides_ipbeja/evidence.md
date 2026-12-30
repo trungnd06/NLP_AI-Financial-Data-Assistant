@@ -50,16 +50,18 @@ Tải trang hồ sơ HPG và cảnh báo để kiểm tra giao diện. Ảnh t�
 
 Không chạy lại toàn bộ thí nghiệm NLP/Gemini, thu thập dữ liệu hoặc train mô hình để tạo slide. Số thực nghiệm là artifact đã lưu của phiên bản được nêu, không khẳng định toàn bộ các chỉ số đã được đo lại sau mọi lần sửa parser. Không đo RAM của Render. Ngày công bố là proxy luật định, không có lịch công bố/sửa BCTC thật; không đưa ra kết luận đầu tư, gian lận hay quan hệ nhân quả từ điểm cảnh báo.
 
-## Cập nhật benchmark — 29/12/2026
+## Cập nhật benchmark đo đủ 840 lượt
 
-- PDF hiện dùng: `slide.pdf`; thay các trang 9, 10, 11 và 18. Các trang ngoài phạm vi này được giữ nguyên từ PDF đầu vào.
-- Bộ luật: `reports/benchmark/summary.json`, đủ 840 lượt; bảy tỷ lệ lần lượt 80,8%; 80,8%; 80,0%; 80,8%; 80,8%; 80,0%; 79,2%.
-- Đối chiếu Gemini: `reports/benchmark/gemini_llm_full/comparison.summary.json`; bảy tỷ lệ 95,8%; 96,7%; 93,3%; 94,5%; 96,5%; 97,0%; 94,3%.
-- Ba nhóm Gemini đầu có checkpoint đầy đủ trong repo. Bốn nhóm cuối dùng tỷ lệ tổng hợp do người dùng đã chạy ở máy khác; không gán số câu đúng, token, độ trễ hoặc dự đoán từng câu cho các tỷ lệ này.
-- Bỏ số 100%/96,6% và các thống kê tốc độ, token của phép đo 60 câu khỏi các trang benchmark đã thay. 120 là số mục, 840 là số đầu vào mỗi phương pháp; không phải số câu độc lập hoặc số kiểm thử phần mềm.
-- `benchmark_validation.json` ghi checksum PDF và kiểm tra 16 trang không đổi hình ảnh. Chỉ đọc kết quả đã lưu, không gọi Gemini, chạy lại benchmark hoặc train mô hình.
-- Nguồn Beamer và gói Overleaf được đồng bộ số liệu. Không có XeLaTeX trên máy này nên chưa biên dịch lại nguồn TeX; PDF hiện dùng được cập nhật trực tiếp, giữ bố cục màu xanh của bản gốc.
+- PDF mới nhất: `AI_Financial_Assistant_LaTeX_INTER_v3_benchmark_updated.pdf`, 32 trang; cập nhật các trang PDF 14, 16, 17 và 18.
+- Bộ luật đúng 675/840 (80,4%); Gemini llm_full đúng 793/840 (94,4%).
+- Bảy tỷ lệ Gemini: 95,8%; 96,7%; 93,3%; 95,0%; 95,0%; 96,7%; 88,3%. Mỗi kiểu có đủ 120 dự đoán, đều lấy từ checkpoint và được chấm lại.
+- `reports/benchmark/gemini_llm_full/checkpoint.jsonl`, `summary.json`, `comparison.summary.json` và `completion_audit.json` cung cấp dự đoán, điểm số và nguồn kiểm chứng. Không dùng tỷ lệ tổng hợp từ máy khác trong biểu đồ hiện tại.
+- Trang 17 phân tầng đủ bảy kiểu theo 90 mục cơ bản và 30 mục tổ hợp. Trang 18 dùng 210 lượt tổ hợp: 10 họ × 3 mục × 7 kiểu. Có 4/10 họ đạt 21/21.
+- `measured_benchmark_validation.json` ghi checksum PDF, nguồn checkpoint và 28 trang được đối chiếu không đổi hình ảnh; mọi liên kết được giữ nguyên.
+- `scripts/update_measured_benchmark_slides.py` chỉ đọc kết quả đã lưu. Không gọi API, chạy lại benchmark hay huấn luyện khi cập nhật slide.
+- 840 là số đầu vào, không phải 840 câu hỏi độc lập. Đây là bộ phát triển/hiệu chỉnh đã biết.
+- Nguồn Beamer tham khảo và các biểu đồ trong `resources/` cũng được đồng bộ; không biên dịch lại XeLaTeX trên máy này.
 
 ## Liên kết demo của nhóm
 
-Trang 20 có nút bấm mở liên kết Google Drive do người dùng cung cấp: https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing. Phần website hiển thị URL https://ai-financial-assistant-us.onrender.com/, nút mở web và mã QR chỉ trỏ đến URL website đã được người dùng xác nhận. Demo không có QR. Khi cập nhật, đã đối chiếu hình ảnh và xác nhận 19 trang trước không đổi so với PDF ngay trước bước này. Nguồn Beamer và lời thuyết trình cũng dùng các liên kết tương ứng.
+Trang cuối có nút bấm mở liên kết Google Drive do người dùng cung cấp: https://drive.google.com/drive/folders/1TdxeB6PnHxbPp41MiHFdtqfELxsBniI2?usp=sharing. Phần website hiển thị URL https://ai-financial-assistant-us.onrender.com/, nút mở web và mã QR chỉ trỏ đến URL website đã được người dùng xác nhận. Demo không có QR. Khi cập nhật benchmark, đã đối chiếu 28 trang khác và giữ nguyên tất cả liên kết. Nguồn Beamer và lời thuyết trình cũng dùng các liên kết tương ứng.

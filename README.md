@@ -109,7 +109,7 @@ python scripts/make_architecture_figure.py                        # sơ đồ ki
 python scripts/package_reports.py                                 # gói báo cáo + slide cho Overleaf
 ```
 
-Báo cáo ACL (`reports/paper/main.tex`), slide (`reports/slides_ipbeja/`, ≤20 trang) và kịch bản video (`reports/demo/demo_script.md`): xem [reports/paper/README.md](reports/paper/README.md).
+Báo cáo ACL (`reports/paper/main.tex`), [slide mới nhất (32 trang)](reports/slides_ipbeja/AI_Financial_Assistant_LaTeX_INTER_v3_benchmark_updated.pdf) và kịch bản video (`reports/demo/demo_script.md`): xem [hướng dẫn slide](reports/slides_ipbeja/README.md) và [hướng dẫn báo cáo](reports/paper/README.md). Nguồn Beamer 20 trang cũ được giữ để tham khảo.
 
 Hoặc dùng `make all` (xem [Makefile](Makefile)). Kiểm thử: `python -m pytest -q`; chạy lại toàn bộ notebook 00–13 bằng kernel mới (01–02 offline, chặn HTTP): `python scripts/check_notebooks.py`.
 
