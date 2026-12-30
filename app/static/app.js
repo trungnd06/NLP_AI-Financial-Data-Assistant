@@ -765,10 +765,11 @@
     try {
       const d = await cached("eval", "/api/evaluation");
       const bm = d.template_benchmark;
-      const nlpSplits = Object.keys(d.nlp);
-      let html = `<div class="section-title" style="margin-top:0">Text-to-Pandas: benchmark ${esc(bm?.benchmark_version || "")}</div>`;
+      const nlpSplits = Object.keys(d.nlp || {});
+      let html = "";
+      let legacyHtml = "";
       if (bm) {
-        html += `<div class="grid g-4">
+        legacyHtml += `<div class="section-title">Text-to-Pandas: ${esc(bm.benchmark_version)}</div><div class="grid g-4">
           ${tile("Câu hỏi", bm.questions, `${Object.keys(bm.by_query_type).length} loại truy vấn · 60 họ mẫu`)}
           ${tile("Phân chia", `${bm.by_split.examples || 0} / ${bm.by_split.dev || 0} / ${bm.by_split.test || 0}`, "examples / dev / test (theo họ mẫu, không rò rỉ)")}
           ${tile("Cần thực thi", bm.by_action.execute || 0, `làm rõ ${bm.by_action.clarify || 0} · không dữ liệu ${bm.by_action.no_data || 0} · ngoài phạm vi ${bm.by_action.out_of_scope || 0}`)}
@@ -776,26 +777,32 @@
         </div>`;
       }
       if (nlpSplits.length) {
-        html += `<div class="filters mt"><div class="seg" id="ev-split">${nlpSplits.map((s, i) => `<button data-s="${s}" class="${s === "test" ? "active" : ""}">${{ dev: "Dev (bước 05)", test: "Test (bước 09)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)", stress_v3: "Chat v3 (29, held-out)" }[s] || s}</button>`).join("")}</div></div>
+        legacyHtml += `<div class="filters mt"><div class="seg" id="ev-split">${nlpSplits.map((s, i) => `<button data-s="${s}" class="${s === "test" ? "active" : ""}">${{ dev: "Dev (bước 05)", test: "Test (bước 09)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)", stress_v3: "Chat v3 (29, held-out)" }[s] || s}</button>`).join("")}</div></div>
           <div class="grid g-main"><div class="card"><div class="card-head"><div><h3>Độ chính xác theo phương pháp</h3><p>Execution accuracy trên câu cần thực thi · overall gồm cả hành động đúng</p></div></div><div id="ev-methods"></div></div>
           <div class="card flush"><div class="card-head"><div><h3>Chi tiết</h3></div></div><div class="table-wrap short mt" id="ev-summary"></div></div></div>
           <div class="card flush mt"><div class="card-head"><div><h3>Độ chính xác theo loại truy vấn</h3><p>Tỷ lệ đúng (overall) · màu đậm hơn = đúng nhiều hơn</p></div></div><div class="table-wrap mt" id="ev-types"></div></div>`;
-      } else {
-        html += `<div class="card mt"><div class="empty">Chưa chạy đánh giá NLP: <code>python scripts/evaluate_nlp.py --split dev</code></div></div>`;
       }
       if (d.benchmark?.results) {
         const benchmark = d.benchmark, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
         const pct = (v) => v == null ? "Chưa đủ dữ liệu" : nfmt(v * 100, 1) + "%";
         const original = benchmark.results.find((r) => r.perturbation === "original");
-        html += `<div class="section-title">Benchmark — 90 cơ bản / 30 tổ hợp</div>
-          <div class="card mt"><div class="card-head"><div><h3>Bộ luật: ${pct(original?.accuracy)} trên câu gốc</h3>
-          <p>120 mục: 90 cơ bản và 30 tổ hợp; bảy kiểu diễn đạt, cùng đáp án chuẩn và cách chấm theo kết quả thực thi.</p></div></div>
+        html += `<div class="section-title" style="margin-top:0">Benchmark hiện tại</div>
+          <div class="grid g-4">
+          ${tile("Câu hỏi mỗi kiểu", benchmark.questions, `${benchmark.by_level.core} cơ bản · ${benchmark.by_level.compositional} tổ hợp`)}
+          ${tile("Kiểu diễn đạt", benchmark.results.length, `${benchmark.runs} lượt đánh giá bộ luật đã lưu`)}
+          ${tile("Bộ luật · câu gốc", pct(original?.accuracy), `${original?.correct}/${benchmark.questions} câu đúng`)}
+          ${tile("Chấm điểm", "Tỷ lệ đúng", "Đúng hành động và kết quả thực thi")}
+          </div>
+          <div class="card mt"><div class="card-head"><div><h3>So sánh bộ luật và Gemini</h3>
+          <p>120 câu mỗi kiểu · cùng câu hỏi, đáp án chuẩn và cách chấm. Các điểm dưới đây được đọc từ kết quả đã lưu.</p></div></div>
           <div id="ev-benchmark"></div>
           <div class="table-wrap"><table><thead><tr><th>Biến đổi</th><th>Bộ luật</th><th>Gemini · llm_full</th><th>Nguồn Gemini</th></tr></thead><tbody>
           ${benchmark.results.map((r) => { const g = gem?.results?.find((x) => x.perturbation === r.perturbation), c = comparison?.results?.find((x) => x.perturbation === r.perturbation); const value = c ? c.gemini_accuracy_percent / 100 : g?.complete ? g.accuracy : null; const source = c?.gemini_source === "user_reported_other_machine" ? "Kết quả từ máy khác" : g?.complete ? "Checkpoint" : g ? `${g.completed}/${g.questions} đã lưu` : "Chưa chạy"; return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`; }).join("")}
           </tbody></table></div>
           ${gem ? `<p class="small">Checkpoint trên máy này: ${esc(gem.completed_runs)}/${esc(gem.planned_runs)} lượt đã lưu.</p>` : ""}
-          <p class="small muted">Gemini tự sinh truy vấn (llm_full), khác chế độ web ưu tiên luật. Chưa chạy đủ thì không báo điểm toàn bộ. Bộ hiệu chỉnh/phát triển đã biết, không phải đánh giá độc lập.</p></div>`;
+          <p class="small muted">Gemini tự sinh truy vấn (llm_full), khác chế độ web ưu tiên luật. Nhóm chỉ có checkpoint chưa đủ không được báo điểm toàn nhóm. Bộ hiệu chỉnh/phát triển đã biết, không phải đánh giá độc lập.</p></div>`;
+      } else {
+        html += `<div class="card"><div class="empty">Chưa có kết quả benchmark hiện tại được lưu.</div></div>`;
       }
       if (d.hard_benchmark?.methods) {
         const hard = d.hard_benchmark;
@@ -815,17 +822,21 @@
           <p class="small muted">Có cả yêu cầu mở rộng và lỗi đọc kỳ YYYYQn. Đây không phải điểm Gemini; không so chênh lệch với bộ cũ như tác động riêng của nhiễu.</p></div>`;
       }
       if (d.nlp_lexicon) {
-        html += `<div class="card mt"><div class="card-head"><div><h3>Ablation từ điển tài chính (rule_based)</h3><p>Bỏ từng tài nguyên từ vựng, cùng câu hỏi và cùng hợp đồng chấm điểm · * khác biệt có ý nghĩa so với đầy đủ (McNemar, p&lt;0,05)</p></div></div><div id="ev-lexicon"></div><div class="table-wrap short mt" id="ev-lexicon-table"></div></div>`;
+        legacyHtml += `<div class="card mt"><div class="card-head"><div><h3>Ablation từ điển tài chính (rule_based)</h3><p>Bỏ từng tài nguyên từ vựng, cùng câu hỏi và cùng hợp đồng chấm điểm · * khác biệt có ý nghĩa so với đầy đủ (McNemar, p&lt;0,05)</p></div></div><div id="ev-lexicon"></div><div class="table-wrap short mt" id="ev-lexicon-table"></div></div>`;
       }
       const rb = d.robustness || {}, an = d.analysis || {};
       if (rb.before && rb.after) {
-        html += `<div class="section-title">Độ bền với nhiễu, chi phí & phân loại lỗi</div>
+        legacyHtml += `<div class="section-title">Độ bền với nhiễu, chi phí & phân loại lỗi</div>
           <div class="grid">
             <div class="card"><div class="card-head"><div><h3>Độ bền với nhiễu giữ nguyên nghĩa</h3><p>120 câu dev+test được viết lại kiểu người dùng thật: bỏ dấu, chữ thường, lỗi gõ, từ đệm, viết tắt chat. “Sau sửa” đo trên bản rút nhiễu mới chưa từng thấy; LLM trên mẫu 40 câu.</p></div></div><div id="ev-robust"></div></div>
             <div class="card flush"><div class="card-head"><div><h3>Chi phí mỗi câu (test)</h3><p>Độ trễ đầu–cuối gồm thời gian API thật · token LLM mỗi câu</p></div></div><div class="table-wrap short mt" id="ev-cost"></div></div>
           </div>
           <div class="card flush mt"><div class="card-head"><div><h3>Phân loại lỗi theo phương pháp</h3><p>Số câu theo kiểu sai. Thiếu từ điển và ví dụ (llm_schema, llm_dict), LLM chủ yếu <b>lấy sai tập dòng</b>; có đủ ngữ cảnh (llm_full), lỗi còn lại gần như chỉ là <b>quyết định từ chối/hỏi lại</b> — đúng chỗ bộ luật mạnh, nên bản lai kết hợp được cả hai.</p></div></div><div class="table-wrap short mt" id="ev-errors"></div></div>`;
       }
+      if (legacyHtml) html += `<details class="card mt evaluation-archive" id="ev-archive">
+        <summary>Kết quả NLP cũ (lưu trữ)</summary>
+        <p class="small muted">Các thử nghiệm Dev/Test/Stress, ablation và chi phí bên dưới thuộc bộ câu hỏi cũ. Điểm 100% của bộ luật/hybrid và điểm của llm_schema, llm_dict không thuộc benchmark hiện tại.</p>
+        ${legacyHtml}</details>`;
       const r = d.risk || {};
       html += `<div class="section-title">Cảnh báo sớm: tập test đóng băng (bước 09)</div>`;
       if (r.metrics) {
@@ -850,63 +861,72 @@
       if (d.benchmark?.results) {
         const rows = d.benchmark.results, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
         const series = [{ name: "Bộ luật", values: rows.map((r) => r.accuracy * 100) }];
-        if (comparison?.results?.length || gem?.completed) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return c ? c.gemini_accuracy_percent : g?.complete ? g.accuracy * 100 : null; }), colorIndex: 2 });
+        if (comparison?.results?.length || gem?.results?.some((r) => r.complete)) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return c ? c.gemini_accuracy_percent : g?.complete ? g.accuracy * 100 : null; }), colorIndex: 2 });
         C.bars($("#ev-benchmark"), { labels: rows.map((r) => ({ original: "Gốc", no_diacritics: "Không dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat" })[r.perturbation] || r.label), unit: "%", height: 300, digits: 1, series });
       }
-      const drawNlp = (split) => {
-        $$("#ev-split button").forEach((b) => b.classList.toggle("active", b.dataset.s === split));
-        const s = d.nlp[split].summary.methods;
-        const ms = Object.keys(s);
-        C.bars($("#ev-methods"), { labels: ms, unit: "%", height: 260, digits: 1,
-          series: [{ name: "Execution acc.", values: ms.map((m) => s[m].execution_accuracy * 100) }, { name: "Action acc.", values: ms.map((m) => s[m].action_accuracy * 100), colorIndex: 2 }, { name: "Overall", values: ms.map((m) => s[m].overall_accuracy * 100), colorIndex: 6 }] });
-        const cols = ["method", "questions", "execution_accuracy", "action_accuracy", "overall_accuracy", "runtime_error_rate", "mean_latency_ms"];
-        Object.assign(state.labels, { method: "Phương pháp", questions: "Số câu", execution_accuracy: "Exec. acc", action_accuracy: "Action acc", overall_accuracy: "Overall", runtime_error_rate: "Lỗi chạy", mean_latency_ms: "Độ trễ TB (ms)", query_type: "Loại truy vấn" });
-        wireTable($("#ev-summary"), { kind: "table", columns: cols, rows: ms.map((m) => [m, ...cols.slice(1).map((c) => s[m][c] ?? null)]) },
-          { cell: (col, v) => (col.endsWith("accuracy") || col === "runtime_error_rate") ? (v === null ? "–" : nfmt(v * 100, 1) + "%") : (col === "mean_latency_ms" ? nfmt(v, 0) : (col === "questions" ? String(v) : undefined)) });
-        const bt = d.nlp[split].by_type;
-        wireTable($("#ev-types"), bt, { cell: (col, v) => col === "query_type" ? esc(QTYPE[v] || v) : (typeof v === "number") ? `<span style="display:inline-block;min-width:54px;padding:2px 6px;border-radius:5px;background:color-mix(in srgb, var(--series-1) ${Math.round(v * 55)}%, transparent)">${nfmt(v * 100, 0)}%</span>` : undefined });
+      const drawLegacy = () => {
+        const drawNlp = (split) => {
+          $$("#ev-split button").forEach((b) => b.classList.toggle("active", b.dataset.s === split));
+          const s = d.nlp[split].summary.methods;
+          const ms = Object.keys(s);
+          C.bars($("#ev-methods"), { labels: ms, unit: "%", height: 260, digits: 1,
+            series: [{ name: "Execution acc.", values: ms.map((m) => s[m].execution_accuracy * 100) }, { name: "Action acc.", values: ms.map((m) => s[m].action_accuracy * 100), colorIndex: 2 }, { name: "Overall", values: ms.map((m) => s[m].overall_accuracy * 100), colorIndex: 6 }] });
+          const cols = ["method", "questions", "execution_accuracy", "action_accuracy", "overall_accuracy", "runtime_error_rate", "mean_latency_ms"];
+          Object.assign(state.labels, { method: "Phương pháp", questions: "Số câu", execution_accuracy: "Exec. acc", action_accuracy: "Action acc", overall_accuracy: "Overall", runtime_error_rate: "Lỗi chạy", mean_latency_ms: "Độ trễ TB (ms)", query_type: "Loại truy vấn" });
+          wireTable($("#ev-summary"), { kind: "table", columns: cols, rows: ms.map((m) => [m, ...cols.slice(1).map((c) => s[m][c] ?? null)]) },
+            { cell: (col, v) => (col.endsWith("accuracy") || col === "runtime_error_rate") ? (v === null ? "–" : nfmt(v * 100, 1) + "%") : (col === "mean_latency_ms" ? nfmt(v, 0) : (col === "questions" ? String(v) : undefined)) });
+          const bt = d.nlp[split].by_type;
+          wireTable($("#ev-types"), bt, { cell: (col, v) => col === "query_type" ? esc(QTYPE[v] || v) : (typeof v === "number") ? `<span style="display:inline-block;min-width:54px;padding:2px 6px;border-radius:5px;background:color-mix(in srgb, var(--series-1) ${Math.round(v * 55)}%, transparent)">${nfmt(v * 100, 0)}%</span>` : undefined });
+        };
+        if (nlpSplits.length) {
+          $$("#ev-split button").forEach((b) => b.addEventListener("click", () => drawNlp(b.dataset.s)));
+          drawNlp(nlpSplits.includes("test") ? "test" : nlpSplits[0]);
+        }
+        if (d.nlp_lexicon) {
+          const L = d.nlp_lexicon.splits, vs = Object.keys(d.nlp_lexicon.variants);
+          const VN = { full: "Đầy đủ", no_synonyms: "Bỏ đồng nghĩa/viết tắt", no_aliases: "Bỏ alias DN/ngành", no_lexicon: "Bỏ cả hai" };
+          const SPL = { dev: "Dev (60)", test: "Test (60)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)" };
+          const sp = Object.keys(L);
+          C.bars($("#ev-lexicon"), { labels: vs.map((v) => VN[v] || v), unit: "%", height: 240, digits: 1,
+            series: sp.map((s, i) => ({ name: SPL[s] || s, values: vs.map((v) => L[s][v].overall_accuracy * 100), colorIndex: [0, 2, 6, 3][i] })) });
+          const cols = ["variant", ...sp];
+          Object.assign(state.labels, { variant: "Biến thể", ...SPL });
+          wireTable($("#ev-lexicon-table"), { kind: "table", columns: cols, rows: vs.map((v) => [VN[v] || v, ...sp.map((s) => L[s][v])]) },
+            { cell: (col, v) => (v && typeof v === "object") ? `${nfmt(v.overall_accuracy * 100, 1)}%${v.vs_full.p_value < 0.05 && v.vs_full.lost ? ` <span class="muted">* −${v.vs_full.lost} câu, p=${nfmt(v.vs_full.p_value, 3)}</span>` : ""}` : undefined });
+        }
+        if (rb.before && rb.after) {
+          const P = { original: "Gốc", no_diacritics: "Bỏ dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat", chat_style_typo: "Chat + lỗi gõ" };
+          const B = envToObjects(rb.before), A = envToObjects(rb.after), Lm = rb.llm ? envToObjects(rb.llm) : [];
+          const keys = Object.keys(P).filter((k) => B.some((x) => x.perturbation === k));
+          const get = (arr, k, m) => { const x = arr.find((o) => o.perturbation === k && (!m || o.method === m)); return x ? x.accuracy * 100 : null; };
+          const series = [{ name: "Luật – trước khi sửa", values: keys.map((k) => get(B, k)) },
+                          { name: "Luật – sau khi sửa (nhiễu mới)", values: keys.map((k) => get(A, k)), colorIndex: 2 }];
+          [...new Set(Lm.map((x) => x.method))].forEach((m, i) => series.push({ name: `${m} (mẫu 40)`, values: keys.map((k) => get(Lm, k, m)), colorIndex: [6, 3][i] ?? 4 }));
+          C.bars($("#ev-robust"), { labels: keys.map((k) => P[k]), unit: "%", height: 290, digits: 1, series, values: false });
+        }
+        if (an.cost && $("#ev-cost")) {
+          const cost = envToObjects(an.cost).filter((x) => x.split === "test");
+          const cols = ["method", "llm_share", "latency_p50_ms", "latency_p95_ms", "input_tokens_per_q", "output_tokens_per_q"];
+          Object.assign(state.labels, { llm_share: "Gọi LLM", latency_p50_ms: "p50 (ms)", latency_p95_ms: "p95 (ms)", input_tokens_per_q: "Token vào/câu", output_tokens_per_q: "Token ra/câu" });
+          wireTable($("#ev-cost"), { kind: "table", columns: cols, rows: cost.map((x) => cols.map((c) => x[c])) },
+            { cell: (col, v) => col === "llm_share" ? nfmt(v * 100, 0) + "%" : (col === "method" ? undefined : nfmt(v, 0)) });
+        }
+        if (an.errors && $("#ev-errors")) {
+          const ERR = { correct: "Đúng", over_refusal: "Từ chối câu trả lời được", unsupported_answer: "Trả lời câu lẽ ra từ chối", wrong_refusal_type: "Từ chối sai loại", runtime_error: "Mã lỗi", llm_unavailable: "LLM lỗi", wrong_rows: "Sai tập dòng", wrong_values: "Sai giá trị", wrong_scalar: "Sai số đơn", other: "Khác" };
+          const SPL = { dev: "Dev", test: "Test", stress_v1: "Stress v1", stress_v2: "Stress v2", stress_v3: "Chat v3" };
+          const rows = envToObjects(an.errors).filter((x) => x.split !== "dev");
+          const cols = ["split", "method", ...Object.keys(ERR).filter((k) => an.errors.columns.includes(k))];
+          Object.assign(state.labels, { split: "Bộ câu hỏi" }, ERR);
+          wireTable($("#ev-errors"), { kind: "table", columns: cols, rows: rows.map((x) => cols.map((c) => x[c])) },
+            { cell: (col, v) => col === "split" ? esc(SPL[v] || v) : (col === "correct" ? `<b>${Math.round(v)}</b>` : (typeof v === "number" ? (v ? `<span class="badge high">${Math.round(v)}</span>` : `<span class="subtle">0</span>`) : undefined)) });
+        }
       };
-      if (nlpSplits.length) {
-        $$("#ev-split button").forEach((b) => b.addEventListener("click", () => drawNlp(b.dataset.s)));
-        drawNlp(nlpSplits.includes("test") ? "test" : nlpSplits[0]);
-      }
-      if (d.nlp_lexicon) {
-        const L = d.nlp_lexicon.splits, vs = Object.keys(d.nlp_lexicon.variants);
-        const VN = { full: "Đầy đủ", no_synonyms: "Bỏ đồng nghĩa/viết tắt", no_aliases: "Bỏ alias DN/ngành", no_lexicon: "Bỏ cả hai" };
-        const SPL = { dev: "Dev (60)", test: "Test (60)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)" };
-        const sp = Object.keys(L);
-        C.bars($("#ev-lexicon"), { labels: vs.map((v) => VN[v] || v), unit: "%", height: 240, digits: 1,
-          series: sp.map((s, i) => ({ name: SPL[s] || s, values: vs.map((v) => L[s][v].overall_accuracy * 100), colorIndex: [0, 2, 6, 3][i] })) });
-        const cols = ["variant", ...sp];
-        Object.assign(state.labels, { variant: "Biến thể", ...SPL });
-        wireTable($("#ev-lexicon-table"), { kind: "table", columns: cols, rows: vs.map((v) => [VN[v] || v, ...sp.map((s) => L[s][v])]) },
-          { cell: (col, v) => (v && typeof v === "object") ? `${nfmt(v.overall_accuracy * 100, 1)}%${v.vs_full.p_value < 0.05 && v.vs_full.lost ? ` <span class="muted">* −${v.vs_full.lost} câu, p=${nfmt(v.vs_full.p_value, 3)}</span>` : ""}` : undefined });
-      }
-      if (rb.before && rb.after) {
-        const P = { original: "Gốc", no_diacritics: "Bỏ dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat", chat_style_typo: "Chat + lỗi gõ" };
-        const B = envToObjects(rb.before), A = envToObjects(rb.after), Lm = rb.llm ? envToObjects(rb.llm) : [];
-        const keys = Object.keys(P).filter((k) => B.some((x) => x.perturbation === k));
-        const get = (arr, k, m) => { const x = arr.find((o) => o.perturbation === k && (!m || o.method === m)); return x ? x.accuracy * 100 : null; };
-        const series = [{ name: "Luật – trước khi sửa", values: keys.map((k) => get(B, k)) },
-                        { name: "Luật – sau khi sửa (nhiễu mới)", values: keys.map((k) => get(A, k)), colorIndex: 2 }];
-        [...new Set(Lm.map((x) => x.method))].forEach((m, i) => series.push({ name: `${m} (mẫu 40)`, values: keys.map((k) => get(Lm, k, m)), colorIndex: [6, 3][i] ?? 4 }));
-        C.bars($("#ev-robust"), { labels: keys.map((k) => P[k]), unit: "%", height: 290, digits: 1, series, values: false });
-      }
-      if (an.cost) {
-        const cost = envToObjects(an.cost).filter((x) => x.split === "test");
-        const cols = ["method", "llm_share", "latency_p50_ms", "latency_p95_ms", "input_tokens_per_q", "output_tokens_per_q"];
-        Object.assign(state.labels, { llm_share: "Gọi LLM", latency_p50_ms: "p50 (ms)", latency_p95_ms: "p95 (ms)", input_tokens_per_q: "Token vào/câu", output_tokens_per_q: "Token ra/câu" });
-        wireTable($("#ev-cost"), { kind: "table", columns: cols, rows: cost.map((x) => cols.map((c) => x[c])) },
-          { cell: (col, v) => col === "llm_share" ? nfmt(v * 100, 0) + "%" : (col === "method" ? undefined : nfmt(v, 0)) });
-      }
-      if (an.errors) {
-        const ERR = { correct: "Đúng", over_refusal: "Từ chối câu trả lời được", unsupported_answer: "Trả lời câu lẽ ra từ chối", wrong_refusal_type: "Từ chối sai loại", runtime_error: "Mã lỗi", llm_unavailable: "LLM lỗi", wrong_rows: "Sai tập dòng", wrong_values: "Sai giá trị", wrong_scalar: "Sai số đơn", other: "Khác" };
-        const SPL = { dev: "Dev", test: "Test", stress_v1: "Stress v1", stress_v2: "Stress v2", stress_v3: "Chat v3" };
-        const rows = envToObjects(an.errors).filter((x) => x.split !== "dev");
-        const cols = ["split", "method", ...Object.keys(ERR).filter((k) => an.errors.columns.includes(k))];
-        Object.assign(state.labels, { split: "Bộ câu hỏi" }, ERR);
-        wireTable($("#ev-errors"), { kind: "table", columns: cols, rows: rows.map((x) => cols.map((c) => x[c])) },
-          { cell: (col, v) => col === "split" ? esc(SPL[v] || v) : (col === "correct" ? `<b>${Math.round(v)}</b>` : (typeof v === "number" ? (v ? `<span class="badge high">${Math.round(v)}</span>` : `<span class="subtle">0</span>`) : undefined)) });
+      const archive = $("#ev-archive");
+      if (archive) {
+        let drawn = false;
+        archive.addEventListener("toggle", () => {
+          if (archive.open && !drawn) { drawLegacy(); drawn = true; }
+        });
       }
       if (r.metrics) {
         const m = envToObjects(r.metrics);
@@ -937,7 +957,7 @@
         ["Thu thập", "API công khai CafeF (BCTC quý 2021–2025) và VNDirect (ICB). Lưu snapshot thô có checksum, không ghi đè."],
         ["Chuẩn hóa", "Ánh xạ chỉ tiêu, kiểm tra cân đối kế toán, chọn một cơ sở báo cáo cho mỗi DN, đánh dấu chất lượng."],
         ["Đặc trưng", "Bảng df (quý) và dfy (năm), tỷ số tài chính, độ trễ theo period_index, ngày khả dụng ước tính."],
-        ["Benchmark NLP", "180 câu hỏi từ 60 họ mẫu, 20 loại truy vấn; mã vàng độc lập; tách examples/dev/test theo họ."],
+        ["Benchmark NLP", "120 câu hỏi: 90 cơ bản và 30 tổ hợp, với 7 kiểu diễn đạt (840 lượt mỗi phương pháp). So sánh bộ luật và Gemini bằng kết quả đã lưu; đây là bộ hiệu chỉnh/phát triển, không phải test độc lập."],
         ["Text-to-Pandas", "Hiểu câu hỏi (luật + schema linking) và/hoặc LLM (Gemini) với schema, từ điển, ví dụ truy hồi, tự sửa lỗi."],
         ["Tập rủi ro", state.meta?.risk?.dataset_text || "Cửa sổ 4 quý, nhãn LNST<0 và CFO<0 quý sau; chia theo thời gian với embargo."],
         ["Khai phá mẫu", state.meta?.risk?.mining_text || "Mã hóa 3 bit theo phân vị ngành; liệt kê mẫu liên tiếp dài 2–3; growth rate rủi ro/bình thường."],

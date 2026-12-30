@@ -27,3 +27,6 @@ jobs:
 
       - name: Conversation UI checks (offline)
         run: node tests/app/test_conversation_ui.cjs
+
+      - name: Evaluation UI checks (offline saved results)
+        run: node tests/app/test_evaluation_ui.cjs
