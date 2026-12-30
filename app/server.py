@@ -207,6 +207,29 @@ def company(ticker: str):
     return profile
 
 
+def _risk_radar_companies(a, industry=None, split="inference"):
+    """Complete catalog for the radar, independent of ranking limits or table truncation."""
+    metadata = ["ticker", "short_name", "industry"]
+    full = a.risk_ranking(industry, split=split)
+    base = a.companies[metadata].copy()
+    if industry:
+        base = base.loc[base.industry.eq(industry)]
+    if len(full):
+        base = pd.concat([base, full[metadata]], ignore_index=True).drop_duplicates("ticker")
+        if "decision_at" in full:
+            full = full.sort_values("decision_at")
+        columns = [c for c in ("ticker", "score", "alert", "window_end_period", "target_period") if c in full]
+        base = base.merge(full[columns].drop_duplicates("ticker", keep="last"), on="ticker", how="left")
+    else:
+        base["score"] = np.nan
+    distressed = set(a.risk.scores.loc[a.risk.scores.split.eq("distressed"), "ticker"]) if split == "inference" else set()
+    base["status"] = ["scored" if pd.notna(row.score) and math.isfinite(float(row.score)) and 0 <= row.score <= 1
+                      else "distressed" if row.ticker in distressed else "unscored"
+                      for row in base.itertuples()]
+    # Preserve full score precision and all rows, unlike a bounded query-table envelope.
+    return _clean(base.sort_values("ticker").to_dict(orient="records"))
+
+
 @app.get("/api/risk")
 @safe
 def risk(industry: str | None = None, split: str = "inference", top: int = Query(50, le=600)):
@@ -229,6 +252,7 @@ def risk(industry: str | None = None, split: str = "inference", top: int = Query
     distressed = distressed.merge(a.companies[["ticker", "short_name"]], on="ticker", how="left")
     return {"ready": True, "selected": sel, "registry": a.risk.registry, "table": encode_value(rank),
             "presentation": a.risk_presentation(), "distressed": encode_value(distressed.reset_index(drop=True)),
+            "radar_companies": _risk_radar_companies(a, industry, split),
             "by_industry": encode_value(by_industry), "threshold": float(inf.threshold.iloc[0]) if len(inf) else None,
             "test_metrics": _csv(base / "risk_metrics.csv"), "ablation": _csv(base / "ablation_deltas.csv"),
             "final_manifest": _read_json(base / "manifest.json"),

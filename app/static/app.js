@@ -117,11 +117,8 @@
     });
   }
   function riskLevel(score, thr) {
-    if (score === null || score === undefined) return ["chưa có", "neutral"];
-    if (score >= thr + 0.5 * (1 - thr)) return ["rất cao", "critical"];
-    if (score >= thr) return ["cao", "high"];
-    if (score >= thr * 0.6) return ["theo dõi", "watch"];
-    return ["thấp", "low"];
+    const item = window.RiskRadar.level(score, thr);
+    return [item.label.toLocaleLowerCase("vi-VN"), item.tone];
   }
   const badge = (text, tone) => `<span class="badge ${tone}"><span class="dot"></span>${esc(text)}</span>`;
   const loading = () => `<div class="loading"><div class="spinner"></div></div>`;
@@ -582,7 +579,7 @@
     }
     const [lv, tone] = riskLevel(risk.score, risk.threshold);
     const pct = Math.min(100, risk.score * 100), thr = Math.min(100, risk.threshold * 100);
-    const toneVar = { critical: "--critical", high: "--serious", watch: "--warning", low: "--good" }[tone];
+    const toneVar = { critical: "--critical", high: "--serious", watch: "--warning", low: "--risk-low", info: "--risk-safe" }[tone];
     const maxAbs = Math.max(0.01, ...risk.factors.map((f) => Math.abs(f.contribution)));
     el.innerHTML = `
       <div class="card-head"><div><h3>Cảnh báo sớm cho ${esc(risk.target_period)}</h3><p>Mô hình ${esc(risk.method_id)} · quyết định ${esc(risk.decision_at)} · trước cuối quý ${risk.lead_days} ngày</p></div><div class="right">${badge("Mức " + lv, tone)}</div></div>
@@ -648,10 +645,11 @@
           ${tile("PR-AUC trên test", test ? nfmt(test.pr_auc, 3) : "–", test ? `KTC 95% [${nfmt(test.pr_auc_lo, 3)}; ${nfmt(test.pr_auc_hi, 3)}] · tỷ lệ nền ${nfmt(test.base_rate * 100, 1)}%` : "Chưa đánh giá")}
         </div>
         <div class="callout warn mt">Nhãn rủi ro: <b>${esc(pres.label_text || "")}</b>. Điểm là xếp hạng tương đối (không phải xác suất đã hiệu chỉnh), tính trước khi quý đích kết thúc, dựa trên ngày khả dụng ước tính theo hạn công bố (+45 ngày). Đây là backtest hồi cứu, không phải khuyến nghị đầu tư.</div>
-        <div class="grid g-main mt">
+        <div id="risk-radar" class="mt"></div>
+        <div class="grid g-main mt" id="risk-ranking">
           <div class="card flush">
             <div class="card-head"><div><h3>Xếp hạng rủi ro cho ${esc(tp || "")}</h3><p>Nhấn một dòng để xem hồ sơ và giải thích</p></div>
-              <div class="right"><select class="input" id="risk-ind"><option value="">Tất cả ngành</option>${[...new Set(rows.map((r) => r.industry))].sort().map((i) => `<option>${esc(i)}</option>`).join("")}</select></div></div>
+              <div class="right"><select class="input" id="risk-ind"><option value="">Tất cả ngành</option>${[...new Set((d.radar_companies || rows).map((r) => r.industry || "Chưa phân ngành"))].sort().map((i) => `<option>${esc(i)}</option>`).join("")}</select></div></div>
             <div class="table-wrap mt" id="risk-table"></div>
           </div>
           <div class="card">
@@ -661,15 +659,17 @@
         </div>
         ${distressed.length ? `<div class="card mt"><div class="card-head"><div><h3>Đang ở trạng thái suy giảm (${distressed.length} DN)</h3><p>LNST 4 quý gần nhất âm hoặc vốn chủ ≤ 0 tại ${esc(distressed[0].window_end_period)}: cảnh báo hiện hữu, không xếp hạng khởi phát</p></div></div><div class="small">${distressed.map((r) => `<a class="tk" href="#/company/${esc(r.ticker)}">${esc(r.ticker)}</a>`).join(" · ")}</div></div>` : ""}
         ${split.summary ? `<div class="card flush mt"><div class="card-head"><div><h3>Phân chia theo thời gian</h3><p>Train → validation → test → suy luận, có embargo để nhãn không rò rỉ qua mốc cắt</p></div></div><div class="table-wrap short mt" id="risk-split"></div></div>` : ""}`;
+      let radar = null;
       const drawTable = () => {
         const ind = $("#risk-ind").value;
-        const sub = rows.filter((r) => !ind || r.industry === ind);
+        radar?.setIndustry(ind);
+        const sub = rows.filter((r) => !ind || (r.industry || "Chưa phân ngành") === ind);
         const cols = ["ticker", "short_name", "industry", "score", "window_end_period", "tokens"];
         const env = { kind: "table", columns: cols, rows: sub.map((r) => cols.map((c) => r[c])) };
         wireTable($("#risk-table"), env, {
           link: true,
           cell: (col, v) => {
-            if (col === "score") { const [lv, tone] = riskLevel(v, d.threshold); return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.min(100, v * 100)}%;background:var(${{ critical: "--critical", high: "--serious", watch: "--warning", low: "--good" }[tone]})"></div></div><span class="v">${nfmt(v, 3)}</span>${badge(lv, tone)}</div>`; }
+            if (col === "score") { const [lv, tone] = riskLevel(v, d.threshold); return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.min(100, v * 100)}%;background:var(${{ critical: "--critical", high: "--serious", watch: "--warning", low: "--risk-low", info: "--risk-safe" }[tone]})"></div></div><span class="v">${nfmt(v, 3)}</span>${badge(lv, tone)}</div>`; }
             if (col === "tokens") { try { const ts = JSON.parse(v).slice(-4); return `<span class="pattern-pill">${ts.map((t, i) => `${i ? "→" : ""}<span class="${t.includes("1") ? "hot" : ""}">${esc(pres.kind === "itemset" ? tokenCompact(t) : t)}</span>`).join("")}</span>`; } catch (_) { return v; } }
             return undefined;
           },
@@ -677,6 +677,11 @@
       };
       $("#risk-ind").addEventListener("change", drawTable);
       drawTable();
+      radar = window.RiskRadar.mount($("#risk-radar"), {
+        companies: d.radar_companies || rows, threshold: d.threshold,
+        onOpen: (ticker) => go(`#/company/${encodeURIComponent(ticker)}`),
+        onIndustryChange: (industry) => { $("#risk-ind").value = industry; drawTable(); },
+      });
       const bi = envToObjects(d.by_industry).filter((r) => r.companies >= 3).slice(0, 18);
       C.hbars($("#risk-ind-chart"), { labels: bi.map((r) => r.industry), values: bi.map((r) => r.mean_score), digits: 3, name: "Điểm TB",
         sub: bi.map((r) => `${r.companies} DN · ${r.alerts} cảnh báo`), colors: bi.map((r) => C.css(r.mean_score >= d.threshold ? "--serious" : "--series-1")),

@@ -30,3 +30,6 @@ jobs:
 
       - name: Evaluation UI checks (offline saved results)
         run: node tests/app/test_evaluation_ui.cjs
+
+      - name: Risk radar checks (offline)
+        run: node tests/app/test_risk_radar.cjs
