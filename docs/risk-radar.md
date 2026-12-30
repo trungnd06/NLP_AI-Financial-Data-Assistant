@@ -24,12 +24,13 @@ Năm vòng có cùng bề rộng để dễ đọc. Điểm được ánh xạ t
 
 - Nút +/− và cuộn chuột: zoom 1–6 lần, giữ vị trí dưới con trỏ khi cuộn; nút toàn cảnh đặt lại.
 - Kéo chuột hoặc chạm-kéo: di chuyển radar.
+- Ngay khi zoom lớn hơn toàn cảnh, mã của các điểm đang hiển thị tự xuất hiện. Chữ và ký hiệu giữ kích thước trên màn hình để dễ đọc; về toàn cảnh sẽ ẩn mã thường, giữ mã đang hover/chọn.
 - Rê chuột/focus: hiện thông tin; chọn điểm hoặc doanh nghiệp trong danh sách: đánh dấu và mở thẻ có nút **Mở hồ sơ**.
 - Tìm theo mã/tên (hỗ trợ không dấu); lọc ngành và mức. Bộ lọc ngành đồng bộ với bảng xếp hạng.
 - Danh sách ưu tiên hiển thị toàn bộ kết quả phù hợp, có thể cuộn. Doanh nghiệp đang suy giảm được ưu tiên riêng.
 - Có trạng thái không khớp bộ lọc, thao tác bàn phím và Escape đóng thẻ.
 
-Màu nền chuyển mượt xanh dương → cyan → vàng → cam → đỏ, độ đục 100%, bốn đường tròn bên trong và viền ngoài chia năm mức. Hiệu ứng xuất hiện điểm, hover/focus và vòng nhấn điểm được chọn chạy ở trình duyệt; tắt chuyển động khi hệ điều hành bật giảm chuyển động. Chủ đề sáng/tối dùng cùng biến giao diện.
+Màu nền chuyển mượt xanh dương → cyan → vàng → cam → đỏ, độ đục 100%, bốn đường tròn bên trong và viền ngoài chia năm mức. Hiệu ứng tia quét quay, xuất hiện điểm, hover/focus, nhịp sáng tối đa tám điểm rủi ro cao và vòng nhấn điểm được chọn chạy ở trình duyệt; tắt chuyển động khi hệ điều hành bật giảm chuyển động. Chủ đề sáng/tối dùng cùng biến giao diện.
 
 ## File và kiểm tra
 

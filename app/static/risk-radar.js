@@ -83,7 +83,7 @@
         </div>
         <div class="radar-scale"><div class="radar-gradient"></div><div class="radar-levels">${LEVELS.map((l,i)=>`<button type="button" data-level="${i}" aria-pressed="false" title="Lọc ${esc(l.label)}">${l.label}</button>`).join('')}</div></div>
         <div class="radar-status-filters"><button type="button" class="chip" data-level="all" aria-pressed="true">Tất cả</button><button type="button" class="chip" data-level="distressed" aria-pressed="false">Đang suy giảm</button><button type="button" class="chip" data-level="unscored" aria-pressed="false">Chưa có điểm</button></div>
-        <p class="small muted radar-help">Cuộn để zoom · Kéo để di chuyển · Chạm/nhấn điểm để xem hồ sơ. Điểm chưa được hiệu chỉnh thành xác suất.</p>
+        <p class="small muted radar-help">Cuộn để zoom (tự hiện mã DN) · Kéo để di chuyển · Chạm/nhấn điểm để xem hồ sơ. Điểm chưa được hiệu chỉnh thành xác suất.</p>
         <details class="radar-method"><summary>Ngưỡng chia 5 mức</summary><p class="small muted">Các vòng có cùng bề rộng hiển thị, dùng các ngưỡng thống nhất với bảng: ${boundaries(threshold).map(scoreText).join(' → ')}. Góc sắp theo ngành và mã, không biểu thị mức rủi ro. Doanh nghiệp đang suy giảm hoặc chưa có điểm nằm trong danh sách riêng, không gán vào vòng dự báo.</p></details>
       </section>
       <section class="card radar-priority"><div class="card-head"><div><h3>Cảnh báo ưu tiên</h3><p data-radar-count aria-live="polite"></p></div></div><div class="radar-results" data-radar-results></div><a class="btn primary radar-ranking-link" href="#risk-ranking">Xem bảng xếp hạng</a></section>
@@ -96,7 +96,8 @@
       const angle=(s.start+s.end)/2, short=s.name.length>18?s.name.slice(0,17)+'…':s.name;
       return `<line x1="0" y1="0" x2="${Math.cos(s.start)*250}" y2="${Math.sin(s.start)*250}" class="radar-spoke"/>${s.end-s.start>.12?`<text x="${Math.cos(angle)*295}" y="${Math.sin(angle)*295}" class="radar-sector"><title>${esc(s.name)}</title>${esc(short)}</text>`:''}`;
     }).join('');
-    svg.innerHTML = `${gradient}<g data-radar-viewport>${guides}${sectors}<g data-radar-points></g></g>`;
+    const sweep = `<g class="radar-sweep" aria-hidden="true"><path d="M 0 0 L 0 -250 A 250 250 0 0 1 105.65 -226.58 Z" class="radar-sweep-fill"/><line x1="0" y1="0" x2="0" y2="-250" class="radar-sweep-edge"/></g>`;
+    svg.innerHTML = `${gradient}<g data-radar-viewport>${guides}${sweep}${sectors}<g data-radar-points></g></g>`;
     const viewport = $('[data-radar-viewport]'), points = $('[data-radar-points]');
     function matched(c) {
       return (!state.industry || c.industry===state.industry) && (!state.query || fold(`${c.ticker} ${c.short_name || ''}`).includes(state.query)) &&
@@ -104,6 +105,8 @@
     }
     function updateTransform() {
       viewport.setAttribute('transform',`translate(${state.x} ${state.y}) scale(${state.scale})`);
+      root.classList.toggle('radar-is-zoomed', state.scale > 1.01);
+      points.querySelectorAll('.radar-symbol').forEach(n => n.setAttribute('transform', `scale(${1/state.scale})`));
       tooltip.hidden=true;
       root.querySelector('[data-zoom="in"]').disabled=state.scale>=6;
       root.querySelector('[data-zoom="out"]').disabled=state.scale<=1;
@@ -127,7 +130,8 @@
       tooltip.hidden=true;
       const visible=model.all.filter(matched), shown=new Set(visible.map(c=>c.ticker));
       const plotted=model.points.filter(c=>shown.has(c.ticker));
-      points.innerHTML=plotted.map((c,i)=>`<g class="radar-point${state.selected===c.ticker?' is-selected':''}" transform="translate(${c.x} ${c.y})" data-ticker="${esc(c.ticker)}" tabindex="0" role="button" aria-label="${esc(c.ticker+' '+(c.short_name||'')+' · '+c.level.label+' · '+scoreText(c.score))}" style="--point-color:${c.level.dot};--delay:${Math.min(i,30)*9}ms"><title>${esc(c.ticker)} · ${esc(c.level.label)} · ${scoreText(c.score)}</title><circle class="radar-halo" r="9"/><circle class="radar-dot" r="4.3"/><text class="radar-point-label" x="9" y="-8">${esc(c.ticker)}</text></g>`).join('');
+      const priority = new Set([...plotted].filter(c=>c.level.index>=3).sort((a,b)=>b.score-a.score).slice(0,8).map(c=>c.ticker));
+      points.innerHTML=plotted.map((c,i)=>`<g class="radar-point${priority.has(c.ticker)?' is-priority':''}${state.selected===c.ticker?' is-selected':''}" transform="translate(${c.x} ${c.y})" data-ticker="${esc(c.ticker)}" tabindex="0" role="button" aria-label="${esc(c.ticker+' '+(c.short_name||'')+' · '+c.level.label+' · '+scoreText(c.score))}" style="--point-color:${c.level.dot};--delay:${Math.min(i,30)*9}ms"><title>${esc(c.ticker)} · ${esc(c.level.label)} · ${scoreText(c.score)}</title><g class="radar-symbol" transform="scale(${1/state.scale})"><circle class="radar-halo" r="9"/><circle class="radar-dot" r="4.3"/><text class="radar-point-label" x="9" y="-8">${esc(c.ticker)}</text></g></g>`).join('');
       $('[data-radar-empty]').hidden=plotted.length>0;
       const distressed=visible.filter(c=>c.status==='distressed').length, unscored=visible.filter(c=>c.status==='unscored').length;
       $('[data-radar-count]').textContent=`${visible.length}/${model.all.length} DN · ${plotted.length} có điểm · ${distressed} đang suy giảm · ${unscored} chưa có điểm`;

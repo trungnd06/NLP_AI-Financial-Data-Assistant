@@ -19,7 +19,7 @@
 .radar-point:hover .radar-halo,.radar-point:focus .radar-halo { opacity:.65; }
 .radar-point.is-selected .radar-halo { animation:radar-pulse 2s ease-out infinite; }
 .radar-point-label { display:none;fill:var(--ink);paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke-linejoin:round;font-weight:700;font-size:13px;pointer-events:none; }
-.radar-point:hover .radar-point-label,.radar-point:focus .radar-point-label,.radar-point.is-selected .radar-point-label { display:block; }
+.radar-is-zoomed .radar-point-label,.radar-point:hover .radar-point-label,.radar-point:focus .radar-point-label,.radar-point.is-selected .radar-point-label { display:block; }
 .radar-tooltip { position:absolute;z-index:3;max-width:236px;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow-lg);font-size:13px;overflow-wrap:anywhere; }
 .radar-tooltip b { font-size:16px; }
 .radar-tooltip .btn { margin-top:9px;font-size:12px; }
@@ -53,3 +53,13 @@
 @media (max-width:1050px) { .risk-radar-grid { grid-template-columns:minmax(0,1fr); }.radar-results { max-height:300px; }.radar-plot { height:550px; } }
 @media (max-width:600px) { .radar-plot { height:390px; }.radar-filters { gap:8px; }.radar-tooltip { max-width:210px; }.radar-levels button { font-size:10px; } }
 @media (prefers-reduced-motion:reduce) { .radar-point,.radar-point.is-selected .radar-halo { animation:none; }.radar-point.is-selected .radar-halo { opacity:.8; }.radar-dot,.radar-result { transition:none; } }
+
+/* Motion stays on a narrow sweep and at most eight priority points. */
+.radar-sweep { pointer-events:none;transform-box:fill-box;transform-origin:0% 100%;animation:radar-scan 12s linear infinite; }
+.radar-sweep-fill { fill:#4f46e5;fill-opacity:.10; }
+.radar-sweep-edge { stroke:#4f46e5;stroke-opacity:.5;stroke-width:1.7; }
+.radar-point.is-priority .radar-halo { animation:radar-pulse 3.2s ease-out infinite;animation-delay:var(--delay); }
+.radar-point.is-selected .radar-halo { animation:radar-pulse 1.6s ease-out infinite; }
+.radar-point.is-priority:hover .radar-halo { opacity:.8; }
+@keyframes radar-scan { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .radar-sweep { display:none;animation:none; }.radar-point.is-priority .radar-halo,.radar-point.is-selected .radar-halo { animation:none; }.radar-point.is-priority .radar-halo { opacity:.35; } }
