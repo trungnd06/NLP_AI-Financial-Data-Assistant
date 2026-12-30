@@ -78,6 +78,7 @@
         <div class="radar-filters"><label>Ngành <select class="input" data-radar-industry><option value="">Tất cả ngành</option>${[...new Set(model.all.map(c=>c.industry))].sort().map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('')}</select></label>
         <label class="radar-search">Tìm doanh nghiệp<input class="input" data-radar-search placeholder="Mã hoặc tên doanh nghiệp…" type="search"></label></div>
         <div class="radar-plot" data-radar-plot><svg class="risk-radar-svg" viewBox="-360 -360 720 720" role="group" aria-label="Radar năm mức rủi ro; dùng nút zoom hoặc cuộn chuột, kéo để di chuyển"></svg>
+          <div class="radar-meteors" aria-hidden="true">${["is-left","is-inner-left","is-inner-right","is-right"].map(side=>`<div class="radar-meteor-rail ${side}"><i class="radar-meteor"></i></div>`).join("")}</div>
           <div class="radar-tools" role="group" aria-label="Điều khiển radar"><button type="button" class="icon-btn" data-zoom="in" aria-label="Phóng to">+</button><button type="button" class="icon-btn" data-zoom="out" aria-label="Thu nhỏ">−</button><button type="button" class="icon-btn" data-zoom="reset" aria-label="Về toàn cảnh">⛶</button></div>
           <div class="radar-tooltip" data-radar-tooltip hidden></div><div class="radar-empty" data-radar-empty hidden>Không có doanh nghiệp có điểm phù hợp bộ lọc.</div>
         </div>
@@ -103,8 +104,21 @@
       return (!state.industry || c.industry===state.industry) && (!state.query || fold(`${c.ticker} ${c.short_name || ''}`).includes(state.query)) &&
         (state.filter==='all' || state.filter===c.status || c.status==='scored' && state.filter===String(c.level.index));
     }
+    function updateMeteorMask() {
+      const layer = $('.radar-meteors'), matrix = viewport.getScreenCTM();
+      if (!matrix || !plot.clientWidth || !window.CSS?.supports('mask-image', 'radial-gradient(circle, transparent 50%, black 51%)')) return;
+      const box = plot.getBoundingClientRect(), style = getComputedStyle(layer);
+      layer.style.setProperty('--meteor-x', `${matrix.e-box.left-plot.clientLeft-parseFloat(style.left)}px`);
+      layer.style.setProperty('--meteor-y', `${matrix.f-box.top-plot.clientTop-parseFloat(style.top)}px`);
+      layer.style.setProperty('--meteor-radius', `${250*Math.hypot(matrix.a,matrix.b)+5}px`);
+      layer.style.visibility = 'visible';
+    }
+    const meteorResize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMeteorMask) : null;
+    meteorResize?.observe(plot);
+    window.addEventListener('resize', updateMeteorMask);
     function updateTransform() {
       viewport.setAttribute('transform',`translate(${state.x} ${state.y}) scale(${state.scale})`);
+      updateMeteorMask();
       root.classList.toggle('radar-is-zoomed', state.scale > 1.01);
       points.querySelectorAll('.radar-symbol').forEach(n => n.setAttribute('transform', `scale(${1/state.scale})`));
       tooltip.hidden=true;
@@ -172,7 +186,7 @@
     $('[data-radar-industry]').addEventListener('change',e=>{state.industry=e.target.value;draw();options.onIndustryChange?.(state.industry);});
     $('[data-radar-search]').addEventListener('input',e=>{state.query=fold(e.target.value);draw();});
     draw();updateTransform();
-    return { setIndustry(value){if(state.industry===value)return;state.industry=value;$('[data-radar-industry]').value=value;draw();}, total:model.all.length };
+    return { setIndustry(value){if(state.industry===value)return;state.industry=value;$('[data-radar-industry]').value=value;draw();}, destroy(){meteorResize?.disconnect();window.removeEventListener('resize',updateMeteorMask);}, total:model.all.length };
   }
   mount.instances=0;
   return { LEVELS, boundaries, level, radius, normalize, layout, fold, mount };

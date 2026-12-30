@@ -63,3 +63,16 @@
 .radar-point.is-priority:hover .radar-halo { opacity:.8; }
 @keyframes radar-scan { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .radar-sweep { display:none;animation:none; }.radar-point.is-priority .radar-halo,.radar-point.is-selected .radar-halo { animation:none; }.radar-point.is-priority .radar-halo { opacity:.35; } }
+
+/* Meteor trails live only on the white canvas; a camera-synced mask excludes the disk. */
+.radar-meteors { position:absolute;inset:12px 6px;overflow:hidden;border-radius:12px;pointer-events:none;z-index:1;visibility:hidden;mask-image:radial-gradient(circle at var(--meteor-x,50%) var(--meteor-y,50%),transparent var(--meteor-radius,0px),#000 calc(var(--meteor-radius,0px) + 1px)); }
+.radar-meteor-rail { position:absolute;top:0;bottom:0;width:24px;overflow:hidden; }
+.radar-meteor-rail.is-left { left:0; }.radar-meteor-rail.is-right { right:0; }
+.radar-meteor { position:absolute;top:-100%;left:0;width:24px;height:100%;opacity:0;animation:radar-meteor-fall 12s linear infinite;animation-delay:-1.3s; }
+.radar-meteor::before { content:"";position:absolute;top:0;left:5px;width:1.5px;height:34px;border-radius:99px;background:linear-gradient(to bottom,transparent 0%,var(--accent) 92%);transform:rotate(-16deg);transform-origin:top; }
+.radar-meteor-rail.is-inner-left { left:27%; }.is-inner-left .radar-meteor { animation-duration:15s;animation-delay:-7.5s; }
+.is-right .radar-meteor { animation-duration:13s;animation-delay:-5.5s; }
+.radar-meteor-rail.is-inner-right { left:68%; }.is-inner-right .radar-meteor { animation-duration:17s;animation-delay:-11s; }
+.radar-tools { z-index:2; }
+@keyframes radar-meteor-fall { 0%,2% { transform:translateY(0);opacity:0; } 5% { opacity:.28; } 18% { transform:translateY(180%);opacity:.28; } 23%,100% { transform:translateY(215%);opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .radar-meteors { display:none; }.radar-meteor { animation:none; } }
