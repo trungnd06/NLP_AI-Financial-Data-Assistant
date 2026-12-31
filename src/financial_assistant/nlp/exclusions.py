@@ -8,12 +8,18 @@ import re
 
 from .schema_linking.catalog import ACRONYMS, COMMON_SYLLABLES
 
-CUE = re.compile(r"(?<![a-z0-9])(?:khong bao gom|khong tinh den|khong tinh|khong gom|khong lay|"
-                 r"loai tru|ngoai tru|bo qua|loai bo|loai|tru|excluding|exclude|except)(?![a-z0-9])")
-PREFIX = re.compile(r"\s*[:(\[]?\s*(?:(?:cac ma|cac doanh nghiep|cac cong ty|ma|doanh nghiep|cong ty|ctcp|tap doan)\s+)*")
+CUE = re.compile(
+    r"(?<![a-z0-9])(?:khong bao gom|khong tinh den|khong tinh|khong gom|khong lay|"
+    r"loai tru|ngoai tru|bo qua|loai bo|loai|tru|excluding|exclude|except)(?![a-z0-9])"
+)
+PREFIX = re.compile(
+    r"\s*[:(\[]?\s*(?:(?:cac ma|cac doanh nghiep|cac cong ty|ma|doanh nghiep|cong ty|ctcp|tap doan)\s+)*"
+)
 SEPARATOR = re.compile(r"\s*(?:,|/|&|\bva\b|\bhoac\b|\band\b)\s*")
-RESUME = re.compile(r"(?:quy|nam|trong|tinh den|theo|co|nhung|dong thoi|top|xep hang|liet ke|cho biet|"
-                    r"doanh thu|loi nhuan|lnst|dong tien|roe|roa|tong tai san|no phai tra|von chu)(?![a-z0-9])")
+RESUME = re.compile(
+    r"(?:quy|nam|trong|tinh den|theo|co|nhung|dong thoi|top|xep hang|liet ke|cho biet|"
+    r"doanh thu|loi nhuan|lnst|dong tien|roe|roa|tong tai san|no phai tra|von chu)(?![a-z0-9])"
+)
 
 
 def extract_exclusions(text: str, catalog):
@@ -27,8 +33,10 @@ def extract_exclusions(text: str, catalog):
     excluded, spans = [], []
     for cue in CUE.finditer(text):
         # Words inside a complete company name (e.g. 'Kim Loại') are not operators.
-        if any(start <= cue.start() and cue.end() <= end and end - start > len(cue[0])
-               for start, end in entity_spans):
+        if any(
+            start <= cue.start() and cue.end() <= end and end - start > len(cue[0])
+            for start, end in entity_spans
+        ):
             continue
         if spans and cue.start() < spans[-1][1]:
             continue
@@ -38,8 +46,16 @@ def extract_exclusions(text: str, catalog):
             if match is None:
                 token = re.match(r"[a-z][a-z0-9]{2}(?![a-z0-9])", text[pos:])
                 if token and token[0] not in COMMON_SYLLABLES and token[0].upper() not in ACRONYMS:
-                    return text, excluded, f"Không xác định được mã loại trừ {token[0].upper()} trong bộ dữ liệu. Hãy kiểm tra lại mã."
-                return text, excluded, "Chưa xác định đầy đủ doanh nghiệp cần loại trừ. Hãy nêu mã hoặc tên doanh nghiệp trong dữ liệu."
+                    return (
+                        text,
+                        excluded,
+                        f"Không xác định được mã loại trừ {token[0].upper()} trong bộ dữ liệu. Hãy kiểm tra lại mã.",
+                    )
+                return (
+                    text,
+                    excluded,
+                    "Chưa xác định đầy đủ doanh nghiệp cần loại trừ. Hãy nêu mã hoặc tên doanh nghiệp trong dữ liệu.",
+                )
             ticker = entities[match[0]]
             if ticker not in excluded:
                 excluded.append(ticker)
@@ -58,10 +74,18 @@ def extract_exclusions(text: str, catalog):
                 break
             token = re.match(r"[a-z][a-z0-9]{2}(?![a-z0-9])", tail)
             if token and token[0] not in COMMON_SYLLABLES and token[0].upper() not in ACRONYMS:
-                return text, excluded, f"Không xác định được mã loại trừ {token[0].upper()} trong bộ dữ liệu. Hãy kiểm tra lại mã."
+                return (
+                    text,
+                    excluded,
+                    f"Không xác định được mã loại trừ {token[0].upper()} trong bộ dữ liệu. Hãy kiểm tra lại mã.",
+                )
             if separator[0].strip() == "," and not tail.strip(" )."):
                 break  # optional trailing punctuation
-            return text, excluded, "Danh sách loại trừ chưa rõ. Hãy nêu đầy đủ các mã, ngăn cách bằng dấu phẩy hoặc 'và'."
+            return (
+                text,
+                excluded,
+                "Danh sách loại trừ chưa rõ. Hãy nêu đầy đủ các mã, ngăn cách bằng dấu phẩy hoặc 'và'.",
+            )
         # Remove a wrapper that belongs to the exclusion clause, e.g. '(trừ HPG)'.
         left = re.search(r"\(\s*$", text[:start])
         right = re.match(r"\s*\)", text[end:])

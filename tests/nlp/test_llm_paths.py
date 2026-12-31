@@ -1,6 +1,5 @@
 """LLM code paths exercised offline with API-shaped fakes (no credentials, no network)."""
 
-
 import pytest
 
 from financial_assistant.execution import run_inline
@@ -32,20 +31,41 @@ class ScriptedLLM:
 
 
 def reply(code="", action="execute", understood="ok"):
-    return {"action": action, "understood": understood, "code": code, "assumptions": [], "message": ""}
+    return {
+        "action": action,
+        "understood": understood,
+        "code": code,
+        "assumptions": [],
+        "message": "",
+    }
 
 
 @pytest.fixture()
 def build(synthetic):
     frames = {"df": synthetic["df"], "dfy": synthetic["dfy"]}
     catalog = Catalog.from_frames(synthetic["df"], synthetic["companies"])
-    examples = [{"question": "Doanh thu của HPG quý 1 năm 2024", "gold_code": "result = 1",
-                 "query_type": "lookup_quarter", "expected_action": "execute", "template_family_id": "lq_1"},
-                {"question": "Giá cổ phiếu FPT hôm nay", "gold_code": None, "query_type": "out_of_scope",
-                 "expected_action": "out_of_scope", "template_family_id": "oos_1"}]
+    examples = [
+        {
+            "question": "Doanh thu của HPG quý 1 năm 2024",
+            "gold_code": "result = 1",
+            "query_type": "lookup_quarter",
+            "expected_action": "execute",
+            "template_family_id": "lq_1",
+        },
+        {
+            "question": "Giá cổ phiếu FPT hôm nay",
+            "gold_code": None,
+            "query_type": "out_of_scope",
+            "expected_action": "out_of_scope",
+            "template_family_id": "oos_1",
+        },
+    ]
 
     def make(llm):
-        return TextToPandas(frames, catalog, InlineRunner(frames), llm=llm, examples=examples, max_repairs=2)
+        return TextToPandas(
+            frames, catalog, InlineRunner(frames), llm=llm, examples=examples, max_repairs=2
+        )
+
     return make
 
 
@@ -55,7 +75,7 @@ def test_llm_full_repairs_after_execution_error(build, synthetic):
     assert answer.action == "execute" and answer.attempts == 2
     assert answer.value == pytest.approx(synthetic["df"].revenue.sum())
     repair_turn = llm.calls[1]["messages"][-1]["content"]
-    assert "no_such_col" in repair_turn                     # the execution error is fed back
+    assert "no_such_col" in repair_turn  # the execution error is fed back
     assert answer.llm_input_tokens == 200
 
 
@@ -78,8 +98,8 @@ def test_prompt_variants_add_dictionary_and_examples(build):
     for method in ("llm_schema", "llm_dict", "llm_full"):
         t2p.answer("Doanh thu của HPG quý 1 năm 2024", method)
     schema_only, with_dict, full = llm.calls
-    assert schema_only["system"] != with_dict["system"]            # dictionary added
-    assert with_dict["system"] == full["system"]                   # same cached prefix
+    assert schema_only["system"] != with_dict["system"]  # dictionary added
+    assert with_dict["system"] == full["system"]  # same cached prefix
     assert "Ví dụ đã kiểm chứng" in full["messages"][0]["content"]
     assert "Ví dụ đã kiểm chứng" not in with_dict["messages"][0]["content"]
 
@@ -89,11 +109,13 @@ def test_hybrid_uses_llm_only_when_parser_is_not_confident(build):
     t2p = build(llm)
     confident = t2p.answer("Doanh thu của HPG quý 1 năm 2024", "hybrid")
     assert confident.source == "rule" and not llm.calls
-    fallback = t2p.answer("doanh thu bao nhiêu", "hybrid")         # parser asks to clarify
+    fallback = t2p.answer("doanh thu bao nhiêu", "hybrid")  # parser asks to clarify
     assert fallback.source == "llm" and fallback.action == "execute" and len(llm.calls) == 1
 
 
 def test_hybrid_returns_rule_answer_when_credentials_are_missing(build):
-    llm = ScriptedLLM(LLMReply(False, error="Chưa cấu hình thông tin xác thực Gemini (GEMINI_API_KEY)."))
+    llm = ScriptedLLM(
+        LLMReply(False, error="Chưa cấu hình thông tin xác thực Gemini (GEMINI_API_KEY).")
+    )
     answer = build(llm).answer("doanh thu bao nhiêu", "hybrid")
     assert answer.source == "rule" and answer.action == "clarify"

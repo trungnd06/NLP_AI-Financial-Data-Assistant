@@ -15,8 +15,18 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-ERROR_ORDER = ["correct", "over_refusal", "unsupported_answer", "wrong_refusal_type", "runtime_error",
-               "llm_unavailable", "wrong_rows", "wrong_values", "wrong_scalar", "other"]
+ERROR_ORDER = [
+    "correct",
+    "over_refusal",
+    "unsupported_answer",
+    "wrong_refusal_type",
+    "runtime_error",
+    "llm_unavailable",
+    "wrong_rows",
+    "wrong_values",
+    "wrong_scalar",
+    "other",
+]
 ERROR_LABELS = {
     "correct": "Đúng",
     "over_refusal": "Từ chối/hỏi lại câu trả lời được",
@@ -75,7 +85,9 @@ def classify_error(row) -> str:
     if expected in REFUSALS and predicted in REFUSALS:
         return "wrong_refusal_type"
     reason = str(row.reason or "")
-    if reason.startswith(("row count", "row keys", "row order", "missing key", "prediction is not")):
+    if reason.startswith(
+        ("row count", "row keys", "row order", "missing key", "prediction is not")
+    ):
         return "wrong_rows"
     if reason.startswith(("values of", "value ")):
         return "wrong_values"
@@ -86,8 +98,13 @@ def classify_error(row) -> str:
 
 def load_split(path: Path, split: str) -> pd.DataFrame:
     """All scored rows of one result directory (per-method CSVs or a single results.csv)."""
-    files = [path / "results.csv"] if (path / "results.csv").is_file() else sorted(
-        f for f in path.glob("*.csv") if f.stem not in ("accuracy_by_query_type", "accuracy"))
+    files = (
+        [path / "results.csv"]
+        if (path / "results.csv").is_file()
+        else sorted(
+            f for f in path.glob("*.csv") if f.stem not in ("accuracy_by_query_type", "accuracy")
+        )
+    )
     if not files:
         return pd.DataFrame()
     frame = pd.concat([pd.read_csv(f, encoding="utf-8-sig") for f in files], ignore_index=True)
@@ -105,25 +122,43 @@ def accuracy_table(frame: pd.DataFrame) -> pd.DataFrame:
         k, n = int(g.correct.sum()), len(g)
         lo, hi = wilson(k, n)
         ex = g.loc[g.expected_action.eq("execute")]
-        rows.append({"split": split, "method": method, "n": n, "correct": k, "accuracy": k / n,
-                     "ci_low": lo, "ci_high": hi,
-                     "execution_accuracy": float(ex.correct.mean()) if len(ex) else math.nan,
-                     "action_accuracy": float(g.action_correct.mean())})
+        rows.append(
+            {
+                "split": split,
+                "method": method,
+                "n": n,
+                "correct": k,
+                "accuracy": k / n,
+                "ci_low": lo,
+                "ci_high": hi,
+                "execution_accuracy": float(ex.correct.mean()) if len(ex) else math.nan,
+                "action_accuracy": float(g.action_correct.mean()),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def pairwise_table(frame: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for split, g in frame.groupby("split", sort=False):
-        wide = g.pivot_table(index="question_id", columns="method", values="correct", aggfunc="first")
+        wide = g.pivot_table(
+            index="question_id", columns="method", values="correct", aggfunc="first"
+        )
         methods = [m for m in g.method.drop_duplicates() if m in wide.columns]
         block = []
         for a, b in combinations(methods, 2):
             pair = wide[[a, b]].dropna()
             test = mcnemar_exact(pair[a], pair[b])
-            block.append({"split": split, "method_a": a, "method_b": b, **test,
-                          "accuracy_a": float(pair[a].astype(bool).mean()),
-                          "accuracy_b": float(pair[b].astype(bool).mean())})
+            block.append(
+                {
+                    "split": split,
+                    "method_a": a,
+                    "method_b": b,
+                    **test,
+                    "accuracy_a": float(pair[a].astype(bool).mean()),
+                    "accuracy_b": float(pair[b].astype(bool).mean()),
+                }
+            )
         for row, adj in zip(block, holm([r["p_value"] for r in block])):
             row["diff"] = row["accuracy_a"] - row["accuracy_b"]
             row["p_holm"] = adj
@@ -132,7 +167,9 @@ def pairwise_table(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def error_table(frame: pd.DataFrame) -> pd.DataFrame:
-    counts = frame.groupby(["split", "method", "error_class"], sort=False).size().unstack(fill_value=0)
+    counts = (
+        frame.groupby(["split", "method", "error_class"], sort=False).size().unstack(fill_value=0)
+    )
     return counts.reindex(columns=[c for c in ERROR_ORDER if c in counts.columns]).reset_index()
 
 
@@ -141,42 +178,62 @@ def cost_table(frame: pd.DataFrame) -> pd.DataFrame:
     for (split, method), g in frame.groupby(["split", "method"], sort=False):
         llm = g.loc[g.source.eq("llm")] if "source" in g else g.iloc[0:0]
         repaired = llm.loc[llm.attempts.fillna(0) > 1]
-        rows.append({
-            "split": split, "method": method, "n": len(g),
-            "llm_share": len(llm) / len(g),
-            **_latency(g),
-            "input_tokens_per_q": float(g.llm_input_tokens.fillna(0).mean()),
-            "output_tokens_per_q": float(g.llm_output_tokens.fillna(0).mean()),
-            "repair_rate": len(repaired) / len(llm) if len(llm) else math.nan,
-            "repair_success": float(repaired.correct.mean()) if len(repaired) else math.nan,
-        })
+        rows.append(
+            {
+                "split": split,
+                "method": method,
+                "n": len(g),
+                "llm_share": len(llm) / len(g),
+                **_latency(g),
+                "input_tokens_per_q": float(g.llm_input_tokens.fillna(0).mean()),
+                "output_tokens_per_q": float(g.llm_output_tokens.fillna(0).mean()),
+                "repair_rate": len(repaired) / len(llm) if len(llm) else math.nan,
+                "repair_success": float(repaired.correct.mean()) if len(repaired) else math.nan,
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def _latency(g: pd.DataFrame) -> dict:
-    total = g.latency_ms.fillna(0)          # end-to-end, real API time included even for cached replays
-    return {"latency_p50_ms": float(total.median()), "latency_p95_ms": float(total.quantile(0.95)),
-            "latency_mean_ms": float(total.mean())}
+    total = g.latency_ms.fillna(0)  # end-to-end, real API time included even for cached replays
+    return {
+        "latency_p50_ms": float(total.median()),
+        "latency_p95_ms": float(total.quantile(0.95)),
+        "latency_mean_ms": float(total.mean()),
+    }
 
 
 def oracle_table(frame: pd.DataFrame, rule: str = "rule_based") -> pd.DataFrame:
     """Complementarity: questions only the rules / only an LLM method solve, and the oracle of both."""
     rows = []
     for split, g in frame.groupby("split", sort=False):
-        wide = g.pivot_table(index="question_id", columns="method", values="correct", aggfunc="first")
+        wide = g.pivot_table(
+            index="question_id", columns="method", values="correct", aggfunc="first"
+        )
         if rule not in wide.columns:
             continue
         for method in [m for m in wide.columns if m.startswith("llm")]:
             pair = wide[[rule, method]].dropna().astype(bool)
-            rows.append({"split": split, "llm_method": method, "n": len(pair),
-                         "both": int((pair[rule] & pair[method]).sum()),
-                         "rule_only": int((pair[rule] & ~pair[method]).sum()),
-                         "llm_only": int((~pair[rule] & pair[method]).sum()),
-                         "neither": int((~pair[rule] & ~pair[method]).sum()),
-                         "oracle_accuracy": float((pair[rule] | pair[method]).mean())})
+            rows.append(
+                {
+                    "split": split,
+                    "llm_method": method,
+                    "n": len(pair),
+                    "both": int((pair[rule] & pair[method]).sum()),
+                    "rule_only": int((pair[rule] & ~pair[method]).sum()),
+                    "llm_only": int((~pair[rule] & pair[method]).sum()),
+                    "neither": int((~pair[rule] & ~pair[method]).sum()),
+                    "oracle_accuracy": float((pair[rule] | pair[method]).mean()),
+                }
+            )
     return pd.DataFrame(rows)
 
 
 def by_type_table(frame: pd.DataFrame) -> pd.DataFrame:
-    return (frame.groupby(["split", "query_type", "method"], sort=False).correct.mean()
-            .unstack("method").round(3).reset_index())
+    return (
+        frame.groupby(["split", "query_type", "method"], sort=False)
+        .correct.mean()
+        .unstack("method")
+        .round(3)
+        .reset_index()
+    )

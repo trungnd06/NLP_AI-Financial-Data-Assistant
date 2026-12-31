@@ -1,10 +1,8 @@
 """Boundary regressions: equality must survive parsing and real Pandas execution."""
 
-import pandas as pd
 import pytest
 
 from financial_assistant.execution import run_inline
-from financial_assistant.nlp.codegen import generate
 from financial_assistant.nlp.frame import condition_leaves
 from financial_assistant.nlp.generator import TextToPandas
 from financial_assistant.nlp.schema_linking.catalog import Catalog
@@ -34,23 +32,26 @@ def execute(question, env, method="rule_based"):
     return answer
 
 
-@pytest.mark.parametrize("question_op,expected_op,expected", [
-    (">=", ">=", ["HSG", "MSN", "NKG"]),
-    ("<=", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-    (">", ">", ["NKG"]),
-    ("<", "<", ["FPT", "HPG"]),
-    ("=", "==", ["HSG", "MSN"]),
-    ("≥", ">=", ["HSG", "MSN", "NKG"]),
-    ("≤", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-    ("> =", ">=", ["HSG", "MSN", "NKG"]),
-    ("< =", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-    ("lớn hơn hoặc bằng", ">=", ["HSG", "MSN", "NKG"]),
-    ("nhỏ hơn hoặc bằng", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-    ("cao hơn hoặc bằng", ">=", ["HSG", "MSN", "NKG"]),
-    ("thấp hơn hoặc bằng", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-    ("không nhỏ hơn", ">=", ["HSG", "MSN", "NKG"]),
-    ("không lớn hơn", "<=", ["FPT", "HPG", "HSG", "MSN"]),
-])
+@pytest.mark.parametrize(
+    "question_op,expected_op,expected",
+    [
+        (">=", ">=", ["HSG", "MSN", "NKG"]),
+        ("<=", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+        (">", ">", ["NKG"]),
+        ("<", "<", ["FPT", "HPG"]),
+        ("=", "==", ["HSG", "MSN"]),
+        ("≥", ">=", ["HSG", "MSN", "NKG"]),
+        ("≤", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+        ("> =", ">=", ["HSG", "MSN", "NKG"]),
+        ("< =", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+        ("lớn hơn hoặc bằng", ">=", ["HSG", "MSN", "NKG"]),
+        ("nhỏ hơn hoặc bằng", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+        ("cao hơn hoặc bằng", ">=", ["HSG", "MSN", "NKG"]),
+        ("thấp hơn hoặc bằng", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+        ("không nhỏ hơn", ">=", ["HSG", "MSN", "NKG"]),
+        ("không lớn hơn", "<=", ["FPT", "HPG", "HSG", "MSN"]),
+    ],
+)
 def test_zero_boundary_is_preserved(question_op, expected_op, expected, env):
     answer = execute(f"LNST {question_op} 0 quý 4/2024", env)
     assert answer.frame["condition_expression"]["op"] == expected_op
@@ -74,8 +75,9 @@ def test_hybrid_uses_the_same_inclusive_rule(env):
     assert answer.source == "rule" and set(answer.value.ticker) == {"HSG", "MSN", "NKG"}
 
 
-@pytest.mark.parametrize("operator,expected", [(">=", ["HSG", "MSN", "NKG"]),
-                                             ("<=", ["FPT", "HPG", "HSG", "MSN"])])
+@pytest.mark.parametrize(
+    "operator,expected", [(">=", ["HSG", "MSN", "NKG"]), ("<=", ["FPT", "HPG", "HSG", "MSN"])]
+)
 def test_metric_to_metric_equality_is_included(operator, expected, env):
     answer = execute(f"Nợ phải trả {operator} vốn chủ sở hữu quý 4/2024", env)
     assert answer.frame["condition_expression"]["other"] == "equity"
@@ -88,7 +90,10 @@ def test_math_symbol_is_normalized_before_year_detection(operator, env):
     assert frame.action == "execute", frame.message
     assert frame.period.code == "2024Q4"
     leaves = condition_leaves(frame.condition_expression)
-    assert [(c.metric, c.op, c.value) for c in leaves] == [("revenue", ">=", 2024), ("net_income", "<=", 0)]
+    assert [(c.metric, c.op, c.value) for c in leaves] == [
+        ("revenue", ">=", 2024),
+        ("net_income", "<=", 0),
+    ]
 
 
 def test_nullable_numbers_keep_equality_and_exclude_missing(env):

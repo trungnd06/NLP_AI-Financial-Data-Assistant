@@ -16,13 +16,18 @@ import yaml
 
 from financial_assistant.utils.config import load_setup_config
 from financial_assistant.utils.diagnostics import (
-    llm_configuration_status, pandas_smoke_test,
+    llm_configuration_status,
+    pandas_smoke_test,
 )
 from financial_assistant.utils.paths import (
-    ensure_directories, get_project_root, project_path,
+    ensure_directories,
+    get_project_root,
+    project_path,
 )
 from financial_assistant.utils.reproducibility import (
-    config_fingerprint, set_seed, write_environment_manifest,
+    config_fingerprint,
+    set_seed,
+    write_environment_manifest,
 )
 
 
@@ -117,7 +122,9 @@ class SetupTests(unittest.TestCase):
     def test_pandas_smoke_uses_checked_synthetic_data(self):
         source, result = pandas_smoke_test()
         self.assertEqual(len(source), 3)
-        self.assertEqual(dict(zip(result["company"], result["total_revenue"])), {"A": 300, "B": 150})
+        self.assertEqual(
+            dict(zip(result["company"], result["total_revenue"])), {"A": 300, "B": 150}
+        )
 
     def test_notebook_has_markdown_before_every_code_cell(self):
         notebook = json.loads((ROOT / "notebooks" / "00_setup.ipynb").read_text(encoding="utf-8"))
@@ -146,11 +153,19 @@ class SetupTests(unittest.TestCase):
             with self.subTest(cwd=working_directory):
                 result = subprocess.run(
                     [
-                        sys.executable, "-I", "-S", "-c", probe,
+                        sys.executable,
+                        "-I",
+                        "-S",
+                        "-c",
+                        probe,
                         str(ROOT / "notebooks" / "00_setup.ipynb"),
                     ],
-                    cwd=working_directory, capture_output=True, text=True,
-                    encoding="utf-8", errors="replace", timeout=20,
+                    cwd=working_directory,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=20,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("Import mode: repo-source", result.stdout)

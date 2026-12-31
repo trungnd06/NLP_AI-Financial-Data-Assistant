@@ -20,12 +20,12 @@ class IncompleteSignalsError(ValueError):
 
 @dataclass
 class StateEncoder:
-    mode: str                               # global | industry
+    mode: str  # global | industry
     q_high: float = 0.75
     q_low: float = 0.25
     min_industry_companies: int = 12
     global_thresholds: dict = field(default_factory=dict)
-    industry_thresholds: dict = field(default_factory=dict)   # industry -> thresholds
+    industry_thresholds: dict = field(default_factory=dict)  # industry -> thresholds
     fallback_industries: list = field(default_factory=list)
 
     @staticmethod
@@ -33,18 +33,27 @@ class StateEncoder:
         """Unique company-quarters behind the windows (one row per ticker × period index)."""
         parts = []
         for lag in range(LAGS):
-            parts.append(pd.DataFrame({
-                "ticker": samples.ticker, "industry": samples.industry,
-                "period_index": samples.window_end_index - lag,
-                "debt_to_assets": samples[f"debt_to_assets_lag{lag}"],
-                "net_margin": samples[f"net_margin_lag{lag}"]}))
+            parts.append(
+                pd.DataFrame(
+                    {
+                        "ticker": samples.ticker,
+                        "industry": samples.industry,
+                        "period_index": samples.window_end_index - lag,
+                        "debt_to_assets": samples[f"debt_to_assets_lag{lag}"],
+                        "net_margin": samples[f"net_margin_lag{lag}"],
+                    }
+                )
+            )
         return pd.concat(parts).drop_duplicates(["ticker", "period_index"])
 
     def fit(self, train: pd.DataFrame) -> "StateEncoder":
         q = self._quarters(train)
-        self.global_thresholds = {"debt_high": float(q.debt_to_assets.quantile(self.q_high)),
-                                  "margin_low": float(q.net_margin.quantile(self.q_low)),
-                                  "n_quarters": int(len(q)), "n_companies": int(q.ticker.nunique())}
+        self.global_thresholds = {
+            "debt_high": float(q.debt_to_assets.quantile(self.q_high)),
+            "margin_low": float(q.net_margin.quantile(self.q_low)),
+            "n_quarters": int(len(q)),
+            "n_companies": int(q.ticker.nunique()),
+        }
         if self.mode == "industry":
             for industry, g in q.groupby("industry"):
                 if g.ticker.nunique() < self.min_industry_companies:
@@ -53,40 +62,74 @@ class StateEncoder:
                 self.industry_thresholds[industry] = {
                     "debt_high": float(g.debt_to_assets.quantile(self.q_high)),
                     "margin_low": float(g.net_margin.quantile(self.q_low)),
-                    "n_quarters": int(len(g)), "n_companies": int(g.ticker.nunique())}
+                    "n_quarters": int(len(g)),
+                    "n_companies": int(g.ticker.nunique()),
+                }
         return self
 
     def thresholds_for(self, industry: str) -> dict:
-        return self.industry_thresholds.get(industry, self.global_thresholds) if self.mode == "industry" \
+        return (
+            self.industry_thresholds.get(industry, self.global_thresholds)
+            if self.mode == "industry"
             else self.global_thresholds
+        )
 
     def encode_row(self, row) -> list[str]:
         th = self.thresholds_for(row["industry"])
         tokens = []
-        for lag in reversed(range(LAGS)):   # chronological order: t-3 ... t
-            cfo, debt, margin = row[f"cfo_lag{lag}"], row[f"debt_to_assets_lag{lag}"], row[f"net_margin_lag{lag}"]
+        for lag in reversed(range(LAGS)):  # chronological order: t-3 ... t
+            cfo, debt, margin = (
+                row[f"cfo_lag{lag}"],
+                row[f"debt_to_assets_lag{lag}"],
+                row[f"net_margin_lag{lag}"],
+            )
             if any(pd.isna(v) for v in (cfo, debt, margin)):
                 raise IncompleteSignalsError(f"Missing signal in sample {row.get('sample_id')}")
-            tokens.append(f"{int(cfo < 0)}{int(debt > th['debt_high'])}{int(margin < th['margin_low'])}")
+            tokens.append(
+                f"{int(cfo < 0)}{int(debt > th['debt_high'])}{int(margin < th['margin_low'])}"
+            )
         return tokens
 
     def transform(self, samples: pd.DataFrame) -> pd.Series:
-        return pd.Series([self.encode_row(r) for r in samples.to_dict("records")], index=samples.index)
+        return pd.Series(
+            [self.encode_row(r) for r in samples.to_dict("records")], index=samples.index
+        )
 
     def to_dict(self) -> dict:
-        return {"mode": self.mode, "q_high": self.q_high, "q_low": self.q_low,
-                "min_industry_companies": self.min_industry_companies,
-                "global_thresholds": self.global_thresholds, "industry_thresholds": self.industry_thresholds,
-                "fallback_industries": self.fallback_industries,
-                "bits": ["CFO < 0", "Nợ/Tài sản > ngưỡng cao", "Biên LN ròng < ngưỡng thấp"]}
+        return {
+            "mode": self.mode,
+            "q_high": self.q_high,
+            "q_low": self.q_low,
+            "min_industry_companies": self.min_industry_companies,
+            "global_thresholds": self.global_thresholds,
+            "industry_thresholds": self.industry_thresholds,
+            "fallback_industries": self.fallback_industries,
+            "bits": ["CFO < 0", "Nợ/Tài sản > ngưỡng cao", "Biên LN ròng < ngưỡng thấp"],
+        }
 
     @classmethod
     def from_dict(cls, data: dict) -> "StateEncoder":
-        return cls(**{k: data[k] for k in ("mode", "q_high", "q_low", "min_industry_companies",
-                                            "global_thresholds", "industry_thresholds", "fallback_industries")})
+        return cls(
+            **{
+                k: data[k]
+                for k in (
+                    "mode",
+                    "q_high",
+                    "q_low",
+                    "min_industry_companies",
+                    "global_thresholds",
+                    "industry_thresholds",
+                    "fallback_industries",
+                )
+            }
+        )
 
 
-LEGACY_BITS = [{"id": "C", "name": "CFO âm"}, {"id": "N", "name": "nợ cao"}, {"id": "B", "name": "biên LN thấp"}]
+LEGACY_BITS = [
+    {"id": "C", "name": "CFO âm"},
+    {"id": "N", "name": "nợ cao"},
+    {"id": "B", "name": "biên LN thấp"},
+]
 
 
 def token_meaning(token: str, bits: list | None = None) -> str:
@@ -125,11 +168,22 @@ class ItemsetEncoder:
 
     kind = "itemset"
 
-    def __init__(self, mode: str, signals: list, sequence_quarters: int, q_high=0.75, q_low=0.25,
-                 min_group_companies: int = 12):
-        self.mode, self.signals, self.sequence_quarters = mode, list(signals), int(sequence_quarters)
+    def __init__(
+        self,
+        mode: str,
+        signals: list,
+        sequence_quarters: int,
+        q_high=0.75,
+        q_low=0.25,
+        min_group_companies: int = 12,
+    ):
+        self.mode, self.signals, self.sequence_quarters = (
+            mode,
+            list(signals),
+            int(sequence_quarters),
+        )
         self.q_high, self.q_low, self.min_group_companies = q_high, q_low, min_group_companies
-        self.thresholds: dict = {}            # "global" | "industry:<name>" | "sector:<name>" -> {column: value}
+        self.thresholds: dict = {}  # "global" | "industry:<name>" | "sector:<name>" -> {column: value}
         self.group_sizes: dict = {}
 
     @property
@@ -143,8 +197,12 @@ class ItemsetEncoder:
         cols = sorted({s["column"] for s in self._quantile_signals()})
         parts = []
         for lag in range(self.sequence_quarters):
-            part = {"ticker": samples.ticker, "industry": samples.industry, "sector_l1": samples.sector_l1,
-                    "period_index": samples.window_end_index - lag}
+            part = {
+                "ticker": samples.ticker,
+                "industry": samples.industry,
+                "sector_l1": samples.sector_l1,
+                "period_index": samples.window_end_index - lag,
+            }
             for c in cols:
                 part[c] = samples.get(f"{c}_lag{lag}", pd.Series(float("nan"), index=samples.index))
             parts.append(pd.DataFrame(part))
@@ -156,7 +214,8 @@ class ItemsetEncoder:
             level = self.q_high if s["rule"].endswith("q_high") else self.q_low
             values = q[s["column"]].dropna()
             out[s["column"] + ("|high" if s["rule"].endswith("q_high") else "|low")] = (
-                float(values.quantile(level)) if len(values) else float("nan"))
+                float(values.quantile(level)) if len(values) else float("nan")
+            )
         return out
 
     def fit(self, train: pd.DataFrame) -> "ItemsetEncoder":
@@ -198,23 +257,41 @@ class ItemsetEncoder:
     def encode_row(self, row) -> list[str]:
         th = self.thresholds[self.threshold_group(row["industry"], row.get("sector_l1"))]
         tokens = []
-        for lag in reversed(range(self.sequence_quarters)):   # chronological: t-(n-1) ... t
-            tokens.append("".join(self._bit(s, row.get(f"{s['column']}_lag{lag}"), th) for s in self.signals))
+        for lag in reversed(range(self.sequence_quarters)):  # chronological: t-(n-1) ... t
+            tokens.append(
+                "".join(self._bit(s, row.get(f"{s['column']}_lag{lag}"), th) for s in self.signals)
+            )
         return tokens
 
     def transform(self, samples: pd.DataFrame) -> pd.Series:
-        return pd.Series([self.encode_row(r) for r in samples.to_dict("records")], index=samples.index)
+        return pd.Series(
+            [self.encode_row(r) for r in samples.to_dict("records")], index=samples.index
+        )
 
     def to_dict(self) -> dict:
-        return {"kind": self.kind, "mode": self.mode, "signals": self.signals,
-                "sequence_quarters": self.sequence_quarters, "q_high": self.q_high, "q_low": self.q_low,
-                "min_group_companies": self.min_group_companies, "thresholds": self.thresholds,
-                "group_sizes": self.group_sizes, "bits": [f"{b['id']} = {b['name']}" for b in self.bits]}
+        return {
+            "kind": self.kind,
+            "mode": self.mode,
+            "signals": self.signals,
+            "sequence_quarters": self.sequence_quarters,
+            "q_high": self.q_high,
+            "q_low": self.q_low,
+            "min_group_companies": self.min_group_companies,
+            "thresholds": self.thresholds,
+            "group_sizes": self.group_sizes,
+            "bits": [f"{b['id']} = {b['name']}" for b in self.bits],
+        }
 
     @classmethod
     def from_dict(cls, data: dict) -> "ItemsetEncoder":
-        enc = cls(data["mode"], data["signals"], data["sequence_quarters"], data["q_high"], data["q_low"],
-                  data["min_group_companies"])
+        enc = cls(
+            data["mode"],
+            data["signals"],
+            data["sequence_quarters"],
+            data["q_high"],
+            data["q_low"],
+            data["min_group_companies"],
+        )
         enc.thresholds, enc.group_sizes = data["thresholds"], data.get("group_sizes", {})
         return enc
 
@@ -225,4 +302,8 @@ def encoder_bits(encoder) -> list:
 
 
 def encoder_from_dict(data: dict):
-    return ItemsetEncoder.from_dict(data) if data.get("kind") == "itemset" else StateEncoder.from_dict(data)
+    return (
+        ItemsetEncoder.from_dict(data)
+        if data.get("kind") == "itemset"
+        else StateEncoder.from_dict(data)
+    )

@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "notebooks/00_setup.ipynb"
 
-PROBE = r'''
+PROBE = r"""
 import importlib
 import json
 from pathlib import Path
@@ -45,7 +45,7 @@ from financial_assistant.nlp.frame import Condition
 import financial_assistant.nlp.frame
 assert Path(financial_assistant.nlp.frame.__file__).resolve().is_relative_to(Path(current_src).resolve())
 assert Condition("net_income", ">=", 0).op == ">="
-'''
+"""
 
 
 @pytest.mark.parametrize("state", ["unimported", "cached", "mixed"])
@@ -63,9 +63,23 @@ def test_bootstrap_replaces_old_editable_source_and_all_cached_children(tmp_path
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(source, encoding="utf-8")
     completed = subprocess.run(
-        [sys.executable, "-I", "-S", "-c", PROBE, str(NOTEBOOK), str(package.parent), str(ROOT / "src"), state],
+        [
+            sys.executable,
+            "-I",
+            "-S",
+            "-c",
+            PROBE,
+            str(NOTEBOOK),
+            str(package.parent),
+            str(ROOT / "src"),
+            state,
+        ],
         cwd=ROOT if location == "root" else ROOT / "notebooks",
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=30,
     )
     assert completed.returncode == 0, completed.stdout + completed.stderr
     assert "Import mode: repo-source" in completed.stdout
@@ -79,8 +93,13 @@ def test_bootstrap_refuses_an_unrelated_working_directory():
     # temp directory so no parent can be mistaken for another valid project.
     with tempfile.TemporaryDirectory(prefix="fa-unrelated-") as unrelated:
         completed = subprocess.run(
-            [sys.executable, "-I", "-S", "-c", probe, json.dumps(source)], cwd=unrelated,
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20,
+            [sys.executable, "-I", "-S", "-c", probe, json.dumps(source)],
+            cwd=unrelated,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=20,
         )
     assert completed.returncode != 0
     assert "Không tìm thấy repo" in completed.stderr

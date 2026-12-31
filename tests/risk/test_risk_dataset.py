@@ -18,7 +18,12 @@ def config():
 def frame(synthetic):
     df = synthetic["df"].copy()
     df["financial_record_id"] = df.ticker + ":" + df.period
-    end = pd.to_datetime([f"{y}-{3 * q:02d}-01" for y, q in zip(df.year, df.quarter)]).to_period("M").to_timestamp(how="end").normalize()
+    end = (
+        pd.to_datetime([f"{y}-{3 * q:02d}-01" for y, q in zip(df.year, df.quarter)])
+        .to_period("M")
+        .to_timestamp(how="end")
+        .normalize()
+    )
     df["available_at"] = (end + pd.DateOffset(days=46)).tz_localize("Asia/Ho_Chi_Minh")
     # Make VNM loss-making with negative CFO in 2023Q2 so labels contain a positive.
     mask = (df.ticker == "VNM") & (df.period == "2023Q2")
@@ -31,7 +36,7 @@ def test_windows_labels_and_timing(frame, config):
     s = build_samples(frame, config)
     row = s.loc[(s.ticker == "VNM") & (s.window_end_period == "2023Q1")].iloc[0]
     assert row.target_period == "2023Q2" and row.y == 1.0
-    assert row.decision_at < row.target_period_end          # decided before target quarter ends
+    assert row.decision_at < row.target_period_end  # decided before target quarter ends
     assert row.decision_at < row.label_available_at
     assert row.lead_days_to_target_end > 0
     # lag 0 is quarter t, lag 3 is t-3
@@ -51,9 +56,11 @@ def test_time_splits_respect_cutoffs_and_embargo(frame, config):
     assert (train.label_available_at < F).all() and (train.decision_at < F).all()
     assert (val.label_available_at < S).all() and (val.decision_at >= F).all()
     assert (test.decision_at > S).all()
-    assert set(train.sample_id).isdisjoint(val.sample_id) and set(val.sample_id).isdisjoint(test.sample_id)
+    assert set(train.sample_id).isdisjoint(val.sample_id) and set(val.sample_id).isdisjoint(
+        test.sample_id
+    )
     embargo = s.loc[s.exclusion_reason.fillna("").str.contains("embargo")]
-    assert len(embargo) > 0                                  # windows whose label matures after a cutoff
+    assert len(embargo) > 0  # windows whose label matures after a cutoff
     inference = s.loc[s.split.eq("inference")]
     assert inference.y.isna().all() and (inference.window_end_period == "2025Q4").all()
 
@@ -61,7 +68,9 @@ def test_time_splits_respect_cutoffs_and_embargo(frame, config):
 def test_point_metrics_and_company_bootstrap():
     rng = np.random.default_rng(0)
     n = 400
-    frame = pd.DataFrame({"ticker": [f"T{i % 80}" for i in range(n)], "y": (rng.random(n) < 0.15).astype(int)})
+    frame = pd.DataFrame(
+        {"ticker": [f"T{i % 80}" for i in range(n)], "y": (rng.random(n) < 0.15).astype(int)}
+    )
     frame["good"] = frame.y * 0.6 + rng.random(n) * 0.5
     frame["noise"] = rng.random(n)
     pm = point_metrics(frame.y, frame.good, 0.5)

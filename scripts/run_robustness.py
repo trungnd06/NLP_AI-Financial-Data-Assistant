@@ -33,23 +33,39 @@ from financial_assistant.utils.paths import get_project_root, project_path
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--methods", nargs="*", choices=list(METHODS), default=["rule_based"])
-    parser.add_argument("--perturbations", nargs="*", choices=list(PERTURBATIONS), default=list(PERTURBATIONS))
+    parser.add_argument(
+        "--perturbations", nargs="*", choices=list(PERTURBATIONS), default=list(PERTURBATIONS)
+    )
     parser.add_argument("--splits", nargs="*", choices=["dev", "test"], default=["dev", "test"])
-    parser.add_argument("--sample", type=int, default=0, help="fixed seeded subsample per split (0 = all)")
-    parser.add_argument("--salt", default="v1", help="perturbation draw: v1 = frozen pre-fix draw; any other "
-                        "value gives fresh perturbations never seen while improving the parser")
+    parser.add_argument(
+        "--sample", type=int, default=0, help="fixed seeded subsample per split (0 = all)"
+    )
+    parser.add_argument(
+        "--salt",
+        default="v1",
+        help="perturbation draw: v1 = frozen pre-fix draw; any other "
+        "value gives fresh perturbations never seen while improving the parser",
+    )
     args = parser.parse_args()
     perturbations = ["original"] + [p for p in args.perturbations if p != "original"]
     root = get_project_root(Path(__file__))
     app, ev = load_configs(root)
     data = load_analytics(root, app["feature_version"])
-    frames = {"df": data["df"].drop(columns=["available_at", "period_end"], errors="ignore"), "dfy": data["dfy"]}
+    frames = {
+        "df": data["df"].drop(columns=["available_at", "period_end"], errors="ignore"),
+        "dfy": data["dfy"],
+    }
     questions, truths = load_benchmark(root, ev["benchmark_version"])
     catalog = Catalog.from_frames(data["df"], data["companies"])
-    dictionary = json.loads(project_path(root, f"data/features/{app['feature_version']}/data_dictionary.json")
-                            .read_text(encoding="utf-8"))["columns"]
+    dictionary = json.loads(
+        project_path(
+            root, f"data/features/{app['feature_version']}/data_dictionary.json"
+        ).read_text(encoding="utf-8")
+    )["columns"]
     llm = None
     if any(m != "rule_based" for m in args.methods):
         load_local_env(root)
@@ -59,8 +75,15 @@ def main():
             raise SystemExit("No LLM credentials for the requested methods.")
     rows = []
     with SandboxRunner(frames, timeout=app["nlp"]["sandbox_timeout_seconds"]) as runner:
-        t2p = TextToPandas(frames, catalog, runner, dictionary=dictionary, examples=questions["examples"], llm=llm,
-                           max_repairs=app["nlp"]["max_repairs"])
+        t2p = TextToPandas(
+            frames,
+            catalog,
+            runner,
+            dictionary=dictionary,
+            examples=questions["examples"],
+            llm=llm,
+            max_repairs=app["nlp"]["max_repairs"],
+        )
         for split in args.splits:
             qs = questions[split]
             if args.sample and args.sample < len(qs):
@@ -73,15 +96,22 @@ def main():
                         row = score_answer(q, truths[q["question_id"]], answer, ev)
                         row.update(method=method, perturbation=name, question=text, split=split)
                         rows.append(row)
-                        if method != "rule_based" and any(k in (answer.error or "") for k in FATAL_MARKERS):
-                            raise SystemExit(f"{method}: dừng – {answer.error} (chạy lại sau; đã lưu đệm)")
+                        if method != "rule_based" and any(
+                            k in (answer.error or "") for k in FATAL_MARKERS
+                        ):
+                            raise SystemExit(
+                                f"{method}: dừng – {answer.error} (chạy lại sau; đã lưu đệm)"
+                            )
                 print(f"  {split}/{method}: done")
     frame = pd.DataFrame(rows)
     frame["correct"] = frame.correct.astype(bool)
     out = project_path(root, f"evaluation/results/{ev['benchmark_version']}/nlp_robustness")
     out.mkdir(parents=True, exist_ok=True)
-    tag = "" if args.methods == ["rule_based"] and not args.sample else "_" + "_".join(args.methods) + (
-        f"_n{args.sample}" if args.sample else "")
+    tag = (
+        ""
+        if args.methods == ["rule_based"] and not args.sample
+        else "_" + "_".join(args.methods) + (f"_n{args.sample}" if args.sample else "")
+    )
     tag += "" if args.salt == "v1" else f"_salt-{args.salt}"
     frame.to_csv(out / f"results{tag}.csv", index=False, encoding="utf-8-sig")
     table = []
@@ -93,21 +123,46 @@ def main():
             k, n = int(part.correct.sum()), len(part)
             lo, hi = wilson(k, n)
             test = mcnemar_exact(base, part.set_index("qkey").correct)
-            block.append({"method": method, "perturbation": name, "n": n, "accuracy": k / n, "ci_low": lo,
-                          "ci_high": hi, "drop_vs_original": float(base.mean()) - k / n,
-                          "lost": test["only_a"], "gained": test["only_b"], "p_value": test["p_value"]})
+            block.append(
+                {
+                    "method": method,
+                    "perturbation": name,
+                    "n": n,
+                    "accuracy": k / n,
+                    "ci_low": lo,
+                    "ci_high": hi,
+                    "drop_vs_original": float(base.mean()) - k / n,
+                    "lost": test["only_a"],
+                    "gained": test["only_b"],
+                    "p_value": test["p_value"],
+                }
+            )
         for row, adj in zip(block, holm([b["p_value"] for b in block])):
             row["p_holm"] = adj
         table += block
     table = pd.DataFrame(table)
     table.round(6).to_csv(out / f"accuracy{tag}.csv", index=False, encoding="utf-8-sig")
     examples = {name: perturb(questions["dev"][0], name, args.salt) for name in perturbations}
-    (out / f"summary{tag}.json").write_text(json.dumps({
-        "created_at": utc_now(), "salt": args.salt, "methods": args.methods, "splits": args.splits, "sample": args.sample,
-        "perturbations": perturbations, "example": examples, "results": table.round(4).to_dict("records"),
-        "note": "Post-hoc robustness test; perturbations keep tickers, numbers and periods, so the gold answer "
-                "is unchanged. Seeded per (question, perturbation). McNemar exact vs original, Holm per method."},
-        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / f"summary{tag}.json").write_text(
+        json.dumps(
+            {
+                "created_at": utc_now(),
+                "salt": args.salt,
+                "methods": args.methods,
+                "splits": args.splits,
+                "sample": args.sample,
+                "perturbations": perturbations,
+                "example": examples,
+                "results": table.round(4).to_dict("records"),
+                "note": "Post-hoc robustness test; perturbations keep tickers, numbers and periods, so the gold answer "
+                "is unchanged. Seeded per (question, perturbation). McNemar exact vs original, Holm per method.",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     with pd.option_context("display.width", 200):
         print(table.round(3).to_string(index=False))
     print("saved to", out)

@@ -4,76 +4,206 @@
   const C = window.Charts;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const state = { meta: null, cache: {}, labels: {}, units: {}, chatBusy: false, conversationId: null, chatWelcome: "" };
+  const esc = (s) =>
+    String(s ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const state = {
+    meta: null,
+    cache: {},
+    labels: {},
+    units: {},
+    chatBusy: false,
+    conversationId: null,
+    chatWelcome: "",
+  };
 
   // ------------------------------------------------------------------ api
   async function api(path, opts = {}) {
     const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
     if (!res.ok) {
       let detail = res.statusText;
-      try { detail = (await res.json()).detail || detail; } catch (_) { /* ignore */ }
+      try {
+        detail = (await res.json()).detail || detail;
+      } catch (_) {
+        /* ignore */
+      }
       throw new Error(detail);
     }
     return res.status === 204 ? null : res.json();
   }
   async function cached(key, path) {
-    if (!state.cache[key]) state.cache[key] = api(path).catch((e) => { delete state.cache[key]; throw e; });
+    if (!state.cache[key])
+      state.cache[key] = api(path).catch((e) => {
+        delete state.cache[key];
+        throw e;
+      });
     return state.cache[key];
   }
   function toast(text) {
     const t = document.createElement("div");
-    t.className = "toast"; t.textContent = text;
+    t.className = "toast";
+    t.textContent = text;
     document.body.appendChild(t);
     setTimeout(() => t.remove(), 3200);
   }
 
   // ------------------------------------------------------------------ formatting
   const EXTRA_LABELS = {
-    ticker: "Mã", short_name: "Tên", company_name: "Tên doanh nghiệp", industry: "Ngành (ICB 2)", sector_l1: "Nhóm ngành",
-    subindustry: "Ngành ICB 4", floor: "Sàn", sample_role: "Nhóm mẫu", period: "Kỳ", year: "Năm", quarter: "Quý",
-    score: "Điểm rủi ro", alert: "Cảnh báo", window_end_period: "Dữ liệu đến", target_period: "Quý dự báo",
-    decision_at: "Ngày quyết định", y: "Nhãn thực tế", companies: "Số DN", count: "Số lần", value: "Giá trị",
-    industry_mean: "TB ngành", company_value: "Giá trị DN", quarters_reported: "Số quý", threshold: "Ngưỡng",
-    level: "Mức", n: "Số mẫu", positives: "Số dương", base_rate: "Tỷ lệ nền", pr_auc: "PR-AUC", roc_auc: "ROC-AUC",
-    precision: "Precision", recall: "Recall", f1: "F1", brier: "Brier", alerts: "Số cảnh báo", balance_status: "Cân đối",
-    streak: "Chuỗi quý", n_quarters: "Số quý", growth: "Tăng trưởng (%)", mean_score: "Điểm TB", method_id: "Mã PP", label: "Phương pháp",
-    loss_rate: "Tỷ lệ lỗ", tokens: "Chuỗi trạng thái 4 quý", split: "Tập", samples: "Số mẫu", positive_rate: "Tỷ lệ dương",
-    first_decision: "Quyết định đầu", last_decision: "Quyết định cuối", median_lead_days: "Số ngày báo trước (TV)",
-    column: "Cột", description: "Mô tả", unit: "Đơn vị", table: "Bảng", comparison: "So sánh", question: "Câu hỏi nghiên cứu",
-    annual_source: "Nguồn số liệu", net_income_quarter_sum: "Tổng LNST 4 quý", annual_report_type: "Loại BCTC năm", audited: "Đã kiểm toán",
-    target_period_label: "Quý đích", core_complete: "Đủ chỉ tiêu cốt lõi", company_quarters: "Số DN-quý", negative_cfo_rate: "Tỷ lệ CFO âm", revenue_sum: "Tổng doanh thu", median_margin: "Biên LN trung vị (%)", median_debt: "Nợ/TS trung vị (%)",
+    ticker: "Mã",
+    short_name: "Tên",
+    company_name: "Tên doanh nghiệp",
+    industry: "Ngành (ICB 2)",
+    sector_l1: "Nhóm ngành",
+    subindustry: "Ngành ICB 4",
+    floor: "Sàn",
+    sample_role: "Nhóm mẫu",
+    period: "Kỳ",
+    year: "Năm",
+    quarter: "Quý",
+    score: "Điểm rủi ro",
+    alert: "Cảnh báo",
+    window_end_period: "Dữ liệu đến",
+    target_period: "Quý dự báo",
+    decision_at: "Ngày quyết định",
+    y: "Nhãn thực tế",
+    companies: "Số DN",
+    count: "Số lần",
+    value: "Giá trị",
+    industry_mean: "TB ngành",
+    company_value: "Giá trị DN",
+    quarters_reported: "Số quý",
+    threshold: "Ngưỡng",
+    level: "Mức",
+    n: "Số mẫu",
+    positives: "Số dương",
+    base_rate: "Tỷ lệ nền",
+    pr_auc: "PR-AUC",
+    roc_auc: "ROC-AUC",
+    precision: "Precision",
+    recall: "Recall",
+    f1: "F1",
+    brier: "Brier",
+    alerts: "Số cảnh báo",
+    balance_status: "Cân đối",
+    streak: "Chuỗi quý",
+    n_quarters: "Số quý",
+    growth: "Tăng trưởng (%)",
+    mean_score: "Điểm TB",
+    method_id: "Mã PP",
+    label: "Phương pháp",
+    loss_rate: "Tỷ lệ lỗ",
+    tokens: "Chuỗi trạng thái 4 quý",
+    split: "Tập",
+    samples: "Số mẫu",
+    positive_rate: "Tỷ lệ dương",
+    first_decision: "Quyết định đầu",
+    last_decision: "Quyết định cuối",
+    median_lead_days: "Số ngày báo trước (TV)",
+    column: "Cột",
+    description: "Mô tả",
+    unit: "Đơn vị",
+    table: "Bảng",
+    comparison: "So sánh",
+    question: "Câu hỏi nghiên cứu",
+    annual_source: "Nguồn số liệu",
+    net_income_quarter_sum: "Tổng LNST 4 quý",
+    annual_report_type: "Loại BCTC năm",
+    audited: "Đã kiểm toán",
+    target_period_label: "Quý đích",
+    core_complete: "Đủ chỉ tiêu cốt lõi",
+    company_quarters: "Số DN-quý",
+    negative_cfo_rate: "Tỷ lệ CFO âm",
+    revenue_sum: "Tổng doanh thu",
+    median_margin: "Biên LN trung vị (%)",
+    median_debt: "Nợ/TS trung vị (%)",
   };
   const QTYPE = {
-    lookup_quarter: "Tra cứu theo quý", lookup_ratio: "Tra cứu tỷ số", lookup_year: "Tra cứu theo năm", lookup_latest: "Tra cứu kỳ mới nhất",
-    compare_two: "So sánh hai DN", rank_quarter: "Xếp hạng theo quý", rank_industry: "Xếp hạng trong ngành", filter_negative: "Lọc giá trị âm",
-    filter_threshold: "Lọc theo ngưỡng", count_condition: "Đếm theo điều kiện", trend: "Xu hướng", growth_yoy: "Tăng trưởng so cùng kỳ",
-    streak: "Chuỗi quý liên tiếp", industry_agg: "Tổng hợp ngành", best_period: "Kỳ cực trị", vs_industry: "So với trung bình ngành",
-    company_count: "Đếm doanh nghiệp", clarify: "Cần làm rõ", no_data: "Không có dữ liệu", out_of_scope: "Ngoài phạm vi",
+    lookup_quarter: "Tra cứu theo quý",
+    lookup_ratio: "Tra cứu tỷ số",
+    lookup_year: "Tra cứu theo năm",
+    lookup_latest: "Tra cứu kỳ mới nhất",
+    compare_two: "So sánh hai DN",
+    rank_quarter: "Xếp hạng theo quý",
+    rank_industry: "Xếp hạng trong ngành",
+    filter_negative: "Lọc giá trị âm",
+    filter_threshold: "Lọc theo ngưỡng",
+    count_condition: "Đếm theo điều kiện",
+    trend: "Xu hướng",
+    growth_yoy: "Tăng trưởng so cùng kỳ",
+    streak: "Chuỗi quý liên tiếp",
+    industry_agg: "Tổng hợp ngành",
+    best_period: "Kỳ cực trị",
+    vs_industry: "So với trung bình ngành",
+    company_count: "Đếm doanh nghiệp",
+    clarify: "Cần làm rõ",
+    no_data: "Không có dữ liệu",
+    out_of_scope: "Ngoài phạm vi",
   };
-  const SOURCE = { audited_annual: "BCTC năm kiểm toán", annual_statement: "BCTC năm", quarterly_sum: "Cộng 4 quý", mixed: "Kết hợp", missing: "Thiếu" };
-  const ROLE = { pilot: "Mẫu thử", risk_candidate: "Ứng viên rủi ro", matched_control: "Đối chứng cùng ngành", market_control: "Tổng thể thị trường" };
+  const SOURCE = {
+    audited_annual: "BCTC năm kiểm toán",
+    annual_statement: "BCTC năm",
+    quarterly_sum: "Cộng 4 quý",
+    mixed: "Kết hợp",
+    missing: "Thiếu",
+  };
+  const ROLE = {
+    pilot: "Mẫu thử",
+    risk_candidate: "Ứng viên rủi ro",
+    matched_control: "Đối chứng cùng ngành",
+    market_control: "Tổng thể thị trường",
+  };
   const label = (c) => state.labels[c] || EXTRA_LABELS[c] || c;
   const llmName = (m) => (m.llm_provider === "gemini" ? "Gemini" : "LLM");
   const unitOf = (c) => state.units[c] || "";
-  const nfmt = (v, d) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : new Intl.NumberFormat("vi-VN", { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+  const nfmt = (v, d) =>
+    v === null || v === undefined || Number.isNaN(v)
+      ? "–"
+      : new Intl.NumberFormat("vi-VN", {
+          maximumFractionDigits: d,
+          minimumFractionDigits: d,
+        }).format(v);
   function fmtCell(col, v) {
     if (v === null || v === undefined) return `<span class="subtle">–</span>`;
     if (typeof v === "boolean") return v ? "Có" : "Không";
     if (col === "sample_role") return ROLE[v] || v;
-    if (col === "annual_source") return `<span class="chip${v === "audited_annual" ? " good" : ""}">${esc(SOURCE[v] || v)}</span>`;
+    if (col === "annual_source")
+      return `<span class="chip${v === "audited_annual" ? " good" : ""}">${esc(SOURCE[v] || v)}</span>`;
     if (col === "score" || col === "threshold" || col === "mean_score") return nfmt(v, 3);
     if (typeof v === "number") {
       const u = unitOf(col);
       if (u === "%") return `<span class="${v < 0 ? "neg" : ""}">${nfmt(v, 2)}</span>`;
       if (u === "lần") return nfmt(v, 2);
-      if (["year", "quarter", "companies", "count", "n", "positives", "alerts", "quarters_reported", "streak", "n_quarters", "samples", "median_lead_days", "company_quarters", "windows", "count_risk", "companies_risk"].includes(col)) return String(v);
+      if (
+        [
+          "year",
+          "quarter",
+          "companies",
+          "count",
+          "n",
+          "positives",
+          "alerts",
+          "quarters_reported",
+          "streak",
+          "n_quarters",
+          "samples",
+          "median_lead_days",
+          "company_quarters",
+          "windows",
+          "count_risk",
+          "companies_risk",
+        ].includes(col)
+      )
+        return String(v);
       const a = Math.abs(v);
       return `<span class="${v < 0 ? "neg" : ""}">${nfmt(v, a >= 100 ? 1 : 2)}</span>`;
     }
     return esc(v);
   }
-  const isNum = (rows, i) => rows.some((r) => typeof r[i] === "number") && rows.every((r) => r[i] === null || typeof r[i] === "number" || typeof r[i] === "boolean");
+  const isNum = (rows, i) =>
+    rows.some((r) => typeof r[i] === "number") &&
+    rows.every((r) => r[i] === null || typeof r[i] === "number" || typeof r[i] === "boolean");
   function headLabel(col) {
     const u = unitOf(col);
     return esc(label(col)) + (u && u !== "lần" ? ` <span class="subtle">(${esc(u)})</span>` : "");
@@ -86,27 +216,44 @@
     const rows = env.rows;
     if (!rows.length) return `<div class="empty">Không có dòng nào.</div>`;
     const numeric = cols.map((_, i) => isNum(rows, i));
-    const orderHead = opts.companyOrder ? `<th title="Thứ tự doanh nghiệp trong bảng gốc dùng để hỏi tiếp">Thứ tự DN</th>` : "";
-    const head = orderHead + cols.map((c, i) => `<th class="sortable ${numeric[i] ? "num" : ""}" data-i="${i}">${headLabel(c)}</th>`).join("");
-    const body = rows.map((r, ri) => {
-      const tk = cols.indexOf("ticker");
-      const attrs = opts.link && tk >= 0 ? ` class="clickable" data-ticker="${esc(r[tk])}"` : "";
-      return `<tr${attrs}>${opts.companyOrder ? `<td>${esc(opts.companyOrder.get(r[tk]) ?? "–")}</td>` : ""}${r.map((v, i) => `<td class="${numeric[i] ? "num" : ""} ${cols[i] === "ticker" ? "tk" : ""}">${opts.cell ? opts.cell(cols[i], v, r, cols) ?? fmtCell(cols[i], v) : fmtCell(cols[i], v)}</td>`).join("")}</tr>`;
-    }).join("");
-    const more = env.truncated ? `<div class="small muted" style="padding:8px 12px">Đã cắt bớt, chỉ hiển thị ${rows.length} dòng đầu.</div>` : "";
+    const orderHead = opts.companyOrder
+      ? `<th title="Thứ tự doanh nghiệp trong bảng gốc dùng để hỏi tiếp">Thứ tự DN</th>`
+      : "";
+    const head =
+      orderHead +
+      cols
+        .map(
+          (c, i) =>
+            `<th class="sortable ${numeric[i] ? "num" : ""}" data-i="${i}">${headLabel(c)}</th>`,
+        )
+        .join("");
+    const body = rows
+      .map((r, ri) => {
+        const tk = cols.indexOf("ticker");
+        const attrs = opts.link && tk >= 0 ? ` class="clickable" data-ticker="${esc(r[tk])}"` : "";
+        return `<tr${attrs}>${opts.companyOrder ? `<td>${esc(opts.companyOrder.get(r[tk]) ?? "–")}</td>` : ""}${r.map((v, i) => `<td class="${numeric[i] ? "num" : ""} ${cols[i] === "ticker" ? "tk" : ""}">${opts.cell ? (opts.cell(cols[i], v, r, cols) ?? fmtCell(cols[i], v)) : fmtCell(cols[i], v)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+    const more = env.truncated
+      ? `<div class="small muted" style="padding:8px 12px">Đã cắt bớt, chỉ hiển thị ${rows.length} dòng đầu.</div>`
+      : "";
     return `<table class="data"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>${more}`;
   }
   function wireTable(container, env, opts = {}) {
     container.innerHTML = tableHTML(env, opts);
-    let sortI = null, dir = 1;
+    let sortI = null,
+      dir = 1;
     container.addEventListener("click", (e) => {
       const th = e.target.closest("th.sortable");
       if (th) {
         const i = +th.dataset.i;
-        dir = sortI === i ? -dir : (isNum(env.rows, i) ? -1 : 1); sortI = i;
+        dir = sortI === i ? -dir : isNum(env.rows, i) ? -1 : 1;
+        sortI = i;
         const rows = [...env.rows].sort((a, b) => {
-          const x = a[i], y = b[i];
-          if (x === null) return 1; if (y === null) return -1;
+          const x = a[i],
+            y = b[i];
+          if (x === null) return 1;
+          if (y === null) return -1;
           return (x > y ? 1 : x < y ? -1 : 0) * dir;
         });
         container.innerHTML = tableHTML({ ...env, rows }, opts);
@@ -120,23 +267,34 @@
     const item = window.RiskRadar.level(score, thr);
     return [item.label.toLocaleLowerCase("vi-VN"), item.tone];
   }
-  const badge = (text, tone) => `<span class="badge ${tone}"><span class="dot"></span>${esc(text)}</span>`;
+  const badge = (text, tone) =>
+    `<span class="badge ${tone}"><span class="dot"></span>${esc(text)}</span>`;
   const loading = () => `<div class="loading"><div class="spinner"></div></div>`;
-  const errorBox = (e) => `<div class="card"><div class="empty">Không tải được dữ liệu: ${esc(e.message || e)}</div></div>`;
+  const errorBox = (e) =>
+    `<div class="card"><div class="empty">Không tải được dữ liệu: ${esc(e.message || e)}</div></div>`;
   function tile(lbl, value, sub = "", extra = "") {
     return `<div class="card tile"><div class="label">${lbl}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}${extra}</div>`;
   }
-  const envToObjects = (env) => env && env.kind === "table" ? env.rows.map((r) => Object.fromEntries(env.columns.map((c, i) => [c, r[i]]))) : [];
+  const envToObjects = (env) =>
+    env && env.kind === "table"
+      ? env.rows.map((r) => Object.fromEntries(env.columns.map((c, i) => [c, r[i]])))
+      : [];
   function highlightPy(code) {
-    const kw = /\b(def|return|if|else|elif|for|in|and|or|not|lambda|None|True|False|import|from|as|is)\b/g;
-    return esc(code).split("\n").map((line) => {
-      const hash = line.indexOf("#");
-      let body = hash >= 0 ? line.slice(0, hash) : line, comment = hash >= 0 ? line.slice(hash) : "";
-      body = body.replace(/(&#39;[^&]*?&#39;|&quot;.*?&quot;)/g, '<span class="st">$1</span>')
-        .replace(kw, '<span class="kw">$1</span>')
-        .replace(/\b(df|dfy|pd|np|result)\b/g, '<span class="nb">$1</span>');
-      return body + (comment ? `<span class="cm">${comment}</span>` : "");
-    }).join("\n");
+    const kw =
+      /\b(def|return|if|else|elif|for|in|and|or|not|lambda|None|True|False|import|from|as|is)\b/g;
+    return esc(code)
+      .split("\n")
+      .map((line) => {
+        const hash = line.indexOf("#");
+        let body = hash >= 0 ? line.slice(0, hash) : line,
+          comment = hash >= 0 ? line.slice(hash) : "";
+        body = body
+          .replace(/(&#39;[^&]*?&#39;|&quot;.*?&quot;)/g, '<span class="st">$1</span>')
+          .replace(kw, '<span class="kw">$1</span>')
+          .replace(/\b(df|dfy|pd|np|result)\b/g, '<span class="nb">$1</span>');
+        return body + (comment ? `<span class="cm">${comment}</span>` : "");
+      })
+      .join("\n");
   }
 
   // ------------------------------------------------------------------ router
@@ -151,7 +309,10 @@
     method: { title: "Phương pháp & dữ liệu", crumb: "Quy trình, giao thức, giới hạn" },
   };
   const rendered = {};
-  function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
+  function go(hash) {
+    if (location.hash !== hash) location.hash = hash;
+    else route();
+  }
   function route() {
     const [path, query] = (location.hash || "#/overview").slice(2).split("?");
     const parts = path.split("/");
@@ -159,16 +320,38 @@
     let page = parts[0] || "overview";
     if (!PAGES[page]) page = "overview";
     $$(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${page}`));
-    $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page || (page === "company" && b.dataset.page === "companies")));
+    $$("#nav button").forEach((b) =>
+      b.classList.toggle(
+        "active",
+        b.dataset.page === page || (page === "company" && b.dataset.page === "companies"),
+      ),
+    );
     $("#page-title").textContent = PAGES[page].title;
     $("#crumb").textContent = PAGES[page].crumb;
     window.scrollTo(0, 0);
-    const renderers = { overview: renderOverview, assistant: renderAssistant, companies: renderCompanies, risk: renderRisk, patterns: renderPatterns, evaluation: renderEvaluation, method: renderMethod };
-    if (page === "company") { renderCompany(decodeURIComponent(parts[1] || "")); return; }
-    if (!rendered[page]) { rendered[page] = true; renderers[page](); }
+    const renderers = {
+      overview: renderOverview,
+      assistant: renderAssistant,
+      companies: renderCompanies,
+      risk: renderRisk,
+      patterns: renderPatterns,
+      evaluation: renderEvaluation,
+      method: renderMethod,
+    };
+    if (page === "company") {
+      renderCompany(decodeURIComponent(parts[1] || ""));
+      return;
+    }
+    if (!rendered[page]) {
+      rendered[page] = true;
+      renderers[page]();
+    }
     if (page === "assistant") {
       setTimeout(() => $("#chat-text").focus(), 50);
-      if (pendingQ) { history.replaceState(null, "", "#/assistant"); ask(pendingQ); }
+      if (pendingQ) {
+        history.replaceState(null, "", "#/assistant");
+        ask(pendingQ);
+      }
     }
   }
 
@@ -182,8 +365,20 @@
       const roles = o.roles || {};
       const totalRoles = Object.values(roles).reduce((a, b) => a + b, 0);
       const roleOrder = ["pilot", "risk_candidate", "matched_control", "market_control"];
-      const seg = roleOrder.filter((r) => roles[r]).map((r, i) => `<div style="flex:${roles[r]};background:var(--series-${i + 1})" title="${ROLE[r]}: ${roles[r]}">${roles[r] / totalRoles > 0.07 ? Math.round((roles[r] / totalRoles) * 100) + "%" : ""}</div>`).join("");
-      const segLegend = roleOrder.filter((r) => roles[r]).map((r, i) => `<span><i class="sq" style="background:var(--series-${i + 1})"></i>${ROLE[r]} · ${roles[r]}</span>`).join("");
+      const seg = roleOrder
+        .filter((r) => roles[r])
+        .map(
+          (r, i) =>
+            `<div style="flex:${roles[r]};background:var(--series-${i + 1})" title="${ROLE[r]}: ${roles[r]}">${roles[r] / totalRoles > 0.07 ? Math.round((roles[r] / totalRoles) * 100) + "%" : ""}</div>`,
+        )
+        .join("");
+      const segLegend = roleOrder
+        .filter((r) => roles[r])
+        .map(
+          (r, i) =>
+            `<span><i class="sq" style="background:var(--series-${i + 1})"></i>${ROLE[r]} · ${roles[r]}</span>`,
+        )
+        .join("");
       root.innerHTML = `
         <div class="hero">
           <h2>Hỏi đáp dữ liệu tài chính & cảnh báo sớm rủi ro cho ${o.companies} doanh nghiệp niêm yết</h2>
@@ -223,43 +418,81 @@
         </div>`;
       const bp = envToObjects(o.by_period);
       C.line($("#ov-rates"), {
-        labels: bp.map((r) => r.period), unit: "%", digits: 1,
+        labels: bp.map((r) => r.period),
+        unit: "%",
+        digits: 1,
         series: [
           { name: "LNST âm", values: bp.map((r) => r.loss_rate * 100) },
           { name: "CFO âm", values: bp.map((r) => r.neg_cfo_rate * 100) },
           { name: "LNST âm & CFO âm", values: bp.map((r) => r.adverse_rate * 100) },
-        ], height: 290,
+        ],
+        height: 290,
       });
-      C.bars($("#ov-count"), { labels: bp.map((r) => r.period.replace(/^20/, "")), tipLabels: bp.map((r) => r.period), series: [{ name: "Số DN", values: bp.map((r) => r.companies) }], height: 150, values: false, digits: 0 });
+      C.bars($("#ov-count"), {
+        labels: bp.map((r) => r.period.replace(/^20/, "")),
+        tipLabels: bp.map((r) => r.period),
+        series: [{ name: "Số DN", values: bp.map((r) => r.companies) }],
+        height: 150,
+        values: false,
+        digits: 0,
+      });
       const ind = o.by_industry;
       const maxRev = Math.max(...ind.rows.map((r) => r[ind.columns.indexOf("revenue")] || 0));
       wireTable($("#ov-ind"), ind, {
         cell: (col, v) => {
-          if (col === "revenue") return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.max(0, (v / maxRev) * 100)}%"></div></div><span class="v">${nfmt(v, 0)}</span></div>`;
+          if (col === "revenue")
+            return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.max(0, (v / maxRev) * 100)}%"></div></div><span class="v">${nfmt(v, 0)}</span></div>`;
           if (col === "loss_rate") return nfmt(v * 100, 1) + "%";
           if (col === "median_margin" || col === "median_debt") return nfmt(v, 1);
           return undefined;
         },
       });
-    } catch (e) { root.innerHTML = errorBox(e); }
+    } catch (e) {
+      root.innerHTML = errorBox(e);
+    }
   }
 
   // ------------------------------------------------------------------ assistant
   function renderAssistant() {
     const meta = state.meta;
     const sel = $("#chat-method");
-    sel.innerHTML = meta.methods.map((m) => `<option value="${m.id}" ${m.id === meta.default_method ? "selected" : ""} ${m.needs_llm && !meta.llm_available && ! ["hybrid", "gemini"].includes(m.id) ? "disabled" : ""}>${esc(m.label)}</option>`).join("");
-    $("#suggest-panel").innerHTML = `<div class="card-head"><div><h3>Câu hỏi gợi ý</h3><p>Nhấn để hỏi ngay</p></div></div>` + meta.suggestions.map((g) => `
-      <div class="suggest-group"><h4>${esc(g.group)}</h4>${g.items.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`).join("");
+    sel.innerHTML = meta.methods
+      .map(
+        (m) =>
+          `<option value="${m.id}" ${m.id === meta.default_method ? "selected" : ""} ${m.needs_llm && !meta.llm_available && !["hybrid", "gemini"].includes(m.id) ? "disabled" : ""}>${esc(m.label)}</option>`,
+      )
+      .join("");
+    $("#suggest-panel").innerHTML =
+      `<div class="card-head"><div><h3>Câu hỏi gợi ý</h3><p>Nhấn để hỏi ngay</p></div></div>` +
+      meta.suggestions
+        .map(
+          (g) => `
+      <div class="suggest-group"><h4>${esc(g.group)}</h4>${g.items.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`,
+        )
+        .join("");
     const picks = meta.suggestions.map((g) => [g.group, g.items[0]]);
-    $("#welcome-cards").innerHTML = picks.slice(0, 4).map(([g, q]) => `<button data-q="${esc(q)}"><b>${esc(g)}</b>${esc(q)}</button>`).join("");
+    $("#welcome-cards").innerHTML = picks
+      .slice(0, 4)
+      .map(([g, q]) => `<button data-q="${esc(q)}"><b>${esc(g)}</b>${esc(q)}</button>`)
+      .join("");
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-q]");
-      if (b) { go("#/assistant"); ask(b.dataset.q); }
+      if (b) {
+        go("#/assistant");
+        ask(b.dataset.q);
+      }
     });
     const ta = $("#chat-text");
-    ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; });
-    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(ta.value); } });
+    ta.addEventListener("input", () => {
+      ta.style.height = "auto";
+      ta.style.height = Math.min(ta.scrollHeight, 140) + "px";
+    });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        ask(ta.value);
+      }
+    });
     $("#chat-send").addEventListener("click", () => ask(ta.value));
     state.chatWelcome = $("#chat-scroll").innerHTML;
     $("#chat-reset").addEventListener("click", resetChat);
@@ -272,64 +505,115 @@
     $("#chat-scroll").innerHTML = state.chatWelcome;
     $("#chat-text").value = "";
     $("#chat-text").focus();
-    if (previous) api(`/api/conversations/${encodeURIComponent(previous)}`, { method: "DELETE" }).catch(() => {});
+    if (previous)
+      api(`/api/conversations/${encodeURIComponent(previous)}`, { method: "DELETE" }).catch(
+        () => {},
+      );
   }
 
   async function ask(question) {
     question = (question || "").trim();
     if (!question || state.chatBusy) return;
-    if (!rendered.assistant) { rendered.assistant = true; renderAssistant(); }
+    if (!rendered.assistant) {
+      rendered.assistant = true;
+      renderAssistant();
+    }
     state.chatBusy = true;
     $("#chat-send").disabled = true;
     $("#chat-reset").disabled = true;
     const scroll = $("#chat-scroll");
     $("#welcome")?.remove();
-    scroll.insertAdjacentHTML("beforeend", `<div class="msg user"><div class="bubble">${esc(question)}</div></div>`);
+    scroll.insertAdjacentHTML(
+      "beforeend",
+      `<div class="msg user"><div class="bubble">${esc(question)}</div></div>`,
+    );
     const holder = document.createElement("div");
     holder.className = "msg bot";
     holder.innerHTML = `<div class="avatar">FA</div><div class="body"><div class="answer"><div class="typing"><i></i><i></i><i></i></div></div></div>`;
     scroll.appendChild(holder);
     scroll.scrollTop = scroll.scrollHeight;
-    $("#chat-text").value = ""; $("#chat-text").style.height = "auto";
+    $("#chat-text").value = "";
+    $("#chat-text").style.height = "auto";
     try {
-      const res = await api("/api/ask", { method: "POST", body: JSON.stringify({ question, method: $("#chat-method").value, conversation_id: state.conversationId }) });
+      const res = await api("/api/ask", {
+        method: "POST",
+        body: JSON.stringify({
+          question,
+          method: $("#chat-method").value,
+          conversation_id: state.conversationId,
+        }),
+      });
       state.conversationId = res.conversation?.id || null;
       renderAnswer($(".answer", holder), res);
     } catch (e) {
-      $(".answer", holder).innerHTML = `<div class="message err">Lỗi máy chủ: ${esc(e.message)}</div>`;
+      $(".answer", holder).innerHTML =
+        `<div class="message err">Lỗi máy chủ: ${esc(e.message)}</div>`;
     } finally {
       state.chatBusy = false;
       $("#chat-send").disabled = false;
       $("#chat-reset").disabled = false;
-      const pane = $("#chat-scroll");          // scroll the chat pane only, never the page around it
+      const pane = $("#chat-scroll"); // scroll the chat pane only, never the page around it
       pane.scrollTo({ top: holder.offsetTop - pane.offsetTop - 12, behavior: "smooth" });
     }
   }
 
-  const ACTION_TEXT = { explain: ["Giải thích", "good"], execute: ["Đã thực thi", "good"], clarify: ["Cần làm rõ", "watch"], no_data: ["Không có dữ liệu", "neutral"], out_of_scope: ["Ngoài phạm vi", "neutral"], error: ["Lỗi thực thi", "critical"], not_configured: ["Chưa cấu hình", "watch"] };
-  const INTENT_TEXT = { explain_metric: "kiến thức tài chính", lookup: "tra cứu", compare: "so sánh", rank: "xếp hạng", filter: "lọc", count: "đếm", trend: "xu hướng", growth: "tăng trưởng", streak: "chuỗi quý", industry_agg: "tổng hợp ngành", vs_industry: "so với ngành", best_period: "kỳ cực trị", compare_periods: "so sánh kỳ", company_count: "đếm DN", risk: "cảnh báo rủi ro", risk_explain: "giải thích rủi ro" };
+  const ACTION_TEXT = {
+    explain: ["Giải thích", "good"],
+    execute: ["Đã thực thi", "good"],
+    clarify: ["Cần làm rõ", "watch"],
+    no_data: ["Không có dữ liệu", "neutral"],
+    out_of_scope: ["Ngoài phạm vi", "neutral"],
+    error: ["Lỗi thực thi", "critical"],
+    not_configured: ["Chưa cấu hình", "watch"],
+  };
+  const INTENT_TEXT = {
+    explain_metric: "kiến thức tài chính",
+    lookup: "tra cứu",
+    compare: "so sánh",
+    rank: "xếp hạng",
+    filter: "lọc",
+    count: "đếm",
+    trend: "xu hướng",
+    growth: "tăng trưởng",
+    streak: "chuỗi quý",
+    industry_agg: "tổng hợp ngành",
+    vs_industry: "so với ngành",
+    best_period: "kỳ cực trị",
+    compare_periods: "so sánh kỳ",
+    company_count: "đếm DN",
+    risk: "cảnh báo rủi ro",
+    risk_explain: "giải thích rủi ro",
+  };
 
   function renderAnswer(box, r) {
     const [atext, atone] = ACTION_TEXT[r.action] || [r.action, "neutral"];
     const f = r.frame || {};
     const chips = [
       badge(atext, atone),
-      f.intent && INTENT_TEXT[f.intent] ? `<span class="chip">Ý định: ${esc(INTENT_TEXT[f.intent])}</span>` : "",
+      f.intent && INTENT_TEXT[f.intent]
+        ? `<span class="chip">Ý định: ${esc(INTENT_TEXT[f.intent])}</span>`
+        : "",
       (f.tickers || []).length ? `<span class="chip">Mã: ${esc(f.tickers.join(", "))}</span>` : "",
-      (f.metrics || []).length ? `<span class="chip">Chỉ tiêu: ${esc(f.metrics.map(label).join(", "))}</span>` : "",
+      (f.metrics || []).length
+        ? `<span class="chip">Chỉ tiêu: ${esc(f.metrics.map(label).join(", "))}</span>`
+        : "",
       f.period && f.period.label ? `<span class="chip">Kỳ: ${esc(f.period.label)}</span>` : "",
       f.industry ? `<span class="chip">Ngành: ${esc(f.industry[1])}</span>` : "",
     ].join("");
     let html = `<div class="understood">${chips}</div>`;
-    if (r.conversation?.used_context) html += `<div class="message">Đã hiểu theo hội thoại: ${esc(r.conversation.resolved_question)}</div>`;
+    if (r.conversation?.used_context)
+      html += `<div class="message">Đã hiểu theo hội thoại: ${esc(r.conversation.resolved_question)}</div>`;
     if (r.conversation?.result_scope) {
       const scope = r.conversation.result_scope;
       html += `<div class="message">Đang xét ${esc(scope.count)} doanh nghiệp từ kết quả lượt ${esc(scope.source_turn)}: ${esc(scope.tickers.join(", "))}${scope.period ? ` · ${esc(scope.period)}` : ""}. Thứ tự tham chiếu theo bảng gốc do máy chủ trả về.</div>`;
     }
-    if (r.conversation?.reset) html += `<div class="message">Phiên trước đã kết thúc. Câu hỏi này bắt đầu một phiên mới.</div>`;
-    if (r.understood) html += `<div class="small muted" style="margin-bottom:6px">Hiểu là: ${esc(r.understood)}</div>`;
+    if (r.conversation?.reset)
+      html += `<div class="message">Phiên trước đã kết thúc. Câu hỏi này bắt đầu một phiên mới.</div>`;
+    if (r.understood)
+      html += `<div class="small muted" style="margin-bottom:6px">Hiểu là: ${esc(r.understood)}</div>`;
     if (r.explanation) html += `<div class="explanation">${esc(r.explanation)}</div>`;
-    if (r.message) html += `<div class="message ${r.action === "error" ? "err" : ""}">${esc(r.message)}</div>`;
+    if (r.message)
+      html += `<div class="message ${r.action === "error" ? "err" : ""}">${esc(r.message)}</div>`;
     if (r.cards && r.cards.length) html += r.cards.map(riskMini).join("");
     const tabs = [];
     if (r.result) tabs.push(["result", "Kết quả"]);
@@ -340,19 +624,24 @@
     const first = r.chart && r.result && r.result.kind === "table" ? "chart" : tabs[0][0];
     html += `<div class="tabs">${tabs.map(([k, t]) => `<button data-tab="${k}" class="${k === first ? "active" : ""}">${t}</button>`).join("")}</div>`;
     if (r.result) {
-      const body = r.result.kind === "scalar"
-        ? `<div class="scalar">${fmtScalar(r.result.value, f)}</div>`
-        : `<div class="table-wrap"></div>`;
+      const body =
+        r.result.kind === "scalar"
+          ? `<div class="scalar">${fmtScalar(r.result.value, f)}</div>`
+          : `<div class="table-wrap"></div>`;
       html += `<div class="pane ${first === "result" ? "active" : ""}" data-pane="result">${body}</div>`;
     }
-    if (tabs.some((t) => t[0] === "chart")) html += `<div class="pane ${first === "chart" ? "active" : ""}" data-pane="chart"><div class="answer-chart"></div></div>`;
-    if (r.code) html += `<div class="pane" data-pane="code"><pre class="code">${highlightPy(r.code)}</pre><div class="small muted" style="margin-top:6px">Mã được kiểm tra bằng AST allow-list và chạy trong tiến trình sandbox (không mạng, không file, giới hạn thời gian).</div></div>`;
+    if (tabs.some((t) => t[0] === "chart"))
+      html += `<div class="pane ${first === "chart" ? "active" : ""}" data-pane="chart"><div class="answer-chart"></div></div>`;
+    if (r.code)
+      html += `<div class="pane" data-pane="code"><pre class="code">${highlightPy(r.code)}</pre><div class="small muted" style="margin-top:6px">Mã được kiểm tra bằng AST allow-list và chạy trong tiến trình sandbox (không mạng, không file, giới hạn thời gian).</div></div>`;
     html += `<div class="pane" data-pane="frame"><dl class="kv">${frameRows(f, r)}</dl></div>`;
-    if (r.provenance) html += `<div class="pane" data-pane="source">${provenanceHTML(r.provenance)}</div>`;
-    if ((r.assumptions || []).length) html += `<div class="assumptions"><b>Giả định đã áp dụng</b><ul>${r.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`;
+    if (r.provenance)
+      html += `<div class="pane" data-pane="source">${provenanceHTML(r.provenance)}</div>`;
+    if ((r.assumptions || []).length)
+      html += `<div class="assumptions"><b>Giả định đã áp dụng</b><ul>${r.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`;
     html += `<div class="meta">
       <span class="chip">${esc(methodLabel(r.method))}</span>
-      ${r.source ? `<span class="chip">Nguồn trả lời: ${esc(({ rule: "luật", rules: "luật", knowledge: "từ điển chỉ số", llm: "Gemini", conversation: "hội thoại" })[r.source] || r.source)}</span>` : ""}
+      ${r.source ? `<span class="chip">Nguồn trả lời: ${esc({ rule: "luật", rules: "luật", knowledge: "từ điển chỉ số", llm: "Gemini", conversation: "hội thoại" }[r.source] || r.source)}</span>` : ""}
       ${r.gemini_routed && r.source !== "llm" ? `<span class="chip">Đã gửi Gemini · kết quả từ dữ liệu dự án</span>` : ""}
       ${r.attempts > 1 ? `<span class="chip">${r.attempts} lần thử</span>` : ""}
       ${r.llm_tokens ? `<span class="chip">${nfmt(r.llm_tokens, 0)} token</span>` : ""}
@@ -360,40 +649,70 @@
     box.innerHTML = html;
     if (r.result && r.result.kind === "table") {
       const tickerIndex = r.result.columns.indexOf("ticker");
-      const ordered = r.conversation?.result_available && tickerIndex >= 0
-        ? new Map([...new Set(r.result.rows.map((row) => row[tickerIndex]))].map((ticker, i) => [ticker, i + 1])) : null;
+      const ordered =
+        r.conversation?.result_available && tickerIndex >= 0
+          ? new Map(
+              [...new Set(r.result.rows.map((row) => row[tickerIndex]))].map((ticker, i) => [
+                ticker,
+                i + 1,
+              ]),
+            )
+          : null;
       wireTable($(".table-wrap", box), r.result, { link: true, companyOrder: ordered });
     }
-    $$(".tabs button", box).forEach((b) => b.addEventListener("click", () => {
-      $$(".tabs button", box).forEach((x) => x.classList.toggle("active", x === b));
-      $$(".pane", box).forEach((p) => p.classList.toggle("active", p.dataset.pane === b.dataset.tab));
-      if (b.dataset.tab === "chart") drawAnswerChart($(".answer-chart", box), r);
-    }));
+    $$(".tabs button", box).forEach((b) =>
+      b.addEventListener("click", () => {
+        $$(".tabs button", box).forEach((x) => x.classList.toggle("active", x === b));
+        $$(".pane", box).forEach((p) =>
+          p.classList.toggle("active", p.dataset.pane === b.dataset.tab),
+        );
+        if (b.dataset.tab === "chart") drawAnswerChart($(".answer-chart", box), r);
+      }),
+    );
     if (first === "chart") requestAnimationFrame(() => drawAnswerChart($(".answer-chart", box), r));
   }
-  const methodLabel = (m) => (state.meta.methods.find((x) => x.id === m) || { label: m === "risk_model" ? "Mô hình cảnh báo đã huấn luyện" : m }).label;
+  const methodLabel = (m) =>
+    (
+      state.meta.methods.find((x) => x.id === m) || {
+        label: m === "risk_model" ? "Mô hình cảnh báo đã huấn luyện" : m,
+      }
+    ).label;
   function fmtScalar(v, f) {
     if (v === null) return "Không có số liệu";
     if (typeof v !== "number") return esc(v);
     const m = (f.metrics || [])[0];
-    if (f.intent === "count" || f.intent === "company_count") return `${nfmt(v, 0)} <span class="subtle" style="font-size:16px">doanh nghiệp</span>`;
+    if (f.intent === "count" || f.intent === "company_count")
+      return `${nfmt(v, 0)} <span class="subtle" style="font-size:16px">doanh nghiệp</span>`;
     if (f.intent === "growth") return `${v >= 0 ? "+" : ""}${nfmt(v, 2)}%`;
     const u = m ? unitOf(m) : "";
     return `${nfmt(v, u === "%" || u === "lần" ? 2 : 1)} <span class="subtle" style="font-size:16px">${esc(u)}</span>`;
   }
   function conditionText(c) {
     if (!c) return null;
-    if (c.children) return `(${c.children.map(conditionText).join(c.operator === "and" ? " VÀ " : " HOẶC ")})`;
+    if (c.children)
+      return `(${c.children.map(conditionText).join(c.operator === "and" ? " VÀ " : " HOẶC ")})`;
     return `${label(c.metric)} ${c.op} ${c.other ? label(c.other) : c.value}`;
   }
   function frameRows(f, r) {
     const rows = [
-      ["Hành động", r.action], ["Ý định", f.intent], ["Mã", (f.tickers || []).join(", ")], ["Chỉ tiêu", (f.metrics || []).map(label).join(", ")], ["Mã loại trừ", (f.excluded_tickers || []).join(", ")],
-      ["Kỳ", f.period && f.period.label], ["Ngành", f.industry && f.industry[1]], ["Top k", f.k], ["Thứ tự", f.order === "asc" ? "tăng dần" : f.order === "desc" ? "giảm dần" : null],
-      ["Điều kiện", conditionText(f.condition_expression || f.condition)], ["Số quý liên tiếp", f.n_consecutive],
-      ["Tổng hợp", f.agg], ["Mã không tồn tại", (f.unknown_tickers || []).join(", ")],
+      ["Hành động", r.action],
+      ["Ý định", f.intent],
+      ["Mã", (f.tickers || []).join(", ")],
+      ["Chỉ tiêu", (f.metrics || []).map(label).join(", ")],
+      ["Mã loại trừ", (f.excluded_tickers || []).join(", ")],
+      ["Kỳ", f.period && f.period.label],
+      ["Ngành", f.industry && f.industry[1]],
+      ["Top k", f.k],
+      ["Thứ tự", f.order === "asc" ? "tăng dần" : f.order === "desc" ? "giảm dần" : null],
+      ["Điều kiện", conditionText(f.condition_expression || f.condition)],
+      ["Số quý liên tiếp", f.n_consecutive],
+      ["Tổng hợp", f.agg],
+      ["Mã không tồn tại", (f.unknown_tickers || []).join(", ")],
     ];
-    return rows.filter(([, v]) => v !== null && v !== undefined && v !== "").map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    return rows
+      .filter(([, v]) => v !== null && v !== undefined && v !== "")
+      .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+      .join("");
   }
   function provenanceHTML(p) {
     return `<div class="prose small"><p>${esc(p.data)}</p><p>${esc(p.industry)}</p>${(p.companies || []).length ? `<ul>${p.companies.map((c) => `<li><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> – ${esc(c.name || "")} · ${esc(c.industry || "")}</li>`).join("")}</ul>` : ""}</div>`;
@@ -401,22 +720,53 @@
   function drawAnswerChart(el, r) {
     if (!el || el.dataset.drawn) return;
     el.dataset.drawn = "1";
-    const ch = r.chart, rows = envToObjects(r.result);
+    const ch = r.chart,
+      rows = envToObjects(r.result);
     const y = ch.y[0];
     if (ch.type === "line") {
       const xs = [...new Set(rows.map((d) => d[ch.x]))].sort();
       const tickers = [...new Set(rows.map((d) => d.ticker))];
       let series;
-      if (tickers.length === 1 && ch.y.length > 1) series = ch.y.map((col, i) => ({ name: label(col), colorIndex: i, values: xs.map((x) => (rows.find((d) => d[ch.x] === x) || {})[col] ?? null) }));
-      else series = tickers.slice(0, 8).map((t, i) => ({ name: t, colorIndex: i, values: xs.map((x) => (rows.find((d) => d[ch.x] === x && d.ticker === t) || {})[y] ?? null) }));
+      if (tickers.length === 1 && ch.y.length > 1)
+        series = ch.y.map((col, i) => ({
+          name: label(col),
+          colorIndex: i,
+          values: xs.map((x) => (rows.find((d) => d[ch.x] === x) || {})[col] ?? null),
+        }));
+      else
+        series = tickers.slice(0, 8).map((t, i) => ({
+          name: t,
+          colorIndex: i,
+          values: xs.map(
+            (x) => (rows.find((d) => d[ch.x] === x && d.ticker === t) || {})[y] ?? null,
+          ),
+        }));
       C.line(el, { labels: xs, series, unit: ch.unit, title: ch.title, height: 280 });
     } else {
       if (ch.series) {
         const xs = [...new Set(rows.map((d) => d[ch.x]))];
         const groups = [...new Set(rows.map((d) => d[ch.series]))].slice(0, 8);
-        C.bars(el, { labels: xs.map(String), series: groups.map((g, i) => ({ name: g, colorIndex: i, values: xs.map((x) => (rows.find((d) => d[ch.x] === x && d[ch.series] === g) || {})[y] ?? null) })), unit: ch.unit, height: 280 });
+        C.bars(el, {
+          labels: xs.map(String),
+          series: groups.map((g, i) => ({
+            name: g,
+            colorIndex: i,
+            values: xs.map(
+              (x) => (rows.find((d) => d[ch.x] === x && d[ch.series] === g) || {})[y] ?? null,
+            ),
+          })),
+          unit: ch.unit,
+          height: 280,
+        });
       } else {
-        C.bars(el, { labels: rows.map((d) => d[ch.x]), series: [{ name: ch.title || label(y), values: rows.map((d) => d[y]) }], unit: ch.unit, height: 280, colorBy: "sign", onClick: (i) => rows[i].ticker && go(`#/company/${rows[i].ticker}`) });
+        C.bars(el, {
+          labels: rows.map((d) => d[ch.x]),
+          series: [{ name: ch.title || label(y), values: rows.map((d) => d[y]) }],
+          unit: ch.unit,
+          height: 280,
+          colorBy: "sign",
+          onClick: (i) => rows[i].ticker && go(`#/company/${rows[i].ticker}`),
+        });
       }
     }
   }
@@ -429,16 +779,37 @@
       <span class="muted small">${distressed ? `Đã ở trạng thái suy giảm tại ${esc(c.window_end_period)} (không chấm điểm khởi phát)` : `Điểm ${nfmt(c.score, 3)} · ngưỡng ${nfmt(c.threshold, 3)} · dự báo ${esc(c.target_period)} · dữ liệu đến ${esc(c.window_end_period)}`}</span></div>
       <div class="token-seq mt">${tokenSeq(tokens, periodsBefore(c.window_end_period, tokens.length), c.bits)}</div></div>`;
   }
-  const LEGACY_BITS = [{ id: "C", name: "CFO âm" }, { id: "N", name: "nợ/TS cao" }, { id: "B", name: "biên LN thấp" }];
-  function riskBits(bits) { return bits || state.meta?.risk?.bits || LEGACY_BITS; }
+  const LEGACY_BITS = [
+    { id: "C", name: "CFO âm" },
+    { id: "N", name: "nợ/TS cao" },
+    { id: "B", name: "biên LN thấp" },
+  ];
+  function riskBits(bits) {
+    return bits || state.meta?.risk?.bits || LEGACY_BITS;
+  }
   function periodsBefore(end, n) {
-    const y = +end.slice(0, 4), q = +end.slice(5); const out = [];
-    for (let k = n - 1; k >= 0; k--) { let qq = q - k, yy = y; while (qq < 1) { qq += 4; yy -= 1; } out.push(`${yy}Q${qq}`); }
+    const y = +end.slice(0, 4),
+      q = +end.slice(5);
+    const out = [];
+    for (let k = n - 1; k >= 0; k--) {
+      let qq = q - k,
+        yy = y;
+      while (qq < 1) {
+        qq += 4;
+        yy -= 1;
+      }
+      out.push(`${yy}Q${qq}`);
+    }
     return out;
   }
   function tokenSeq(tokens, periods, bits) {
     const b = riskBits(bits);
-    return tokens.map((t, i) => `${i ? '<span class="arrow">→</span>' : ""}<div class="token"><div class="bits">${[...t.token].map((c, j) => `<span class="${c === "1" ? "on" : c === "x" ? "na" : "off"}" title="${esc((b[j] || {}).name || "")}${c === "x" ? " (thiếu)" : ""}">${esc((b[j] || {}).id || "?")}</span>`).join("")}</div><div class="m">${esc(t.meaning)}</div>${periods ? `<div class="p">${esc(periods[i])}</div>` : ""}</div>`).join("");
+    return tokens
+      .map(
+        (t, i) =>
+          `${i ? '<span class="arrow">→</span>' : ""}<div class="token"><div class="bits">${[...t.token].map((c, j) => `<span class="${c === "1" ? "on" : c === "x" ? "na" : "off"}" title="${esc((b[j] || {}).name || "")}${c === "x" ? " (thiếu)" : ""}">${esc((b[j] || {}).id || "?")}</span>`).join("")}</div><div class="m">${esc(t.meaning)}</div>${periods ? `<div class="p">${esc(periods[i])}</div>` : ""}</div>`,
+      )
+      .join("");
   }
   function tokenCompact(token, bits) {
     const b = riskBits(bits);
@@ -455,16 +826,26 @@
       <div class="filters">
         <input class="input" id="co-q" placeholder="Lọc theo mã/tên…" style="width:220px">
         <select class="input" id="co-ind"><option value="">Tất cả ngành</option>${meta.industries.map((i) => `<option>${esc(i)}</option>`).join("")}</select>
-        <select class="input" id="co-role"><option value="">Tất cả nhóm mẫu</option>${Object.entries(ROLE).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+        <select class="input" id="co-role"><option value="">Tất cả nhóm mẫu</option>${Object.entries(
+          ROLE,
+        )
+          .map(([k, v]) => `<option value="${k}">${v}</option>`)
+          .join("")}</select>
         <span class="muted small" id="co-count"></span>
       </div>
       <div class="card flush"><div class="table-wrap" id="co-table" style="max-height:calc(100vh - 220px)">${loading()}</div></div>`;
     let timer;
     const load = async () => {
-      const params = new URLSearchParams({ q: $("#co-q").value, industry: $("#co-ind").value, role: $("#co-role").value, limit: 600 });
+      const params = new URLSearchParams({
+        q: $("#co-q").value,
+        industry: $("#co-ind").value,
+        role: $("#co-role").value,
+        limit: 600,
+      });
       try {
         const d = await api("/api/companies?" + params);
-        $("#co-count").textContent = `${d.total} doanh nghiệp · chỉ tiêu kỳ ${d.period} · điểm rủi ro cho quý tới`;
+        $("#co-count").textContent =
+          `${d.total} doanh nghiệp · chỉ tiêu kỳ ${d.period} · điểm rủi ro cho quý tới`;
         wireTable($("#co-table"), d.table, {
           link: true,
           cell: (col, v, row, cols) => {
@@ -473,13 +854,23 @@
               const [lv, tone] = riskLevel(v, state.threshold || 0.2);
               return `${nfmt(v, 3)} ${badge(lv, tone)}`;
             }
-            if (col === "alert") return v ? badge("Cảnh báo", "critical") : (v === false ? `<span class="subtle">–</span>` : `<span class="subtle">–</span>`);
+            if (col === "alert")
+              return v
+                ? badge("Cảnh báo", "critical")
+                : v === false
+                  ? `<span class="subtle">–</span>`
+                  : `<span class="subtle">–</span>`;
             return undefined;
           },
         });
-      } catch (e) { $("#co-table").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+      } catch (e) {
+        $("#co-table").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+      }
     };
-    $("#co-q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 220); });
+    $("#co-q").addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(load, 220);
+    });
     $("#co-ind").addEventListener("change", load);
     $("#co-role").addEventListener("change", load);
     load();
@@ -492,9 +883,14 @@
     root.innerHTML = loading();
     try {
       const p = await cached("co-" + ticker, `/api/company/${encodeURIComponent(ticker)}`);
-      const c = p.company, s = envToObjects(p.series), risk = p.risk;
+      const c = p.company,
+        s = envToObjects(p.series),
+        risk = p.risk;
       const last = [...s].reverse().find((r) => r.revenue !== null) || {};
-      const yoy = (v) => v === null || v === undefined ? "" : `<span class="${v >= 0 ? "delta-up" : "delta-down"}">${v >= 0 ? "▲" : "▼"} ${nfmt(Math.abs(v), 1)}% so với cùng kỳ</span>`;
+      const yoy = (v) =>
+        v === null || v === undefined
+          ? ""
+          : `<span class="${v >= 0 ? "delta-up" : "delta-down"}">${v >= 0 ? "▲" : "▼"} ${nfmt(Math.abs(v), 1)}% so với cùng kỳ</span>`;
       $("#page-title").textContent = `${c.ticker} · ${c.short_name || ""}`;
       $("#crumb").textContent = `Doanh nghiệp / ${c.industry || ""}`;
       const ind = p.industry_latest;
@@ -542,19 +938,56 @@
           <div class="card-head"><div><h3>Số liệu quý</h3><p>Tất cả chỉ tiêu tiền tệ tính bằng tỷ đồng; tỷ số tính bằng %</p></div></div>
           <div class="table-wrap short mt" id="co-table"></div>
         </div>`;
-      $("#ask-about").addEventListener("click", (e) => { e.preventDefault(); go("#/assistant"); ask(`Xu hướng doanh thu của ${c.ticker} từ 2021 đến 2025`); });
+      $("#ask-about").addEventListener("click", (e) => {
+        e.preventDefault();
+        go("#/assistant");
+        ask(`Xu hướng doanh thu của ${c.ticker} từ 2021 đến 2025`);
+      });
       const periods = s.map((r) => r.period);
-      C.bars($("#co-rev"), { labels: periods.map((x) => x.replace(/^20/, "")), tipLabels: periods, unit: "tỷ đồng", height: 270, values: false,
-        series: [{ name: "Doanh thu", values: s.map((r) => r.revenue) }, { name: "LNST", colorIndex: 2, values: s.map((r) => r.net_income) }] });
-      C.bars($("#co-cfo"), { labels: periods.map((x) => x.replace(/^20/, "")), tipLabels: periods, unit: "tỷ đồng", height: 200, values: false, colorBy: "sign", series: [{ name: "CFO", values: s.map((r) => r.cfo) }] });
-      C.line($("#co-prof"), { labels: periods, unit: "%", height: 200, series: [{ name: "Biên LN ròng", values: s.map((r) => r.net_margin) }, { name: "ROE", values: s.map((r) => r.roe) }] });
-      C.line($("#co-lev"), { labels: periods, unit: "%", height: 200, series: [{ name: "Nợ/TS", values: s.map((r) => r.debt_to_assets) }], zero: true });
+      C.bars($("#co-rev"), {
+        labels: periods.map((x) => x.replace(/^20/, "")),
+        tipLabels: periods,
+        unit: "tỷ đồng",
+        height: 270,
+        values: false,
+        series: [
+          { name: "Doanh thu", values: s.map((r) => r.revenue) },
+          { name: "LNST", colorIndex: 2, values: s.map((r) => r.net_income) },
+        ],
+      });
+      C.bars($("#co-cfo"), {
+        labels: periods.map((x) => x.replace(/^20/, "")),
+        tipLabels: periods,
+        unit: "tỷ đồng",
+        height: 200,
+        values: false,
+        colorBy: "sign",
+        series: [{ name: "CFO", values: s.map((r) => r.cfo) }],
+      });
+      C.line($("#co-prof"), {
+        labels: periods,
+        unit: "%",
+        height: 200,
+        series: [
+          { name: "Biên LN ròng", values: s.map((r) => r.net_margin) },
+          { name: "ROE", values: s.map((r) => r.roe) },
+        ],
+      });
+      C.line($("#co-lev"), {
+        labels: periods,
+        unit: "%",
+        height: 200,
+        series: [{ name: "Nợ/TS", values: s.map((r) => r.debt_to_assets) }],
+        zero: true,
+      });
       const rev = { ...p.series, rows: [...p.series.rows].reverse() };
       wireTable($("#co-table"), rev);
       if (p.annual && p.annual.rows && p.annual.rows.length) wireTable($("#co-annual"), p.annual);
       else $("#co-annual").innerHTML = `<div class="empty">Chưa có số liệu năm.</div>`;
       renderRiskCard($("#co-risk"), risk);
-    } catch (e) { root.innerHTML = errorBox(e); }
+    } catch (e) {
+      root.innerHTML = errorBox(e);
+    }
   }
 
   function renderRiskCard(el, risk) {
@@ -567,7 +1000,9 @@
     const wp = risk.window_end_period;
     const seqTitle = `<div class="section-title" style="margin-top:16px">Chuỗi trạng thái ${risk.tokens.length} quý (${esc(legend)}${bits.length > 3 ? "; ô xám nhạt = thiếu số liệu" : ""})</div>
       <div class="token-seq">${tokenSeq(risk.tokens, periodsBefore(wp, risk.tokens.length), bits)}</div>`;
-    const labelNote = risk.label_text ? `<div class="small muted mt">Nhãn rủi ro: ${esc(risk.label_text)}.</div>` : "";
+    const labelNote = risk.label_text
+      ? `<div class="small muted mt">Nhãn rủi ro: ${esc(risk.label_text)}.</div>`
+      : "";
     if (risk.status === "distressed") {
       el.innerHTML = `
         <div class="card-head"><div><h3>Cảnh báo: đang ở trạng thái suy giảm</h3><p>Dữ liệu đến ${esc(wp)}</p></div><div class="right">${badge("Đang suy giảm", "critical")}</div></div>
@@ -578,8 +1013,15 @@
       return;
     }
     const [lv, tone] = riskLevel(risk.score, risk.threshold);
-    const pct = Math.min(100, risk.score * 100), thr = Math.min(100, risk.threshold * 100);
-    const toneVar = { critical: "--critical", high: "--serious", watch: "--warning", low: "--risk-low", info: "--risk-safe" }[tone];
+    const pct = Math.min(100, risk.score * 100),
+      thr = Math.min(100, risk.threshold * 100);
+    const toneVar = {
+      critical: "--critical",
+      high: "--serious",
+      watch: "--warning",
+      low: "--risk-low",
+      info: "--risk-safe",
+    }[tone];
     const maxAbs = Math.max(0.01, ...risk.factors.map((f) => Math.abs(f.contribution)));
     el.innerHTML = `
       <div class="card-head"><div><h3>Cảnh báo sớm cho ${esc(risk.target_period)}</h3><p>Mô hình ${esc(risk.method_id)} · quyết định ${esc(risk.decision_at)} · trước cuối quý ${risk.lead_days} ngày</p></div><div class="right">${badge("Mức " + lv, tone)}</div></div>
@@ -588,9 +1030,25 @@
         <div class="meter"><div class="fill" style="width:${pct}%;background:var(${toneVar})"></div><div class="thr" style="left:${thr}%" title="Ngưỡng"></div></div>
       </div>
       ${seqTitle}
-      ${risk.patterns.length ? `<div class="section-title">${risk.pattern_kind === "frequent" ? "Mẫu phổ biến khớp (GR cao nhất trước)" : "Mẫu emerging khớp"}</div>${risk.patterns.slice(0, 4).map((p) => `<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">${patternPill(p.pattern, p.words)}<span class="small muted">GR ${p.gr ? nfmt(p.gr, 1) : "∞"} · hỗ trợ rủi ro ${nfmt(p.support_risk * 100, 1)}% · ${p.companies_risk} DN</span></div>`).join("")}` : ""}
+      ${
+        risk.patterns.length
+          ? `<div class="section-title">${risk.pattern_kind === "frequent" ? "Mẫu phổ biến khớp (GR cao nhất trước)" : "Mẫu emerging khớp"}</div>${risk.patterns
+              .slice(0, 4)
+              .map(
+                (p) =>
+                  `<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">${patternPill(p.pattern, p.words)}<span class="small muted">GR ${p.gr ? nfmt(p.gr, 1) : "∞"} · hỗ trợ rủi ro ${nfmt(p.support_risk * 100, 1)}% · ${p.companies_risk} DN</span></div>`,
+              )
+              .join("")}`
+          : ""
+      }
       <div class="section-title">Yếu tố đóng góp lớn nhất</div>
-      ${risk.factors.map((f) => { const w = (Math.abs(f.contribution) / maxAbs) * 50; const left = f.contribution >= 0 ? 50 : 50 - w; return `<div class="factor"><span>${esc(f.text || featureText(f.feature))}</span><div class="track"><div class="mid"></div><div class="f" style="left:${left}%;width:${w}%;background:var(${f.contribution >= 0 ? "--critical" : "--good"})"></div></div><span class="num small">${f.contribution >= 0 ? "+" : ""}${nfmt(f.contribution, 2)}</span></div>`; }).join("")}
+      ${risk.factors
+        .map((f) => {
+          const w = (Math.abs(f.contribution) / maxAbs) * 50;
+          const left = f.contribution >= 0 ? 50 : 50 - w;
+          return `<div class="factor"><span>${esc(f.text || featureText(f.feature))}</span><div class="track"><div class="mid"></div><div class="f" style="left:${left}%;width:${w}%;background:var(${f.contribution >= 0 ? "--critical" : "--good"})"></div></div><span class="num small">${f.contribution >= 0 ? "+" : ""}${nfmt(f.contribution, 2)}</span></div>`;
+        })
+        .join("")}
       <div class="section-title">Lịch sử điểm</div><div id="risk-hist"></div>
       ${labelNote}
       <div class="small muted mt">${esc(risk.protocol)} ${risk.score_basis === "in_sample_or_selection" ? "Điểm kỳ này thuộc tập huấn luyện/chọn mô hình." : ""}</div>`;
@@ -598,17 +1056,40 @@
   }
   function drawRiskHistory(el, risk) {
     const h = risk.history;
-    C.line($("#risk-hist", el), { labels: h.map((r) => r.target_period), height: 150, digits: 3, zero: true, series: [{ name: "Điểm rủi ro", values: h.map((r) => r.score) }, { name: "Ngưỡng", values: h.map(() => risk.threshold), colorIndex: 7 }] });
+    C.line($("#risk-hist", el), {
+      labels: h.map((r) => r.target_period),
+      height: 150,
+      digits: 3,
+      zero: true,
+      series: [
+        { name: "Điểm rủi ro", values: h.map((r) => r.score) },
+        { name: "Ngưỡng", values: h.map(() => risk.threshold), colorIndex: 7 },
+      ],
+    });
   }
   const FEATURE_TEXT = {
-    net_margin: "Biên LN ròng", debt_to_assets: "Nợ/TS", roa: "ROA", cfo_to_assets: "CFO/TS", accruals_to_assets: "Dồn tích/TS", revenue_qoq: "DT so quý trước",
-    equity_ratio: "Vốn CSH/TS", is_loss: "Lỗ", negative_cfo: "CFO âm", negative_equity: "Vốn CSH âm", pat_n_matched: "Số mẫu emerging khớp", pat_max_log_gr: "log GR lớn nhất của mẫu khớp",
-    revenue_yoy: "DT so cùng kỳ", net_income: "LNST", cfo: "CFO", revenue: "Doanh thu",
+    net_margin: "Biên LN ròng",
+    debt_to_assets: "Nợ/TS",
+    roa: "ROA",
+    cfo_to_assets: "CFO/TS",
+    accruals_to_assets: "Dồn tích/TS",
+    revenue_qoq: "DT so quý trước",
+    equity_ratio: "Vốn CSH/TS",
+    is_loss: "Lỗ",
+    negative_cfo: "CFO âm",
+    negative_equity: "Vốn CSH âm",
+    pat_n_matched: "Số mẫu emerging khớp",
+    pat_max_log_gr: "log GR lớn nhất của mẫu khớp",
+    revenue_yoy: "DT so cùng kỳ",
+    net_income: "LNST",
+    cfo: "CFO",
+    revenue: "Doanh thu",
   };
   function featureText(name) {
     if (name.startsWith("missing:")) return "Thiếu " + featureText(name.slice(8));
     const m = name.match(/^(.*)_lag(\d)$/);
-    if (m) return `${FEATURE_TEXT[m[1]] || m[1]} (${m[2] === "0" ? "quý gần nhất" : `trễ ${m[2]} quý`})`;
+    if (m)
+      return `${FEATURE_TEXT[m[1]] || m[1]} (${m[2] === "0" ? "quý gần nhất" : `trễ ${m[2]} quý`})`;
     const pm = name.match(/^pat(?:\[(.+)\])?:(.+)$/);
     if (pm) return `Mẫu ${pm[2]}${pm[1] ? ` (ngành ${pm[1]})` : ""}`;
     return FEATURE_TEXT[name] || name;
@@ -626,10 +1107,14 @@
     root.innerHTML = loading();
     try {
       const d = await cached("risk", "/api/risk?top=600");
-      if (!d.ready) { root.innerHTML = `<div class="card"><div class="empty">Chưa có mô hình cảnh báo. Chạy <code>python scripts/run_risk_pipeline.py</code>.</div></div>`; return; }
+      if (!d.ready) {
+        root.innerHTML = `<div class="card"><div class="empty">Chưa có mô hình cảnh báo. Chạy <code>python scripts/run_risk_pipeline.py</code>.</div></div>`;
+        return;
+      }
       state.threshold = d.threshold;
       const rows = envToObjects(d.table);
-      const tp = rows[0]?.target_period, wp = rows[0]?.window_end_period;
+      const tp = rows[0]?.target_period,
+        wp = rows[0]?.window_end_period;
       const alerts = rows.filter((r) => r.alert).length;
       const sel = d.selected || {};
       const test = envToObjects(d.test_metrics).find((m) => m.method_id === sel.method_id);
@@ -649,7 +1134,12 @@
         <div class="grid g-main mt" id="risk-ranking">
           <div class="card flush">
             <div class="card-head"><div><h3>Xếp hạng rủi ro cho ${esc(tp || "")}</h3><p>Nhấn một dòng để xem hồ sơ và giải thích</p></div>
-              <div class="right"><select class="input" id="risk-ind"><option value="">Tất cả ngành</option>${[...new Set((d.radar_companies || rows).map((r) => r.industry || "Chưa phân ngành"))].sort().map((i) => `<option>${esc(i)}</option>`).join("")}</select></div></div>
+              <div class="right"><select class="input" id="risk-ind"><option value="">Tất cả ngành</option>${[
+                ...new Set((d.radar_companies || rows).map((r) => r.industry || "Chưa phân ngành")),
+              ]
+                .sort()
+                .map((i) => `<option>${esc(i)}</option>`)
+                .join("")}</select></div></div>
             <div class="table-wrap mt" id="risk-table"></div>
           </div>
           <div class="card">
@@ -669,8 +1159,18 @@
         wireTable($("#risk-table"), env, {
           link: true,
           cell: (col, v) => {
-            if (col === "score") { const [lv, tone] = riskLevel(v, d.threshold); return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.min(100, v * 100)}%;background:var(${{ critical: "--critical", high: "--serious", watch: "--warning", low: "--risk-low", info: "--risk-safe" }[tone]})"></div></div><span class="v">${nfmt(v, 3)}</span>${badge(lv, tone)}</div>`; }
-            if (col === "tokens") { try { const ts = JSON.parse(v).slice(-4); return `<span class="pattern-pill">${ts.map((t, i) => `${i ? "→" : ""}<span class="${t.includes("1") ? "hot" : ""}">${esc(pres.kind === "itemset" ? tokenCompact(t) : t)}</span>`).join("")}</span>`; } catch (_) { return v; } }
+            if (col === "score") {
+              const [lv, tone] = riskLevel(v, d.threshold);
+              return `<div class="bar-cell"><div class="track"><div class="fill" style="width:${Math.min(100, v * 100)}%;background:var(${{ critical: "--critical", high: "--serious", watch: "--warning", low: "--risk-low", info: "--risk-safe" }[tone]})"></div></div><span class="v">${nfmt(v, 3)}</span>${badge(lv, tone)}</div>`;
+            }
+            if (col === "tokens") {
+              try {
+                const ts = JSON.parse(v).slice(-4);
+                return `<span class="pattern-pill">${ts.map((t, i) => `${i ? "→" : ""}<span class="${t.includes("1") ? "hot" : ""}">${esc(pres.kind === "itemset" ? tokenCompact(t) : t)}</span>`).join("")}</span>`;
+              } catch (_) {
+                return v;
+              }
+            }
             return undefined;
           },
         });
@@ -678,20 +1178,59 @@
       $("#risk-ind").addEventListener("change", drawTable);
       drawTable();
       radar = window.RiskRadar.mount($("#risk-radar"), {
-        companies: d.radar_companies || rows, threshold: d.threshold,
+        companies: d.radar_companies || rows,
+        threshold: d.threshold,
         onOpen: (ticker) => go(`#/company/${encodeURIComponent(ticker)}`),
-        onIndustryChange: (industry) => { $("#risk-ind").value = industry; drawTable(); },
+        onIndustryChange: (industry) => {
+          $("#risk-ind").value = industry;
+          drawTable();
+        },
       });
-      const bi = envToObjects(d.by_industry).filter((r) => r.companies >= 3).slice(0, 18);
-      C.hbars($("#risk-ind-chart"), { labels: bi.map((r) => r.industry), values: bi.map((r) => r.mean_score), digits: 3, name: "Điểm TB",
-        sub: bi.map((r) => `${r.companies} DN · ${r.alerts} cảnh báo`), colors: bi.map((r) => C.css(r.mean_score >= d.threshold ? "--serious" : "--series-1")),
-        onClick: (i) => { $("#risk-ind").value = bi[i].industry; drawTable(); } });
+      const bi = envToObjects(d.by_industry)
+        .filter((r) => r.companies >= 3)
+        .slice(0, 18);
+      C.hbars($("#risk-ind-chart"), {
+        labels: bi.map((r) => r.industry),
+        values: bi.map((r) => r.mean_score),
+        digits: 3,
+        name: "Điểm TB",
+        sub: bi.map((r) => `${r.companies} DN · ${r.alerts} cảnh báo`),
+        colors: bi.map((r) => C.css(r.mean_score >= d.threshold ? "--serious" : "--series-1")),
+        onClick: (i) => {
+          $("#risk-ind").value = bi[i].industry;
+          drawTable();
+        },
+      });
       if (split.summary) {
-        const cols = ["split", "samples", "companies", "positives", "positive_rate", "first_decision", "last_decision", "median_lead_days"];
-        const env = { kind: "table", columns: cols, rows: split.summary.map((r) => cols.map((c) => r[c])) };
-        wireTable($("#risk-split"), env, { cell: (col, v) => col === "positive_rate" ? (v === null ? "–" : nfmt(v * 100, 2) + "%") : (col.endsWith("decision") ? esc(String(v).slice(0, 10)) : undefined) });
+        const cols = [
+          "split",
+          "samples",
+          "companies",
+          "positives",
+          "positive_rate",
+          "first_decision",
+          "last_decision",
+          "median_lead_days",
+        ];
+        const env = {
+          kind: "table",
+          columns: cols,
+          rows: split.summary.map((r) => cols.map((c) => r[c])),
+        };
+        wireTable($("#risk-split"), env, {
+          cell: (col, v) =>
+            col === "positive_rate"
+              ? v === null
+                ? "–"
+                : nfmt(v * 100, 2) + "%"
+              : col.endsWith("decision")
+                ? esc(String(v).slice(0, 10))
+                : undefined,
+        });
       }
-    } catch (e) { root.innerHTML = errorBox(e); }
+    } catch (e) {
+      root.innerHTML = errorBox(e);
+    }
   }
 
   // ------------------------------------------------------------------ patterns
@@ -704,7 +1243,10 @@
       body.innerHTML = loading();
       try {
         const d = await cached("pat-" + mode, `/api/patterns?mode=${mode}`);
-        if (!d.ready) { body.innerHTML = `<div class="card"><div class="empty">Chưa khai phá mẫu (bước 07).</div></div>`; return; }
+        if (!d.ready) {
+          body.innerHTML = `<div class="card"><div class="empty">Chưa khai phá mẫu (bước 07).</div></div>`;
+          return;
+        }
         const legendTokens = d.legend;
         const inds = Object.keys(d.per_industry || {}).sort();
         body.innerHTML = `
@@ -719,44 +1261,111 @@
             <div class="card-head"><div><h3>Mẫu emerging chung (pooled)</h3><p>Growth rate GR = hỗ trợ trong cửa sổ rủi ro / hỗ trợ trong cửa sổ bình thường. Mỗi cửa sổ đếm một lần.</p></div></div>
             <div class="table-wrap short mt" id="pat-emerging"></div>
           </div>
-          ${inds.length ? `<div class="card flush mt">
+          ${
+            inds.length
+              ? `<div class="card flush mt">
             <div class="card-head"><div><h3>Mẫu emerging khai phá riêng theo ngành</h3><p>Cùng một chuỗi có thể là tín hiệu mạnh ở ngành này nhưng bình thường ở ngành khác</p></div>
               <div class="right"><select class="input" id="pat-ind">${inds.map((i) => `<option>${esc(i)}</option>`).join("")}</select></div></div>
             <div id="pat-ind-meta" class="small muted" style="padding:6px 20px 0"></div>
             <div class="table-wrap short mt" id="pat-ind-table"></div>
-          </div>` : ""}`;
+          </div>`
+              : ""
+          }`;
         const toks = d.tokens.slice(0, 8);
         const itemsetTokens = d.bits && d.bits.length > 3;
-        C.hbars($("#pat-tokens"), { labels: toks.map((t) => (itemsetTokens ? `${t.token} · ${tokenCompact(t.token, d.bits)}` : `${t.token} · ${t.meaning}`)), values: toks.map((t) => t.count), digits: 0, name: "Số quý",
-          sub: itemsetTokens ? toks.map((t) => t.meaning) : undefined });
+        C.hbars($("#pat-tokens"), {
+          labels: toks.map((t) =>
+            itemsetTokens
+              ? `${t.token} · ${tokenCompact(t.token, d.bits)}`
+              : `${t.token} · ${t.meaning}`,
+          ),
+          values: toks.map((t) => t.count),
+          digits: 0,
+          name: "Số quý",
+          sub: itemsetTokens ? toks.map((t) => t.meaning) : undefined,
+        });
         const patEnv = (list) => {
-          const cols = ["pattern", "support_risk", "support_normal", "growth_rate", "count_risk", "companies_risk", "count"];
+          const cols = [
+            "pattern",
+            "support_risk",
+            "support_normal",
+            "growth_rate",
+            "count_risk",
+            "companies_risk",
+            "count",
+          ];
           if (list.some((p) => p.p_value !== undefined)) cols.splice(4, 0, "p_value");
-          return { kind: "table", columns: cols, rows: list.map((p) => cols.map((c) => (c === "growth_rate" ? (p.gr ?? p.growth_rate) : c === "pattern" ? [p.pattern, p.words] : p[c]))) };
+          return {
+            kind: "table",
+            columns: cols,
+            rows: list.map((p) =>
+              cols.map((c) =>
+                c === "growth_rate"
+                  ? (p.gr ?? p.growth_rate)
+                  : c === "pattern"
+                    ? [p.pattern, p.words]
+                    : p[c],
+              ),
+            ),
+          };
         };
         const patCell = (col, v, row) => {
-          if (col === "pattern") return Array.isArray(v[0]) ? patternPill(v[0], v[1]) : patternPill(v);
-          if (col === "p_value") return v === null || v === undefined ? "–" : (v < 0.001 ? v.toExponential(1) : nfmt(v, 3));
+          if (col === "pattern")
+            return Array.isArray(v[0]) ? patternPill(v[0], v[1]) : patternPill(v);
+          if (col === "p_value")
+            return v === null || v === undefined
+              ? "–"
+              : v < 0.001
+                ? v.toExponential(1)
+                : nfmt(v, 3);
           if (col === "support_risk" || col === "support_normal") return nfmt(v * 100, 2) + "%";
-          if (col === "growth_rate") return v === null ? `<b>∞</b> <span class="subtle small">(0 ở nhóm bình thường)</span>` : `<b>${nfmt(v, 2)}</b>`;
+          if (col === "growth_rate")
+            return v === null
+              ? `<b>∞</b> <span class="subtle small">(0 ở nhóm bình thường)</span>`
+              : `<b>${nfmt(v, 2)}</b>`;
           return undefined;
         };
-        Object.assign(state.labels, { p_value: "Fisher p", pattern: "Mẫu", support_risk: "Hỗ trợ (rủi ro)", support_normal: "Hỗ trợ (bình thường)", growth_rate: "GR", count_risk: "Cửa sổ rủi ro", companies_risk: "DN rủi ro", count: "Tổng cửa sổ" });
+        Object.assign(state.labels, {
+          p_value: "Fisher p",
+          pattern: "Mẫu",
+          support_risk: "Hỗ trợ (rủi ro)",
+          support_normal: "Hỗ trợ (bình thường)",
+          growth_rate: "GR",
+          count_risk: "Cửa sổ rủi ro",
+          companies_risk: "DN rủi ro",
+          count: "Tổng cửa sổ",
+        });
         wireTable($("#pat-emerging"), patEnv(d.emerging), { cell: patCell });
         if (inds.length) {
           const show = () => {
-            const k = $("#pat-ind").value, g = d.per_industry[k];
-            const mined = g.mined_in ? (g.mined_in === "all" ? " · ít ca rủi ro: dùng mẫu toàn thị trường" : g.mined_in.startsWith("sector:") ? ` · khai phá chung nhóm ngành cấp 1 ${g.mined_in.slice(7)}` : " · khai phá riêng ngành") : "";
-            $("#pat-ind-meta").textContent = `${g.companies} doanh nghiệp · ${g.windows} cửa sổ train · ${g.risk_windows} cửa sổ rủi ro · ${g.emerging.length} mẫu emerging${mined}`;
+            const k = $("#pat-ind").value,
+              g = d.per_industry[k];
+            const mined = g.mined_in
+              ? g.mined_in === "all"
+                ? " · ít ca rủi ro: dùng mẫu toàn thị trường"
+                : g.mined_in.startsWith("sector:")
+                  ? ` · khai phá chung nhóm ngành cấp 1 ${g.mined_in.slice(7)}`
+                  : " · khai phá riêng ngành"
+              : "";
+            $("#pat-ind-meta").textContent =
+              `${g.companies} doanh nghiệp · ${g.windows} cửa sổ train · ${g.risk_windows} cửa sổ rủi ro · ${g.emerging.length} mẫu emerging${mined}`;
             wireTable($("#pat-ind-table"), patEnv(g.emerging), { cell: patCell });
-            if (!g.emerging.length) $("#pat-ind-table").innerHTML = `<div class="empty">Ngành này không có mẫu đạt ngưỡng hỗ trợ (quá ít cửa sổ rủi ro).</div>`;
+            if (!g.emerging.length)
+              $("#pat-ind-table").innerHTML =
+                `<div class="empty">Ngành này không có mẫu đạt ngưỡng hỗ trợ (quá ít cửa sổ rủi ro).</div>`;
           };
-          const best = inds.slice().sort((a, b) => d.per_industry[b].emerging.length - d.per_industry[a].emerging.length)[0];
+          const best = inds
+            .slice()
+            .sort(
+              (a, b) => d.per_industry[b].emerging.length - d.per_industry[a].emerging.length,
+            )[0];
           $("#pat-ind").value = best;
           $("#pat-ind").addEventListener("change", show);
           show();
         }
-      } catch (e) { body.innerHTML = errorBox(e); }
+      } catch (e) {
+        body.innerHTML = errorBox(e);
+      }
     };
     $$("#pat-mode button").forEach((b) => b.addEventListener("click", () => load(b.dataset.m)));
     load("industry");
@@ -787,11 +1396,24 @@
           <div class="card flush mt"><div class="card-head"><div><h3>Độ chính xác theo loại truy vấn</h3><p>Tỷ lệ đúng (overall) · màu đậm hơn = đúng nhiều hơn</p></div></div><div class="table-wrap mt" id="ev-types"></div></div>`;
       }
       if (d.benchmark?.results) {
-        const benchmark = d.benchmark, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
-        const pct = (v) => v == null ? "Chưa đủ dữ liệu" : new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v * 100) + "%";
+        const benchmark = d.benchmark,
+          gem = d.benchmark_gemini,
+          comparison = d.benchmark_comparison;
+        const pct = (v) =>
+          v == null
+            ? "Chưa đủ dữ liệu"
+            : new Intl.NumberFormat("vi-VN", {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+              }).format(v * 100) + "%";
         const ruleCorrect = benchmark.results.reduce((n, r) => n + r.correct, 0);
         const ruleRuns = benchmark.results.reduce((n, r) => n + r.questions, 0);
-        const gemComplete = gem?.completed && gem.completed_runs === gem.planned_runs && gem.planned_runs > 0 && gem.results?.length === benchmark.results.length && gem.results.every((r) => r.complete && r.accuracy != null);
+        const gemComplete =
+          gem?.completed &&
+          gem.completed_runs === gem.planned_runs &&
+          gem.planned_runs > 0 &&
+          gem.results?.length === benchmark.results.length &&
+          gem.results.every((r) => r.complete && r.accuracy != null);
         const gemCorrect = gemComplete ? gem.results.reduce((n, r) => n + r.correct, 0) : null;
         html += `<div class="section-title" style="margin-top:0">Benchmark hiện tại</div>
           <div class="grid g-4">
@@ -804,7 +1426,26 @@
           <p>120 câu mỗi kiểu · cùng câu hỏi, đáp án chuẩn và cách chấm. Các điểm dưới đây được đọc từ kết quả đã lưu.</p></div></div>
           <div id="ev-benchmark"></div>
           <div class="table-wrap"><table><thead><tr><th>Biến đổi</th><th>Bộ luật</th><th>Gemini · llm_full</th><th>Nguồn Gemini</th></tr></thead><tbody>
-          ${benchmark.results.map((r) => { const g = gem?.results?.find((x) => x.perturbation === r.perturbation), c = comparison?.results?.find((x) => x.perturbation === r.perturbation); const value = g?.complete && g.accuracy != null ? g.accuracy : c?.gemini_source === "user_reported_other_machine" ? c.gemini_accuracy_percent / 100 : null; const source = g?.complete ? `Checkpoint · ${g.correct}/${g.questions} đúng` : c?.gemini_source === "user_reported_other_machine" ? "Kết quả từ máy khác" : g ? `${g.completed}/${g.questions} đã lưu` : "Chưa chạy"; return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`; }).join("")}
+          ${benchmark.results
+            .map((r) => {
+              const g = gem?.results?.find((x) => x.perturbation === r.perturbation),
+                c = comparison?.results?.find((x) => x.perturbation === r.perturbation);
+              const value =
+                g?.complete && g.accuracy != null
+                  ? g.accuracy
+                  : c?.gemini_source === "user_reported_other_machine"
+                    ? c.gemini_accuracy_percent / 100
+                    : null;
+              const source = g?.complete
+                ? `Checkpoint · ${g.correct}/${g.questions} đúng`
+                : c?.gemini_source === "user_reported_other_machine"
+                  ? "Kết quả từ máy khác"
+                  : g
+                    ? `${g.completed}/${g.questions} đã lưu`
+                    : "Chưa chạy";
+              return `<tr><td>${esc(r.label)}</td><td>${pct(r.accuracy)}</td><td>${pct(value)}</td><td>${esc(source)}</td></tr>`;
+            })
+            .join("")}
           </tbody></table></div>
           ${gem ? `<p class="small">${gemComplete ? "Đã hoàn tất" : "Tiến độ"}: ${esc(gem.completed_runs)}/${esc(gem.planned_runs)} lượt có dự đoán đã lưu.</p>` : ""}
           <p class="small muted">Gemini llm_full tự sinh mã Pandas trong phép đo này. Chấm đúng hành động và kết quả thực thi; chỉ công bố điểm tổng thể khi đủ lượt. Đây là bộ hiệu chỉnh/phát triển đã biết, không phải tập kiểm thử độc lập.</p></div>`;
@@ -813,13 +1454,24 @@
       }
       if (d.hard_benchmark?.methods) {
         const hard = d.hard_benchmark;
-        const percent = (v) => v == null ? "—" : nfmt(v * 100, 1) + "%";
+        const percent = (v) => (v == null ? "—" : nfmt(v * 100, 1) + "%");
         html += `<div class="section-title">Benchmark khó: ${esc(hard.version)}</div>
           <div class="card mt"><div class="card-head"><div><h3>${esc(hard.questions)} câu mới · tách theo phạm vi</h3>
           <p>60 câu chức năng đã có · 36 câu phép tính mở rộng · 24 câu thiếu thông tin/dữ liệu. Đóng băng trước khi chạy; không chọn câu theo lỗi đã quan sát.</p></div></div>
           <div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Test cũ</th><th>Đã hỗ trợ (60)</th><th>Mở rộng (36)</th><th>Hỏi lại/thiếu dữ liệu (24)</th><th>Toàn bộ (120)</th></tr></thead>
-          <tbody>${Object.entries(hard.methods).map(([m, s]) => `<tr><td>${esc(methodLabel(m))}</td><td>${percent(s.original_test?.overall_accuracy)}</td><td>${percent(s.by_track?.supported?.overall_accuracy)}</td><td>${percent(s.by_track?.frontier?.overall_accuracy)}</td><td>${percent(s.by_track?.abstention?.overall_accuracy)}</td><td>${percent(s.overall_accuracy)}</td></tr>`).join("")}</tbody></table></div>
-          ${Object.entries(hard.methods).filter(([, s]) => s.period_format_diagnostic).map(([m, s]) => `<p class="small">Đối chứng hậu kiểm ${esc(m)}: đổi YYYYQn thành quý n/YYYY cho mọi câu, giữ nguyên gold → <b>${percent(s.period_format_diagnostic.overall_accuracy)}</b>. Điểm nguyên bản bị ảnh hưởng nhiều bởi lỗi đọc định dạng kỳ; đây không phải một test held-out mới.</p>`).join("")}
+          <tbody>${Object.entries(hard.methods)
+            .map(
+              ([m, s]) =>
+                `<tr><td>${esc(methodLabel(m))}</td><td>${percent(s.original_test?.overall_accuracy)}</td><td>${percent(s.by_track?.supported?.overall_accuracy)}</td><td>${percent(s.by_track?.frontier?.overall_accuracy)}</td><td>${percent(s.by_track?.abstention?.overall_accuracy)}</td><td>${percent(s.overall_accuracy)}</td></tr>`,
+            )
+            .join("")}</tbody></table></div>
+          ${Object.entries(hard.methods)
+            .filter(([, s]) => s.period_format_diagnostic)
+            .map(
+              ([m, s]) =>
+                `<p class="small">Đối chứng hậu kiểm ${esc(m)}: đổi YYYYQn thành quý n/YYYY cho mọi câu, giữ nguyên gold → <b>${percent(s.period_format_diagnostic.overall_accuracy)}</b>. Điểm nguyên bản bị ảnh hưởng nhiều bởi lỗi đọc định dạng kỳ; đây không phải một test held-out mới.</p>`,
+            )
+            .join("")}
           <p class="small muted">Bộ tự biên soạn, chưa được người gán nhãn độc lập duyệt. Bộ khó chấm đúng tên cột và đủ điều kiện; test cũ giữ cách chấm gốc. Kết quả chỉ thuộc phương pháp đã đo, không phải độ chính xác của mọi chế độ trên web. Điểm nhóm mở rộng phản ánh khoảng trống tính năng.</p></div>`;
       }
       if (d.hard_robustness?.results) {
@@ -831,7 +1483,8 @@
       if (d.nlp_lexicon) {
         legacyHtml += `<div class="card mt"><div class="card-head"><div><h3>Ablation từ điển tài chính (rule_based)</h3><p>Bỏ từng tài nguyên từ vựng, cùng câu hỏi và cùng hợp đồng chấm điểm · * khác biệt có ý nghĩa so với đầy đủ (McNemar, p&lt;0,05)</p></div></div><div id="ev-lexicon"></div><div class="table-wrap short mt" id="ev-lexicon-table"></div></div>`;
       }
-      const rb = d.robustness || {}, an = d.analysis || {};
+      const rb = d.robustness || {},
+        an = d.analysis || {};
       if (rb.before && rb.after) {
         legacyHtml += `<div class="section-title">Độ bền với nhiễu, chi phí & phân loại lỗi</div>
           <div class="grid">
@@ -840,7 +1493,8 @@
           </div>
           <div class="card flush mt"><div class="card-head"><div><h3>Phân loại lỗi theo phương pháp</h3><p>Số câu theo kiểu sai. Thiếu từ điển và ví dụ (llm_schema, llm_dict), LLM chủ yếu <b>lấy sai tập dòng</b>; có đủ ngữ cảnh (llm_full), lỗi còn lại gần như chỉ là <b>quyết định từ chối/hỏi lại</b> — đúng chỗ bộ luật mạnh, nên bản lai kết hợp được cả hai.</p></div></div><div class="table-wrap short mt" id="ev-errors"></div></div>`;
       }
-      if (legacyHtml) html += `<details class="card mt evaluation-archive" id="ev-archive">
+      if (legacyHtml)
+        html += `<details class="card mt evaluation-archive" id="ev-archive">
         <summary>Kết quả NLP cũ (lưu trữ)</summary>
         <p class="small muted">Các thử nghiệm Dev/Test/Stress, ablation và chi phí bên dưới thuộc bộ câu hỏi cũ. Điểm 100% của bộ luật/hybrid và điểm của llm_schema, llm_dict không thuộc benchmark hiện tại.</p>
         ${legacyHtml}</details>`;
@@ -861,94 +1515,394 @@
 
       if (d.hard_robustness?.results) {
         const rows = d.hard_robustness.results;
-        C.hbars($("#ev-hard-robustness"), { labels: rows.map((r) => r.label), unit: "%", max: 100, digits: 1,
-          name: "Luật · benchmark khó", values: rows.map((r) => r.accuracy * 100),
-          sub: rows.map((r) => `${r.correct}/${r.questions} câu đúng · ${r.changed_questions} câu có đổi chữ`) });
+        C.hbars($("#ev-hard-robustness"), {
+          labels: rows.map((r) => r.label),
+          unit: "%",
+          max: 100,
+          digits: 1,
+          name: "Luật · benchmark khó",
+          values: rows.map((r) => r.accuracy * 100),
+          sub: rows.map(
+            (r) => `${r.correct}/${r.questions} câu đúng · ${r.changed_questions} câu có đổi chữ`,
+          ),
+        });
       }
       if (d.benchmark?.results) {
-        const rows = d.benchmark.results, gem = d.benchmark_gemini, comparison = d.benchmark_comparison;
+        const rows = d.benchmark.results,
+          gem = d.benchmark_gemini,
+          comparison = d.benchmark_comparison;
         const series = [{ name: "Bộ luật", values: rows.map((r) => r.accuracy * 100) }];
-        if (comparison?.results?.length || gem?.results?.some((r) => r.complete)) series.push({ name: "Gemini · llm_full", values: rows.map((r) => { const c = comparison?.results?.find((x) => x.perturbation === r.perturbation), g = gem?.results?.find((x) => x.perturbation === r.perturbation); return g?.complete && g.accuracy != null ? g.accuracy * 100 : c?.gemini_source === "user_reported_other_machine" ? c.gemini_accuracy_percent : null; }), colorIndex: 2 });
-        C.bars($("#ev-benchmark"), { labels: rows.map((r) => ({ original: "Gốc", no_diacritics: "Không dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat" })[r.perturbation] || r.label), unit: "%", height: 300, digits: 1, series });
+        if (comparison?.results?.length || gem?.results?.some((r) => r.complete))
+          series.push({
+            name: "Gemini · llm_full",
+            values: rows.map((r) => {
+              const c = comparison?.results?.find((x) => x.perturbation === r.perturbation),
+                g = gem?.results?.find((x) => x.perturbation === r.perturbation);
+              return g?.complete && g.accuracy != null
+                ? g.accuracy * 100
+                : c?.gemini_source === "user_reported_other_machine"
+                  ? c.gemini_accuracy_percent
+                  : null;
+            }),
+            colorIndex: 2,
+          });
+        C.bars($("#ev-benchmark"), {
+          labels: rows.map(
+            (r) =>
+              ({
+                original: "Gốc",
+                no_diacritics: "Không dấu",
+                lowercase: "Chữ thường",
+                typo: "Lỗi gõ",
+                filler: "Từ đệm",
+                teencode: "Viết tắt",
+                chat_style: "Kiểu chat",
+              })[r.perturbation] || r.label,
+          ),
+          unit: "%",
+          height: 300,
+          digits: 1,
+          series,
+        });
       }
       const drawLegacy = () => {
         const drawNlp = (split) => {
-          $$("#ev-split button").forEach((b) => b.classList.toggle("active", b.dataset.s === split));
+          $$("#ev-split button").forEach((b) =>
+            b.classList.toggle("active", b.dataset.s === split),
+          );
           const s = d.nlp[split].summary.methods;
           const ms = Object.keys(s);
-          C.bars($("#ev-methods"), { labels: ms, unit: "%", height: 260, digits: 1,
-            series: [{ name: "Execution acc.", values: ms.map((m) => s[m].execution_accuracy * 100) }, { name: "Action acc.", values: ms.map((m) => s[m].action_accuracy * 100), colorIndex: 2 }, { name: "Overall", values: ms.map((m) => s[m].overall_accuracy * 100), colorIndex: 6 }] });
-          const cols = ["method", "questions", "execution_accuracy", "action_accuracy", "overall_accuracy", "runtime_error_rate", "mean_latency_ms"];
-          Object.assign(state.labels, { method: "Phương pháp", questions: "Số câu", execution_accuracy: "Exec. acc", action_accuracy: "Action acc", overall_accuracy: "Overall", runtime_error_rate: "Lỗi chạy", mean_latency_ms: "Độ trễ TB (ms)", query_type: "Loại truy vấn" });
-          wireTable($("#ev-summary"), { kind: "table", columns: cols, rows: ms.map((m) => [m, ...cols.slice(1).map((c) => s[m][c] ?? null)]) },
-            { cell: (col, v) => (col.endsWith("accuracy") || col === "runtime_error_rate") ? (v === null ? "–" : nfmt(v * 100, 1) + "%") : (col === "mean_latency_ms" ? nfmt(v, 0) : (col === "questions" ? String(v) : undefined)) });
+          C.bars($("#ev-methods"), {
+            labels: ms,
+            unit: "%",
+            height: 260,
+            digits: 1,
+            series: [
+              { name: "Execution acc.", values: ms.map((m) => s[m].execution_accuracy * 100) },
+              {
+                name: "Action acc.",
+                values: ms.map((m) => s[m].action_accuracy * 100),
+                colorIndex: 2,
+              },
+              {
+                name: "Overall",
+                values: ms.map((m) => s[m].overall_accuracy * 100),
+                colorIndex: 6,
+              },
+            ],
+          });
+          const cols = [
+            "method",
+            "questions",
+            "execution_accuracy",
+            "action_accuracy",
+            "overall_accuracy",
+            "runtime_error_rate",
+            "mean_latency_ms",
+          ];
+          Object.assign(state.labels, {
+            method: "Phương pháp",
+            questions: "Số câu",
+            execution_accuracy: "Exec. acc",
+            action_accuracy: "Action acc",
+            overall_accuracy: "Overall",
+            runtime_error_rate: "Lỗi chạy",
+            mean_latency_ms: "Độ trễ TB (ms)",
+            query_type: "Loại truy vấn",
+          });
+          wireTable(
+            $("#ev-summary"),
+            {
+              kind: "table",
+              columns: cols,
+              rows: ms.map((m) => [m, ...cols.slice(1).map((c) => s[m][c] ?? null)]),
+            },
+            {
+              cell: (col, v) =>
+                col.endsWith("accuracy") || col === "runtime_error_rate"
+                  ? v === null
+                    ? "–"
+                    : nfmt(v * 100, 1) + "%"
+                  : col === "mean_latency_ms"
+                    ? nfmt(v, 0)
+                    : col === "questions"
+                      ? String(v)
+                      : undefined,
+            },
+          );
           const bt = d.nlp[split].by_type;
-          wireTable($("#ev-types"), bt, { cell: (col, v) => col === "query_type" ? esc(QTYPE[v] || v) : (typeof v === "number") ? `<span style="display:inline-block;min-width:54px;padding:2px 6px;border-radius:5px;background:color-mix(in srgb, var(--series-1) ${Math.round(v * 55)}%, transparent)">${nfmt(v * 100, 0)}%</span>` : undefined });
+          wireTable($("#ev-types"), bt, {
+            cell: (col, v) =>
+              col === "query_type"
+                ? esc(QTYPE[v] || v)
+                : typeof v === "number"
+                  ? `<span style="display:inline-block;min-width:54px;padding:2px 6px;border-radius:5px;background:color-mix(in srgb, var(--series-1) ${Math.round(v * 55)}%, transparent)">${nfmt(v * 100, 0)}%</span>`
+                  : undefined,
+          });
         };
         if (nlpSplits.length) {
-          $$("#ev-split button").forEach((b) => b.addEventListener("click", () => drawNlp(b.dataset.s)));
+          $$("#ev-split button").forEach((b) =>
+            b.addEventListener("click", () => drawNlp(b.dataset.s)),
+          );
           drawNlp(nlpSplits.includes("test") ? "test" : nlpSplits[0]);
         }
         if (d.nlp_lexicon) {
-          const L = d.nlp_lexicon.splits, vs = Object.keys(d.nlp_lexicon.variants);
-          const VN = { full: "Đầy đủ", no_synonyms: "Bỏ đồng nghĩa/viết tắt", no_aliases: "Bỏ alias DN/ngành", no_lexicon: "Bỏ cả hai" };
-          const SPL = { dev: "Dev (60)", test: "Test (60)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)" };
+          const L = d.nlp_lexicon.splits,
+            vs = Object.keys(d.nlp_lexicon.variants);
+          const VN = {
+            full: "Đầy đủ",
+            no_synonyms: "Bỏ đồng nghĩa/viết tắt",
+            no_aliases: "Bỏ alias DN/ngành",
+            no_lexicon: "Bỏ cả hai",
+          };
+          const SPL = {
+            dev: "Dev (60)",
+            test: "Test (60)",
+            stress: "Stress v1 (36)",
+            stress_v2: "Stress v2 (38)",
+          };
           const sp = Object.keys(L);
-          C.bars($("#ev-lexicon"), { labels: vs.map((v) => VN[v] || v), unit: "%", height: 240, digits: 1,
-            series: sp.map((s, i) => ({ name: SPL[s] || s, values: vs.map((v) => L[s][v].overall_accuracy * 100), colorIndex: [0, 2, 6, 3][i] })) });
+          C.bars($("#ev-lexicon"), {
+            labels: vs.map((v) => VN[v] || v),
+            unit: "%",
+            height: 240,
+            digits: 1,
+            series: sp.map((s, i) => ({
+              name: SPL[s] || s,
+              values: vs.map((v) => L[s][v].overall_accuracy * 100),
+              colorIndex: [0, 2, 6, 3][i],
+            })),
+          });
           const cols = ["variant", ...sp];
           Object.assign(state.labels, { variant: "Biến thể", ...SPL });
-          wireTable($("#ev-lexicon-table"), { kind: "table", columns: cols, rows: vs.map((v) => [VN[v] || v, ...sp.map((s) => L[s][v])]) },
-            { cell: (col, v) => (v && typeof v === "object") ? `${nfmt(v.overall_accuracy * 100, 1)}%${v.vs_full.p_value < 0.05 && v.vs_full.lost ? ` <span class="muted">* −${v.vs_full.lost} câu, p=${nfmt(v.vs_full.p_value, 3)}</span>` : ""}` : undefined });
+          wireTable(
+            $("#ev-lexicon-table"),
+            {
+              kind: "table",
+              columns: cols,
+              rows: vs.map((v) => [VN[v] || v, ...sp.map((s) => L[s][v])]),
+            },
+            {
+              cell: (col, v) =>
+                v && typeof v === "object"
+                  ? `${nfmt(v.overall_accuracy * 100, 1)}%${v.vs_full.p_value < 0.05 && v.vs_full.lost ? ` <span class="muted">* −${v.vs_full.lost} câu, p=${nfmt(v.vs_full.p_value, 3)}</span>` : ""}`
+                  : undefined,
+            },
+          );
         }
         if (rb.before && rb.after) {
-          const P = { original: "Gốc", no_diacritics: "Bỏ dấu", lowercase: "Chữ thường", typo: "Lỗi gõ", filler: "Từ đệm", teencode: "Viết tắt", chat_style: "Kiểu chat", chat_style_typo: "Chat + lỗi gõ" };
-          const B = envToObjects(rb.before), A = envToObjects(rb.after), Lm = rb.llm ? envToObjects(rb.llm) : [];
+          const P = {
+            original: "Gốc",
+            no_diacritics: "Bỏ dấu",
+            lowercase: "Chữ thường",
+            typo: "Lỗi gõ",
+            filler: "Từ đệm",
+            teencode: "Viết tắt",
+            chat_style: "Kiểu chat",
+            chat_style_typo: "Chat + lỗi gõ",
+          };
+          const B = envToObjects(rb.before),
+            A = envToObjects(rb.after),
+            Lm = rb.llm ? envToObjects(rb.llm) : [];
           const keys = Object.keys(P).filter((k) => B.some((x) => x.perturbation === k));
-          const get = (arr, k, m) => { const x = arr.find((o) => o.perturbation === k && (!m || o.method === m)); return x ? x.accuracy * 100 : null; };
-          const series = [{ name: "Luật – trước khi sửa", values: keys.map((k) => get(B, k)) },
-                          { name: "Luật – sau khi sửa (nhiễu mới)", values: keys.map((k) => get(A, k)), colorIndex: 2 }];
-          [...new Set(Lm.map((x) => x.method))].forEach((m, i) => series.push({ name: `${m} (mẫu 40)`, values: keys.map((k) => get(Lm, k, m)), colorIndex: [6, 3][i] ?? 4 }));
-          C.bars($("#ev-robust"), { labels: keys.map((k) => P[k]), unit: "%", height: 290, digits: 1, series, values: false });
+          const get = (arr, k, m) => {
+            const x = arr.find((o) => o.perturbation === k && (!m || o.method === m));
+            return x ? x.accuracy * 100 : null;
+          };
+          const series = [
+            { name: "Luật – trước khi sửa", values: keys.map((k) => get(B, k)) },
+            {
+              name: "Luật – sau khi sửa (nhiễu mới)",
+              values: keys.map((k) => get(A, k)),
+              colorIndex: 2,
+            },
+          ];
+          [...new Set(Lm.map((x) => x.method))].forEach((m, i) =>
+            series.push({
+              name: `${m} (mẫu 40)`,
+              values: keys.map((k) => get(Lm, k, m)),
+              colorIndex: [6, 3][i] ?? 4,
+            }),
+          );
+          C.bars($("#ev-robust"), {
+            labels: keys.map((k) => P[k]),
+            unit: "%",
+            height: 290,
+            digits: 1,
+            series,
+            values: false,
+          });
         }
         if (an.cost && $("#ev-cost")) {
           const cost = envToObjects(an.cost).filter((x) => x.split === "test");
-          const cols = ["method", "llm_share", "latency_p50_ms", "latency_p95_ms", "input_tokens_per_q", "output_tokens_per_q"];
-          Object.assign(state.labels, { llm_share: "Gọi LLM", latency_p50_ms: "p50 (ms)", latency_p95_ms: "p95 (ms)", input_tokens_per_q: "Token vào/câu", output_tokens_per_q: "Token ra/câu" });
-          wireTable($("#ev-cost"), { kind: "table", columns: cols, rows: cost.map((x) => cols.map((c) => x[c])) },
-            { cell: (col, v) => col === "llm_share" ? nfmt(v * 100, 0) + "%" : (col === "method" ? undefined : nfmt(v, 0)) });
+          const cols = [
+            "method",
+            "llm_share",
+            "latency_p50_ms",
+            "latency_p95_ms",
+            "input_tokens_per_q",
+            "output_tokens_per_q",
+          ];
+          Object.assign(state.labels, {
+            llm_share: "Gọi LLM",
+            latency_p50_ms: "p50 (ms)",
+            latency_p95_ms: "p95 (ms)",
+            input_tokens_per_q: "Token vào/câu",
+            output_tokens_per_q: "Token ra/câu",
+          });
+          wireTable(
+            $("#ev-cost"),
+            { kind: "table", columns: cols, rows: cost.map((x) => cols.map((c) => x[c])) },
+            {
+              cell: (col, v) =>
+                col === "llm_share"
+                  ? nfmt(v * 100, 0) + "%"
+                  : col === "method"
+                    ? undefined
+                    : nfmt(v, 0),
+            },
+          );
         }
         if (an.errors && $("#ev-errors")) {
-          const ERR = { correct: "Đúng", over_refusal: "Từ chối câu trả lời được", unsupported_answer: "Trả lời câu lẽ ra từ chối", wrong_refusal_type: "Từ chối sai loại", runtime_error: "Mã lỗi", llm_unavailable: "LLM lỗi", wrong_rows: "Sai tập dòng", wrong_values: "Sai giá trị", wrong_scalar: "Sai số đơn", other: "Khác" };
-          const SPL = { dev: "Dev", test: "Test", stress_v1: "Stress v1", stress_v2: "Stress v2", stress_v3: "Chat v3" };
+          const ERR = {
+            correct: "Đúng",
+            over_refusal: "Từ chối câu trả lời được",
+            unsupported_answer: "Trả lời câu lẽ ra từ chối",
+            wrong_refusal_type: "Từ chối sai loại",
+            runtime_error: "Mã lỗi",
+            llm_unavailable: "LLM lỗi",
+            wrong_rows: "Sai tập dòng",
+            wrong_values: "Sai giá trị",
+            wrong_scalar: "Sai số đơn",
+            other: "Khác",
+          };
+          const SPL = {
+            dev: "Dev",
+            test: "Test",
+            stress_v1: "Stress v1",
+            stress_v2: "Stress v2",
+            stress_v3: "Chat v3",
+          };
           const rows = envToObjects(an.errors).filter((x) => x.split !== "dev");
-          const cols = ["split", "method", ...Object.keys(ERR).filter((k) => an.errors.columns.includes(k))];
+          const cols = [
+            "split",
+            "method",
+            ...Object.keys(ERR).filter((k) => an.errors.columns.includes(k)),
+          ];
           Object.assign(state.labels, { split: "Bộ câu hỏi" }, ERR);
-          wireTable($("#ev-errors"), { kind: "table", columns: cols, rows: rows.map((x) => cols.map((c) => x[c])) },
-            { cell: (col, v) => col === "split" ? esc(SPL[v] || v) : (col === "correct" ? `<b>${Math.round(v)}</b>` : (typeof v === "number" ? (v ? `<span class="badge high">${Math.round(v)}</span>` : `<span class="subtle">0</span>`) : undefined)) });
+          wireTable(
+            $("#ev-errors"),
+            { kind: "table", columns: cols, rows: rows.map((x) => cols.map((c) => x[c])) },
+            {
+              cell: (col, v) =>
+                col === "split"
+                  ? esc(SPL[v] || v)
+                  : col === "correct"
+                    ? `<b>${Math.round(v)}</b>`
+                    : typeof v === "number"
+                      ? v
+                        ? `<span class="badge high">${Math.round(v)}</span>`
+                        : `<span class="subtle">0</span>`
+                      : undefined,
+            },
+          );
         }
       };
       const archive = $("#ev-archive");
       if (archive) {
         let drawn = false;
         archive.addEventListener("toggle", () => {
-          if (archive.open && !drawn) { drawLegacy(); drawn = true; }
+          if (archive.open && !drawn) {
+            drawLegacy();
+            drawn = true;
+          }
         });
       }
       if (r.metrics) {
         const m = envToObjects(r.metrics);
-        C.forest($("#ev-risk-forest"), { labels: m.map((x) => `${x.method_id} · ${x.label}`), est: m.map((x) => x.pr_auc), lo: m.map((x) => x.pr_auc_lo), hi: m.map((x) => x.pr_auc_hi), ref: m[0]?.base_rate ?? 0 });
+        C.forest($("#ev-risk-forest"), {
+          labels: m.map((x) => `${x.method_id} · ${x.label}`),
+          est: m.map((x) => x.pr_auc),
+          lo: m.map((x) => x.pr_auc_lo),
+          hi: m.map((x) => x.pr_auc_hi),
+          ref: m[0]?.base_rate ?? 0,
+        });
         const a = envToObjects(r.ablation);
-        if (a.length) C.forest($("#ev-ablation"), { labels: a.map((x) => x.comparison), est: a.map((x) => x.delta_pr_auc), lo: a.map((x) => x.ci_low), hi: a.map((x) => x.ci_high), ref: 0, notes: a.map((x) => `${x.question} · P(Δ≤0) = ${nfmt(x.p_delta_le_0, 3)}`) });
-        const cols = ["method_id", "label", "pr_auc", "roc_auc", "f1", "precision", "recall", "brier", "alerts", "threshold"];
-        wireTable($("#ev-risk-table"), { kind: "table", columns: cols, rows: m.map((x) => cols.map((c) => x[c])) }, { cell: (col, v) => ["pr_auc", "roc_auc", "f1", "precision", "recall", "brier", "threshold"].includes(col) ? nfmt(v, 3) : undefined });
-        const metricCell = (col, v) => ["pr_auc", "roc_auc", "f1", "precision", "recall", "brier"].includes(col) ? nfmt(v, 3) : (col === "base_rate" ? nfmt(v * 100, 1) + "%" : undefined);
-        const pick = (env, keep) => env ? { kind: "table", columns: keep, rows: envToObjects(env).map((x) => keep.map((c) => x[c] ?? null)) } : null;
-        if (r.by_industry) wireTable($("#ev-risk-ind"), pick(r.by_industry, ["industry", "n", "positives", "base_rate", "pr_auc", "recall", "precision"]), { cell: metricCell });
-        if (r.by_role) wireTable($("#ev-risk-role"), pick(r.by_role, ["sample_role", "n", "positives", "base_rate", "pr_auc", "recall"]), { cell: (c, v) => c === "sample_role" ? (ROLE[v] || v) : metricCell(c, v) });
-        if (r.by_period) wireTable($("#ev-risk-period"), pick(r.by_period, ["target_period", "n", "positives", "base_rate", "pr_auc", "recall"]), { cell: metricCell });
+        if (a.length)
+          C.forest($("#ev-ablation"), {
+            labels: a.map((x) => x.comparison),
+            est: a.map((x) => x.delta_pr_auc),
+            lo: a.map((x) => x.ci_low),
+            hi: a.map((x) => x.ci_high),
+            ref: 0,
+            notes: a.map((x) => `${x.question} · P(Δ≤0) = ${nfmt(x.p_delta_le_0, 3)}`),
+          });
+        const cols = [
+          "method_id",
+          "label",
+          "pr_auc",
+          "roc_auc",
+          "f1",
+          "precision",
+          "recall",
+          "brier",
+          "alerts",
+          "threshold",
+        ];
+        wireTable(
+          $("#ev-risk-table"),
+          { kind: "table", columns: cols, rows: m.map((x) => cols.map((c) => x[c])) },
+          {
+            cell: (col, v) =>
+              ["pr_auc", "roc_auc", "f1", "precision", "recall", "brier", "threshold"].includes(col)
+                ? nfmt(v, 3)
+                : undefined,
+          },
+        );
+        const metricCell = (col, v) =>
+          ["pr_auc", "roc_auc", "f1", "precision", "recall", "brier"].includes(col)
+            ? nfmt(v, 3)
+            : col === "base_rate"
+              ? nfmt(v * 100, 1) + "%"
+              : undefined;
+        const pick = (env, keep) =>
+          env
+            ? {
+                kind: "table",
+                columns: keep,
+                rows: envToObjects(env).map((x) => keep.map((c) => x[c] ?? null)),
+              }
+            : null;
+        if (r.by_industry)
+          wireTable(
+            $("#ev-risk-ind"),
+            pick(r.by_industry, [
+              "industry",
+              "n",
+              "positives",
+              "base_rate",
+              "pr_auc",
+              "recall",
+              "precision",
+            ]),
+            { cell: metricCell },
+          );
+        if (r.by_role)
+          wireTable(
+            $("#ev-risk-role"),
+            pick(r.by_role, ["sample_role", "n", "positives", "base_rate", "pr_auc", "recall"]),
+            { cell: (c, v) => (c === "sample_role" ? ROLE[v] || v : metricCell(c, v)) },
+          );
+        if (r.by_period)
+          wireTable(
+            $("#ev-risk-period"),
+            pick(r.by_period, ["target_period", "n", "positives", "base_rate", "pr_auc", "recall"]),
+            { cell: metricCell },
+          );
       }
-    } catch (e) { root.innerHTML = errorBox(e); }
+    } catch (e) {
+      root.innerHTML = errorBox(e);
+    }
   }
 
   // ------------------------------------------------------------------ methodology
@@ -961,16 +1915,49 @@
       const rc = d.risk_config || {};
       const steps = [
         ["Môi trường", "Python 3.10–3.13, cấu hình YAML, kiểm tra phiên bản và đường dẫn dự án."],
-        ["Thu thập", "API công khai CafeF (BCTC quý 2021–2025) và VNDirect (ICB). Lưu snapshot thô có checksum, không ghi đè."],
-        ["Chuẩn hóa", "Ánh xạ chỉ tiêu, kiểm tra cân đối kế toán, chọn một cơ sở báo cáo cho mỗi DN, đánh dấu chất lượng."],
-        ["Đặc trưng", "Bảng df (quý) và dfy (năm), tỷ số tài chính, độ trễ theo period_index, ngày khả dụng ước tính."],
-        ["Benchmark NLP", "120 câu hỏi: 90 cơ bản và 30 tổ hợp, với 7 kiểu diễn đạt (840 lượt mỗi phương pháp). So sánh bộ luật và Gemini bằng kết quả đã lưu; đây là bộ hiệu chỉnh/phát triển, không phải test độc lập."],
-        ["Text-to-Pandas", "Hiểu câu hỏi (luật + schema linking) và/hoặc LLM (Gemini) với schema, từ điển, ví dụ truy hồi, tự sửa lỗi."],
-        ["Tập rủi ro", state.meta?.risk?.dataset_text || "Cửa sổ 4 quý, nhãn LNST<0 và CFO<0 quý sau; chia theo thời gian với embargo."],
-        ["Khai phá mẫu", state.meta?.risk?.mining_text || "Mã hóa 3 bit theo phân vị ngành; liệt kê mẫu liên tiếp dài 2–3; growth rate rủi ro/bình thường."],
-        ["Chọn mô hình", state.meta?.risk?.models_text || "P0, B0–B4, C1: hồi quy logistic + đặc trưng mẫu; chọn bằng PR-AUC validation; ngưỡng F1."],
-        ["Kiểm định cuối", "Chỉ nạp bundle đã lưu; PR-AUC với KTC bootstrap theo DN; ablation ghép cặp."],
-        ["Ứng dụng", "FastAPI + giao diện web: hỏi đáp, hồ sơ DN, cảnh báo, mẫu, đánh giá. Không huấn luyện khi chat."],
+        [
+          "Thu thập",
+          "API công khai CafeF (BCTC quý 2021–2025) và VNDirect (ICB). Lưu snapshot thô có checksum, không ghi đè.",
+        ],
+        [
+          "Chuẩn hóa",
+          "Ánh xạ chỉ tiêu, kiểm tra cân đối kế toán, chọn một cơ sở báo cáo cho mỗi DN, đánh dấu chất lượng.",
+        ],
+        [
+          "Đặc trưng",
+          "Bảng df (quý) và dfy (năm), tỷ số tài chính, độ trễ theo period_index, ngày khả dụng ước tính.",
+        ],
+        [
+          "Benchmark NLP",
+          "120 câu hỏi: 90 cơ bản và 30 tổ hợp, với 7 kiểu diễn đạt (840 lượt mỗi phương pháp). So sánh bộ luật và Gemini bằng kết quả đã lưu; đây là bộ hiệu chỉnh/phát triển, không phải test độc lập.",
+        ],
+        [
+          "Text-to-Pandas",
+          "Hiểu câu hỏi (luật + schema linking) và/hoặc LLM (Gemini) với schema, từ điển, ví dụ truy hồi, tự sửa lỗi.",
+        ],
+        [
+          "Tập rủi ro",
+          state.meta?.risk?.dataset_text ||
+            "Cửa sổ 4 quý, nhãn LNST<0 và CFO<0 quý sau; chia theo thời gian với embargo.",
+        ],
+        [
+          "Khai phá mẫu",
+          state.meta?.risk?.mining_text ||
+            "Mã hóa 3 bit theo phân vị ngành; liệt kê mẫu liên tiếp dài 2–3; growth rate rủi ro/bình thường.",
+        ],
+        [
+          "Chọn mô hình",
+          state.meta?.risk?.models_text ||
+            "P0, B0–B4, C1: hồi quy logistic + đặc trưng mẫu; chọn bằng PR-AUC validation; ngưỡng F1.",
+        ],
+        [
+          "Kiểm định cuối",
+          "Chỉ nạp bundle đã lưu; PR-AUC với KTC bootstrap theo DN; ablation ghép cặp.",
+        ],
+        [
+          "Ứng dụng",
+          "FastAPI + giao diện web: hỏi đáp, hồ sơ DN, cảnh báo, mẫu, đánh giá. Không huấn luyện khi chat.",
+        ],
       ];
       root.innerHTML = `
         <div class="steps">${steps.map(([h, p]) => `<div class="step"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>
@@ -992,38 +1979,94 @@
         <div class="card flush mt"><div class="card-head"><div><h3>Từ điển dữ liệu</h3><p>Các cột trong df/dfy mà trợ lý và LLM được phép dùng</p></div></div><div class="table-wrap short mt" id="m-dict"></div></div>`;
       if (d.coverage) wireTable($("#m-cov"), d.coverage);
       const dict = d.dictionary || {};
-      const rows = Object.entries(dict).map(([k, v]) => [k, typeof v === "string" ? v : (v.description || v.label || ""), typeof v === "object" ? (v.unit || "") : "", typeof v === "object" ? (v.table || "") : ""]);
-      wireTable($("#m-dict"), { kind: "table", columns: ["column", "description", "unit", "table"], rows });
-    } catch (e) { root.innerHTML = errorBox(e); }
+      const rows = Object.entries(dict).map(([k, v]) => [
+        k,
+        typeof v === "string" ? v : v.description || v.label || "",
+        typeof v === "object" ? v.unit || "" : "",
+        typeof v === "object" ? v.table || "" : "",
+      ]);
+      wireTable($("#m-dict"), {
+        kind: "table",
+        columns: ["column", "description", "unit", "table"],
+        rows,
+      });
+    } catch (e) {
+      root.innerHTML = errorBox(e);
+    }
   }
 
   // ------------------------------------------------------------------ global search & theme
   function initSearch() {
-    const input = $("#global-search"), box = $("#search-results");
-    let timer, items = [], focus = -1;
-    const close = () => { box.classList.add("hidden"); focus = -1; };
+    const input = $("#global-search"),
+      box = $("#search-results");
+    let timer,
+      items = [],
+      focus = -1;
+    const close = () => {
+      box.classList.add("hidden");
+      focus = -1;
+    };
     const paint = () => {
-      box.innerHTML = items.map((r, i) => `<button class="${i === focus ? "focus" : ""}" data-t="${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span>${esc(r.short_name || "")}</span><span class="subtle small" style="margin-left:auto">${esc(r.industry || "")}</span></button>`).join("") || `<div class="empty" style="padding:14px">Không tìm thấy</div>`;
+      box.innerHTML =
+        items
+          .map(
+            (r, i) =>
+              `<button class="${i === focus ? "focus" : ""}" data-t="${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span>${esc(r.short_name || "")}</span><span class="subtle small" style="margin-left:auto">${esc(r.industry || "")}</span></button>`,
+          )
+          .join("") || `<div class="empty" style="padding:14px">Không tìm thấy</div>`;
       box.classList.remove("hidden");
     };
     input.addEventListener("input", () => {
       clearTimeout(timer);
       const q = input.value.trim();
-      if (!q) { close(); return; }
+      if (!q) {
+        close();
+        return;
+      }
       timer = setTimeout(async () => {
         const d = await api(`/api/companies?q=${encodeURIComponent(q)}&limit=8`);
-        items = envToObjects(d.table); focus = items.length ? 0 : -1; paint();
+        items = envToObjects(d.table);
+        focus = items.length ? 0 : -1;
+        paint();
       }, 160);
     });
     input.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { focus = Math.min(items.length - 1, focus + 1); paint(); e.preventDefault(); }
-      else if (e.key === "ArrowUp") { focus = Math.max(0, focus - 1); paint(); e.preventDefault(); }
-      else if (e.key === "Enter" && items[focus]) { go(`#/company/${items[focus].ticker}`); input.value = ""; close(); input.blur(); }
-      else if (e.key === "Escape") { close(); input.blur(); }
+      if (e.key === "ArrowDown") {
+        focus = Math.min(items.length - 1, focus + 1);
+        paint();
+        e.preventDefault();
+      } else if (e.key === "ArrowUp") {
+        focus = Math.max(0, focus - 1);
+        paint();
+        e.preventDefault();
+      } else if (e.key === "Enter" && items[focus]) {
+        go(`#/company/${items[focus].ticker}`);
+        input.value = "";
+        close();
+        input.blur();
+      } else if (e.key === "Escape") {
+        close();
+        input.blur();
+      }
     });
-    box.addEventListener("mousedown", (e) => { const b = e.target.closest("[data-t]"); if (b) { go(`#/company/${b.dataset.t}`); input.value = ""; close(); } });
+    box.addEventListener("mousedown", (e) => {
+      const b = e.target.closest("[data-t]");
+      if (b) {
+        go(`#/company/${b.dataset.t}`);
+        input.value = "";
+        close();
+      }
+    });
     input.addEventListener("blur", () => setTimeout(close, 150));
-    document.addEventListener("keydown", (e) => { if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); input.focus(); } });
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "/" &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
+      ) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
   }
   function initTheme() {
     $("#theme-toggle").addEventListener("click", () => {
@@ -1032,7 +2075,9 @@
       localStorage.setItem("fa-theme", next);
       // Redraw visible charts with the new tokens.
       $$(".chart").forEach((c) => c._ro && c._ro.disconnect());
-      Object.keys(rendered).forEach((k) => { if (k !== "assistant") delete rendered[k]; });
+      Object.keys(rendered).forEach((k) => {
+        if (k !== "assistant") delete rendered[k];
+      });
       route();
     });
   }
@@ -1044,9 +2089,14 @@
     try {
       state.meta = await api("/api/meta");
     } catch (e) {
-      $("#page-overview").innerHTML = errorBox(e); $("#page-overview").classList.add("active"); return;
+      $("#page-overview").innerHTML = errorBox(e);
+      $("#page-overview").classList.add("active");
+      return;
     }
-    for (const m of state.meta.metrics) { state.labels[m.id] = m.label; state.units[m.id] = m.unit; }
+    for (const m of state.meta.metrics) {
+      state.labels[m.id] = m.label;
+      state.units[m.id] = m.unit;
+    }
     state.units.net_income_quarter_sum = "tỷ đồng";
     const v = state.meta.versions;
     $("#sidebar-foot").innerHTML = `

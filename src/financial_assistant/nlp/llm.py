@@ -57,7 +57,10 @@ def load_local_env(root) -> list[str]:
         if not line or line.startswith("#") or "=" not in line:
             continue
         name, value = line.split("=", 1)
-        name, value = name.strip().removeprefix("export ").strip(), value.strip().strip('"').strip("'")
+        name, value = (
+            name.strip().removeprefix("export ").strip(),
+            value.strip().strip('"').strip("'"),
+        )
         if name and value and not os.environ.get(name):
             os.environ[name] = value
             loaded.append(name)
@@ -66,8 +69,11 @@ def load_local_env(root) -> list[str]:
 
 def gemini_keys() -> list[str]:
     """All configured Gemini keys, in order: GEMINI_API_KEYS (comma-separated), GEMINI_API_KEY, GOOGLE_API_KEY."""
-    raw = [*os.environ.get("GEMINI_API_KEYS", "").split(","), os.environ.get("GEMINI_API_KEY", ""),
-           os.environ.get("GOOGLE_API_KEY", "")]
+    raw = [
+        *os.environ.get("GEMINI_API_KEYS", "").split(","),
+        os.environ.get("GEMINI_API_KEY", ""),
+        os.environ.get("GOOGLE_API_KEY", ""),
+    ]
     return list(dict.fromkeys(k.strip() for k in raw if k and k.strip()))
 
 
@@ -91,8 +97,11 @@ def make_llm(nlp_config: dict, cache_dir=None):
     provider, model = llm_settings(nlp_config)
     if not credentials_present(provider):
         return None
-    return GeminiClient(model, cache_dir=cache_dir,
-                        min_interval=float(nlp_config.get("gemini_min_interval_seconds", 4.5)))
+    return GeminiClient(
+        model,
+        cache_dir=cache_dir,
+        min_interval=float(nlp_config.get("gemini_min_interval_seconds", 4.5)),
+    )
 
 
 def _retry_seconds(error: dict) -> float | None:
@@ -120,9 +129,18 @@ class GeminiClient:
     stops cleanly. Free-tier quotas are per Google Cloud project: keys of the same project share one quota.
     """
 
-    def __init__(self, model: str = DEFAULT_GEMINI_MODEL, *, timeout: float = 120.0, cache_dir=None,
-                 min_interval: float = 4.5, max_retries: int = 4, temperature: float = 0.0,
-                 transport=None, sleep=time.sleep):
+    def __init__(
+        self,
+        model: str = DEFAULT_GEMINI_MODEL,
+        *,
+        timeout: float = 120.0,
+        cache_dir=None,
+        min_interval: float = 4.5,
+        max_retries: int = 4,
+        temperature: float = 0.0,
+        transport=None,
+        sleep=time.sleep,
+    ):
         self.model, self.timeout, self.temperature = model, timeout, temperature
         self.cache_dir = Path(cache_dir) / model if cache_dir else None
         self.min_interval, self.max_retries = min_interval, max_retries
@@ -137,22 +155,38 @@ class GeminiClient:
         return self._key_index < len(self._keys)
 
     def _post(self, body: dict, key: str) -> dict:
-        request = urllib.request.Request(GEMINI_URL.format(model=self.model), json.dumps(body).encode("utf-8"),
-                                         {"Content-Type": "application/json", "x-goog-api-key": key})
+        request = urllib.request.Request(
+            GEMINI_URL.format(model=self.model),
+            json.dumps(body).encode("utf-8"),
+            {"Content-Type": "application/json", "x-goog-api-key": key},
+        )
         with urllib.request.urlopen(request, timeout=self.timeout) as response:
             return json.load(response)
 
     def _body(self, system: str, messages: list[dict]) -> dict:
-        contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
-                    for m in messages]
-        return {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
-                "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": OUTPUT_SCHEMA,
-                                     "temperature": self.temperature}}
+        contents = [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages
+        ]
+        return {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": contents,
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseJsonSchema": OUTPUT_SCHEMA,
+                "temperature": self.temperature,
+            },
+        }
 
     def _cache_path(self, body: dict) -> Path | None:
         if self.cache_dir is None:
             return None
-        digest = hashlib.sha256(json.dumps([self.model, body], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        digest = hashlib.sha256(
+            json.dumps([self.model, body], sort_keys=True, ensure_ascii=False).encode()
+        ).hexdigest()
         return self.cache_dir / f"{digest}.json"
 
     def complete_json_live(self, system: str, messages: list[dict]) -> LLMReply:
@@ -165,16 +199,28 @@ class GeminiClient:
         path = self._cache_path(body) if use_cache else None
         if path is not None and path.is_file():
             stored = json.loads(path.read_text(encoding="utf-8"))
-            return LLMReply(True, data=stored["data"], input_tokens=stored["input_tokens"],
-                            output_tokens=stored["output_tokens"], latency_ms=stored["latency_ms"],
-                            model=stored["model"], cached=True)
+            return LLMReply(
+                True,
+                data=stored["data"],
+                input_tokens=stored["input_tokens"],
+                output_tokens=stored["output_tokens"],
+                latency_ms=stored["latency_ms"],
+                model=stored["model"],
+                cached=True,
+            )
         started = time.perf_counter()
         attempt = 0
         while True:
             if self._key_index >= len(self._keys):
-                return LLMReply(False, error=("Gemini đã hết hạn mức miễn phí trong ngày trên mọi khóa; chạy lại sau "
-                                              "(câu đã trả lời được lưu đệm, không tốn lượt lại).") if self._keys
-                                else "Chưa cấu hình thông tin xác thực Gemini (GEMINI_API_KEY).")
+                return LLMReply(
+                    False,
+                    error=(
+                        "Gemini đã hết hạn mức miễn phí trong ngày trên mọi khóa; chạy lại sau "
+                        "(câu đã trả lời được lưu đệm, không tốn lượt lại)."
+                    )
+                    if self._keys
+                    else "Chưa cấu hình thông tin xác thực Gemini (GEMINI_API_KEY).",
+                )
             wait = self.min_interval - (time.monotonic() - self._last_call)
             if wait > 0:
                 self._sleep(wait)
@@ -187,32 +233,42 @@ class GeminiClient:
                     error = json.loads(exc.read().decode("utf-8")).get("error", {})
                 except (ValueError, AttributeError):
                     error = {}
-                if exc.code in (401, 403) or (exc.code == 400 and "API key" in error.get("message", "")):
+                if exc.code in (401, 403) or (
+                    exc.code == 400 and "API key" in error.get("message", "")
+                ):
                     if self._next_key():
                         continue
-                    return LLMReply(False, error="Khóa Gemini không hợp lệ hoặc không có quyền (lỗi xác thực).")
+                    return LLMReply(
+                        False, error="Khóa Gemini không hợp lệ hoặc không có quyền (lỗi xác thực)."
+                    )
                 if exc.code == 429 and _daily_quota(error):
                     self._next_key()
-                    continue                      # next key, or the fatal message at the top of the loop
+                    continue  # next key, or the fatal message at the top of the loop
                 if exc.code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
-                    self._sleep(_retry_seconds(error) or min(60.0, 5.0 * 2 ** attempt))
+                    self._sleep(_retry_seconds(error) or min(60.0, 5.0 * 2**attempt))
                     attempt += 1
                     continue
                 if exc.code == 400:
-                    return LLMReply(False, error=f"Yêu cầu không hợp lệ: {error.get('message', '')}"[:400])
+                    return LLMReply(
+                        False, error=f"Yêu cầu không hợp lệ: {error.get('message', '')}"[:400]
+                    )
                 return LLMReply(False, error=f"Lỗi Gemini API {exc.code}.")
             except (urllib.error.URLError, TimeoutError):
                 if attempt < self.max_retries:
-                    self._sleep(min(60.0, 5.0 * 2 ** attempt))
+                    self._sleep(min(60.0, 5.0 * 2**attempt))
                     attempt += 1
                     continue
                 return LLMReply(False, error="Không kết nối được Gemini API.")
         latency = (time.perf_counter() - started) * 1000
         usage = response.get("usageMetadata", {})
-        meta = dict(input_tokens=usage.get("promptTokenCount", 0) or 0,
-                    output_tokens=(usage.get("candidatesTokenCount", 0) or 0) + (usage.get("thoughtsTokenCount", 0) or 0),
-                    cache_read_tokens=usage.get("cachedContentTokenCount", 0) or 0,
-                    latency_ms=latency, model=response.get("modelVersion", self.model))
+        meta = dict(
+            input_tokens=usage.get("promptTokenCount", 0) or 0,
+            output_tokens=(usage.get("candidatesTokenCount", 0) or 0)
+            + (usage.get("thoughtsTokenCount", 0) or 0),
+            cache_read_tokens=usage.get("cachedContentTokenCount", 0) or 0,
+            latency_ms=latency,
+            model=response.get("modelVersion", self.model),
+        )
         candidates = response.get("candidates") or []
         if not candidates:
             reason = (response.get("promptFeedback") or {}).get("blockReason", "không có ứng viên")
@@ -223,14 +279,28 @@ class GeminiClient:
             return LLMReply(False, error="Phản hồi bị cắt do vượt giới hạn token.", **meta)
         if finish not in (None, "STOP"):
             return LLMReply(False, error=f"Mô hình từ chối hoặc dừng ({finish}).", **meta)
-        text = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []) if not p.get("thought"))
+        text = "".join(
+            p.get("text", "")
+            for p in candidate.get("content", {}).get("parts", [])
+            if not p.get("thought")
+        )
         try:
             data = json.loads(text)
         except json.JSONDecodeError:
             return LLMReply(False, error="Phản hồi không phải JSON hợp lệ.", **meta)
         if path is not None:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({"data": data, "input_tokens": meta["input_tokens"],
-                                        "output_tokens": meta["output_tokens"], "latency_ms": latency,
-                                        "model": meta["model"]}, ensure_ascii=False), encoding="utf-8")
+            path.write_text(
+                json.dumps(
+                    {
+                        "data": data,
+                        "input_tokens": meta["input_tokens"],
+                        "output_tokens": meta["output_tokens"],
+                        "latency_ms": latency,
+                        "model": meta["model"],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
         return LLMReply(True, data=data, **meta)

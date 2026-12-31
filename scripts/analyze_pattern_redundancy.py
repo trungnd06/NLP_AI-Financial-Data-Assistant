@@ -46,19 +46,31 @@ def redundancy(root, config, method_ids) -> pd.DataFrame:
             ytr, yva = Xtr_p[name].to_numpy(), Xva_p[name].to_numpy()
             if len(np.unique(ytr)) < 2 or len(np.unique(yva)) < 2:
                 continue
-            model = make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True, add_indicator=True),
-                                  StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))
+            model = make_pipeline(
+                SimpleImputer(strategy="median", keep_empty_features=True, add_indicator=True),
+                StandardScaler(),
+                LogisticRegression(C=1.0, max_iter=5000),
+            )
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 model.fit(train[h_cols].to_numpy(dtype=float), ytr)
                 p = model.predict_proba(validation[h_cols].to_numpy(dtype=float))[:, 1]
-            rows.append({"method_id": mid, "feature": name, "train_rate": float(ytr.mean()),
-                         "validation_rate": float(yva.mean()), "auc_from_H": float(roc_auc_score(yva, p))})
+            rows.append(
+                {
+                    "method_id": mid,
+                    "feature": name,
+                    "train_rate": float(ytr.mean()),
+                    "validation_rate": float(yva.mean()),
+                    "auc_from_H": float(roc_auc_score(yva, p)),
+                }
+            )
     return pd.DataFrame(rows)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--config", default="configs/risk.yaml")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -69,13 +81,26 @@ def main():
     out = _dirs(root, config)["results"]
     out.mkdir(parents=True, exist_ok=True)
     table.to_csv(out / "pattern_redundancy.csv", index=False, encoding="utf-8-sig")
-    summary = (table.groupby("method_id").auc_from_H
-               .agg(patterns="size", median="median", share_ge_095=lambda s: float((s >= 0.95).mean()))
-               .reset_index())
+    summary = (
+        table.groupby("method_id")
+        .auc_from_H.agg(
+            patterns="size", median="median", share_ge_095=lambda s: float((s >= 0.95).mean())
+        )
+        .reset_index()
+    )
     (out / "pattern_redundancy_summary.json").write_text(
-        json.dumps({"risk_version": config["risk_version"], "summary": summary.to_dict("records"),
-                    "note": "ROC-AUC on validation of predicting each pattern indicator from H (B1 features)."},
-                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(
+            {
+                "risk_version": config["risk_version"],
+                "summary": summary.to_dict("records"),
+                "note": "ROC-AUC on validation of predicting each pattern indicator from H (B1 features).",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print(config["risk_version"])
     print(summary.round(3).to_string(index=False))
 

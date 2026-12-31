@@ -26,7 +26,11 @@ def load_setup_config(path: str | Path) -> dict:
         or not versions
         or any(version not in SUPPORTED_PYTHON for version in versions)
     ):
-        raise ValueError("project.python_versions must list supported versions: " + ", ".join(SUPPORTED_PYTHON) + ".")
+        raise ValueError(
+            "project.python_versions must list supported versions: "
+            + ", ".join(SUPPORTED_PYTHON)
+            + "."
+        )
     try:
         ZoneInfo(project["timezone"])
     except (KeyError, TypeError, ZoneInfoNotFoundError) as exc:

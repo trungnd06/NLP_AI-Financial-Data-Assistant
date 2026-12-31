@@ -134,4 +134,15 @@ Tôi đã kiểm tra gói dữ liệu ở môi trường local; chưa xác nhậ
 Dữ liệu được restore trong **build** nên có trong bản triển khai để khởi động lại; không phụ thuộc vào file bạn tải lên khi app đang chạy.
 Cache Gemini tạo lúc chạy có thể mất khi restart/ngủ/redeploy do filesystem tạm của Render Free. Dịch vụ Free cũng có giới hạn giờ chạy dùng chung cho workspace và băng thông/build; xem [giới hạn hiện hành](https://render.com/docs/free).
 
-Dịch vụ đang dùng là bản Oregon: **https://ai-financial-assistant-us.onrender.com/**. Render tự cập nhật mục Deployments trên GitHub; xem [hướng dẫn quản lý Deployments](github-deployments.md).
+Dịch vụ đang dùng là bản Oregon: **https://ai-financial-assistant-us.onrender.com/**. Render tự cập nhật mục Deployments trên GitHub.
+
+
+## GitHub Deployments
+
+Render quản lý environment `main - ai-financial-assistant-us`. Đây là trạng thái triển khai, khác với GitHub Release chứa dữ liệu.
+
+1. Test local rồi push nhánh liên kết với Render.
+2. Theo dõi lần deploy mới của dịch vụ US; khi **Live**, mở web để kiểm tra.
+3. Nếu chưa có deploy, kiểm tra repo/branch và Auto-Deploy trên Render.
+
+Environment `production-us` từng được tạo thủ công có thể xóa trong GitHub → Settings → Environments nếu còn thừa. Chỉ xóa bản ghi cũ đã xác định; không cần tạo workflow đăng ký deployment riêng. Xóa workflow không tự xóa environment đã có. Có thể đặt URL demo trong About → Website của repo.

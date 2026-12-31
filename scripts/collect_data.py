@@ -18,13 +18,19 @@ def main():
     root = get_project_root(Path(__file__))
     result = collect_pilot(root, project_path(root, args.config), allow_network=args.allow_network)
     print(result["summary"].to_string(index=False))
-    print(json.dumps({
-        "dataset_version": result["dataset_version"],
-        "network_requests": result["network_requests"],
-        "inventory_rows": len(result["inventory"]),
-        "feasibility": result["feasibility"],
-        "failed": result["collection_log"].query("status == 'failed'").to_dict("records"),
-    }, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                "dataset_version": result["dataset_version"],
+                "network_requests": result["network_requests"],
+                "inventory_rows": len(result["inventory"]),
+                "feasibility": result["feasibility"],
+                "failed": result["collection_log"].query("status == 'failed'").to_dict("records"),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     if not result["feasibility"]["ready_for_step02"]:
         raise SystemExit(2)
 

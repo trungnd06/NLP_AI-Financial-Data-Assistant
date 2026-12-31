@@ -16,9 +16,16 @@ def main():
     m = out["manifest"]
     print(f"{m['questions']} questions -> {m['by_split']}")
     print("actions:", m["by_action"])
-    print("relabelled no_data (empty gold) by type:",
-          dict(Counter(q["query_type"] for q in out["questions"]
-                       if q["expected_action"] == "no_data" and q["query_type"] != "no_data")))
+    print(
+        "relabelled no_data (empty gold) by type:",
+        dict(
+            Counter(
+                q["query_type"]
+                for q in out["questions"]
+                if q["expected_action"] == "no_data" and q["query_type"] != "no_data"
+            )
+        ),
+    )
 
 
 if __name__ == "__main__":

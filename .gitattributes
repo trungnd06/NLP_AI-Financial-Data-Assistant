@@ -2,3 +2,15 @@
 # endings on every platform, including checkouts with core.autocrlf=true.
 *.json -text
 *.jsonl -text
+
+# Keep formatter output stable in Windows and Linux checkouts.
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+Makefile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

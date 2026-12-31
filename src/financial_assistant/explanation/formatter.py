@@ -13,8 +13,12 @@ from ..nlp.terms import METRICS, metric_label, metric_unit
 # Ratios with revenue in the denominator: a near-zero quarterly revenue makes them explode.
 RATIO_OF_REVENUE = {"net_margin"}
 
-ROLE_TEXT = {"pilot": "mẫu thử", "risk_candidate": "ứng viên rủi ro (chọn mẫu)", "matched_control": "đối chứng cùng ngành",
-             "market_control": "tổng thể thị trường"}
+ROLE_TEXT = {
+    "pilot": "mẫu thử",
+    "risk_candidate": "ứng viên rủi ro (chọn mẫu)",
+    "matched_control": "đối chứng cùng ngành",
+    "market_control": "tổng thể thị trường",
+}
 
 
 def vn_number(value, digits=1) -> str:
@@ -60,9 +64,13 @@ def narrate(frame: dict | None, value, understood: str = "") -> str:
             return f"Kết quả: {vn_number(int(value) if value is not None else None)} doanh nghiệp."
         if intent == "growth" and metrics:
             direction = "tăng" if value is not None and value >= 0 else "giảm"
-            return f"{metric_label(metrics[0])} {direction} {vn_number(abs(value), 2)}% so với kỳ gốc."
+            return (
+                f"{metric_label(metrics[0])} {direction} {vn_number(abs(value), 2)}% so với kỳ gốc."
+            )
         if intent == "industry_agg" and metrics:
-            agg = {"mean": "trung bình", "median": "trung vị", "sum": "tổng"}.get(frame.get("agg"), "")
+            agg = {"mean": "trung bình", "median": "trung vị", "sum": "tổng"}.get(
+                frame.get("agg"), ""
+            )
             industry = (frame.get("industry") or [None, "toàn mẫu"])[1]
             return f"{metric_label(metrics[0]).capitalize()} {agg} của ngành {industry} {period}: {with_unit(value, metrics[0])}."
         if isinstance(value, (int, float)):
@@ -72,7 +80,14 @@ def narrate(frame: dict | None, value, understood: str = "") -> str:
     cols = _metric_cols(table)
     if table.empty:
         return "Không có doanh nghiệp nào thỏa điều kiện trong kỳ được hỏi."
-    name = lambda r: f"{r['ticker']}" + (f" ({r['short_name']})" if "short_name" in r and isinstance(r["short_name"], str) else "")
+    name = lambda r: (
+        f"{r['ticker']}"
+        + (
+            f" ({r['short_name']})"
+            if "short_name" in r and isinstance(r["short_name"], str)
+            else ""
+        )
+    )
     if intent in ("lookup", "compare") and cols:
         parts = []
         for _, r in table.head(6).iterrows():
@@ -85,17 +100,28 @@ def narrate(frame: dict | None, value, understood: str = "") -> str:
             lead = f" {top['ticker']} cao hơn về {_low(metric_label(cols[0]))}."
         return "; ".join(parts) + "." + lead
     if intent == "rank" and cols:
-        items = [f"{i + 1}. {name(r)}: {with_unit(r[cols[-1]], cols[-1])}" for i, (_, r) in enumerate(table.head(5).iterrows())]
+        items = [
+            f"{i + 1}. {name(r)}: {with_unit(r[cols[-1]], cols[-1])}"
+            for i, (_, r) in enumerate(table.head(5).iterrows())
+        ]
         text = f"Xếp hạng {_low(metric_label(cols[-1]))} {period}: " + "; ".join(items) + "."
         if cols[-1] in RATIO_OF_REVENUE and table[cols[-1]].abs().max() > 100:
-            text += (" Lưu ý: tỷ lệ trên 100% thường do doanh thu kỳ đó rất nhỏ (hoặc lãi bất thường), "
-                     "nên xem kèm doanh thu; muốn so sánh ổn định hơn có thể hỏi theo ngành (trung vị).")
+            text += (
+                " Lưu ý: tỷ lệ trên 100% thường do doanh thu kỳ đó rất nhỏ (hoặc lãi bất thường), "
+                "nên xem kèm doanh thu; muốn so sánh ổn định hơn có thể hỏi theo ngành (trung vị)."
+            )
         return text
     if intent == "industry_rank" and cols:
-        items = [f"{i + 1}. {r['industry']}: {with_unit(r[cols[0]], cols[0])} ({vn_number(int(r['companies']))} DN)"
-                 for i, (_, r) in enumerate(table.head(5).iterrows())]
+        items = [
+            f"{i + 1}. {r['industry']}: {with_unit(r[cols[0]], cols[0])} ({vn_number(int(r['companies']))} DN)"
+            for i, (_, r) in enumerate(table.head(5).iterrows())
+        ]
         how = "trung bình" if (frame or {}).get("agg") == "mean" else "trung vị"
-        return f"Xếp hạng ngành theo {how} {_low(metric_label(cols[0]))} {period}: " + "; ".join(items) + "."
+        return (
+            f"Xếp hạng ngành theo {how} {_low(metric_label(cols[0]))} {period}: "
+            + "; ".join(items)
+            + "."
+        )
     if intent in ("filter", "streak"):
         tickers = ", ".join(table.ticker.astype(str).head(15))
         more = f" và {len(table) - 15} mã khác" if len(table) > 15 else ""
@@ -107,21 +133,34 @@ def narrate(frame: dict | None, value, understood: str = "") -> str:
             first, last = s.iloc[0], s.iloc[-1]
             peak = s.loc[s[c].idxmax()]
             time_col = "period" if "period" in table.columns else "year"
-            return (f"{metric_label(c)} của {', '.join(table.ticker.unique())} từ {first[time_col]} "
-                    f"({with_unit(first[c], c)}) đến {last[time_col]} ({with_unit(last[c], c)}); "
-                    f"cao nhất {peak[time_col]} ({with_unit(peak[c], c)}).")
+            return (
+                f"{metric_label(c)} của {', '.join(table.ticker.unique())} từ {first[time_col]} "
+                f"({with_unit(first[c], c)}) đến {last[time_col]} ({with_unit(last[c], c)}); "
+                f"cao nhất {peak[time_col]} ({with_unit(peak[c], c)})."
+            )
     if intent == "best_period" and cols:
         r = table.iloc[0]
         return f"{name(r)} đạt {_low(metric_label(cols[0]))} cực trị vào {r['period']}: {with_unit(r[cols[0]], cols[0])}."
-    if intent == "vs_industry" and {"company_value", "industry_mean"} <= set(table.columns) and metrics:
+    if (
+        intent == "vs_industry"
+        and {"company_value", "industry_mean"} <= set(table.columns)
+        and metrics
+    ):
         r = table.iloc[0]
         diff = r["company_value"] - r["industry_mean"]
-        return (f"{r['ticker']}: {with_unit(r['company_value'], metrics[0])} so với trung bình ngành {r['industry']} "
-                f"{with_unit(r['industry_mean'], metrics[0])} ({'cao' if diff >= 0 else 'thấp'} hơn "
-                f"{vn_number(abs(diff), 2)} điểm).")
+        return (
+            f"{r['ticker']}: {with_unit(r['company_value'], metrics[0])} so với trung bình ngành {r['industry']} "
+            f"{with_unit(r['industry_mean'], metrics[0])} ({'cao' if diff >= 0 else 'thấp'} hơn "
+            f"{vn_number(abs(diff), 2)} điểm)."
+        )
     if intent == "compare_periods" and cols:
-        return "; ".join(f"{r['ticker']} {r.get('period', r.get('year'))}: {with_unit(r[cols[0]], cols[0])}"
-                         for _, r in table.iterrows()) + "."
+        return (
+            "; ".join(
+                f"{r['ticker']} {r.get('period', r.get('year'))}: {with_unit(r[cols[0]], cols[0])}"
+                for _, r in table.iterrows()
+            )
+            + "."
+        )
     return f"Đã tính xong {len(table)} dòng kết quả." + (f" ({understood})" if understood else "")
 
 
@@ -135,16 +174,42 @@ def chart_hint(frame: dict | None, value) -> dict | None:
         return None
     if intent == "trend" and ("period" in value.columns or "year" in value.columns):
         time_col = "period" if "period" in value.columns else "year"
-        return {"type": "line", "x": time_col, "series": "ticker", "y": cols[:2],
-                "unit": metric_unit(cols[0]), "title": metric_label(cols[0])}
+        return {
+            "type": "line",
+            "x": time_col,
+            "series": "ticker",
+            "y": cols[:2],
+            "unit": metric_unit(cols[0]),
+            "title": metric_label(cols[0]),
+        }
     if intent == "industry_rank" and "industry" in value.columns:
-        return {"type": "bar", "x": "industry", "series": None, "y": cols[:1], "unit": metric_unit(cols[0]),
-                "title": f"{'Trung bình' if (frame or {}).get('agg') == 'mean' else 'Trung vị'} "
-                         f"{_low(metric_label(cols[0]))} theo ngành"}
-    if intent in ("rank", "compare", "filter", "streak", "compare_periods") and "ticker" in value.columns and len(value) <= 40:
-        x = "ticker" if intent != "compare_periods" else ("period" if "period" in value.columns else "year")
-        return {"type": "bar", "x": x, "series": "ticker" if intent == "compare_periods" else None,
-                "y": cols[-1:], "unit": metric_unit(cols[-1]), "title": metric_label(cols[-1])}
+        return {
+            "type": "bar",
+            "x": "industry",
+            "series": None,
+            "y": cols[:1],
+            "unit": metric_unit(cols[0]),
+            "title": f"{'Trung bình' if (frame or {}).get('agg') == 'mean' else 'Trung vị'} "
+            f"{_low(metric_label(cols[0]))} theo ngành",
+        }
+    if (
+        intent in ("rank", "compare", "filter", "streak", "compare_periods")
+        and "ticker" in value.columns
+        and len(value) <= 40
+    ):
+        x = (
+            "ticker"
+            if intent != "compare_periods"
+            else ("period" if "period" in value.columns else "year")
+        )
+        return {
+            "type": "bar",
+            "x": x,
+            "series": "ticker" if intent == "compare_periods" else None,
+            "y": cols[-1:],
+            "unit": metric_unit(cols[-1]),
+            "title": metric_label(cols[-1]),
+        }
     return None
 
 
@@ -159,12 +224,23 @@ def risk_level(score: float, threshold: float) -> tuple[str, str]:
 
 
 FEATURE_TEXT = {
-    "net_margin": "biên LN ròng", "debt_to_assets": "nợ/tổng tài sản", "roa": "ROA", "cfo_to_assets": "CFO/tổng tài sản",
-    "accruals_to_assets": "dồn tích/tổng tài sản", "revenue_qoq": "doanh thu so quý trước", "equity_ratio": "vốn CSH/tổng tài sản",
-    "is_loss": "lỗ", "negative_cfo": "CFO âm", "negative_equity": "vốn CSH âm",
-    "revenue_yoy": "doanh thu so cùng kỳ", "net_income": "LNST", "cfo": "CFO", "revenue": "doanh thu",
+    "net_margin": "biên LN ròng",
+    "debt_to_assets": "nợ/tổng tài sản",
+    "roa": "ROA",
+    "cfo_to_assets": "CFO/tổng tài sản",
+    "accruals_to_assets": "dồn tích/tổng tài sản",
+    "revenue_qoq": "doanh thu so quý trước",
+    "equity_ratio": "vốn CSH/tổng tài sản",
+    "is_loss": "lỗ",
+    "negative_cfo": "CFO âm",
+    "negative_equity": "vốn CSH âm",
+    "revenue_yoy": "doanh thu so cùng kỳ",
+    "net_income": "LNST",
+    "cfo": "CFO",
+    "revenue": "doanh thu",
     "ttm_net_income": "LNST 4 quý gần nhất (TTM)",
-    "pat_n_matched": "số mẫu emerging khớp", "pat_max_log_gr": "độ mạnh (log GR) của mẫu khớp",
+    "pat_n_matched": "số mẫu emerging khớp",
+    "pat_max_log_gr": "độ mạnh (log GR) của mẫu khớp",
 }
 
 
@@ -172,6 +248,7 @@ def _pattern_words(pattern: str, bits) -> str:
     if not bits:
         return pattern
     from ..mining.encode import element_text
+
     elements = [e.strip() for e in pattern.split("→")]
     if all(len(e) == len(bits) and set(e) <= {"1", "."} for e in elements):
         return " → ".join(element_text(e, bits) for e in elements)

@@ -1,6 +1,7 @@
 """Resolve project paths without depending on one developer's filesystem."""
 
 from pathlib import Path
+
 try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.10; declared as a conditional dependency.

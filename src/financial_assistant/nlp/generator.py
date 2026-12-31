@@ -42,13 +42,15 @@ class Answer:
     explanation: str | None = None
     assumptions: list = field(default_factory=list)
     frame: dict | None = None
-    source: str = ""                    # rule | llm | none
+    source: str = ""  # rule | llm | none
     attempts: int = 0
     latency_ms: float = 0.0
     llm_input_tokens: int = 0
     llm_output_tokens: int = 0
     llm_cache_read_tokens: int = 0
-    llm_latency_ms: float = 0.0          # API time of the LLM calls (the original time when served from cache)
+    llm_latency_ms: float = (
+        0.0  # API time of the LLM calls (the original time when served from cache)
+    )
     intent: str = "none"
 
     def summary(self) -> dict:
@@ -78,10 +80,22 @@ def describe_frame(frame: QueryFrame) -> str:
     from .terms import metric_label
 
     parts = []
-    names = {"lookup": "Tra cứu", "compare": "So sánh", "rank": "Xếp hạng", "filter": "Lọc", "count": "Đếm",
-             "streak": "Chuỗi quý liên tiếp", "trend": "Diễn biến", "growth": "Tăng trưởng",
-             "compare_periods": "So sánh hai kỳ", "industry_agg": "Tổng hợp ngành", "industry_rank": "Xếp hạng ngành", "vs_industry": "So với ngành",
-             "best_period": "Kỳ cao/thấp nhất", "company_count": "Đếm doanh nghiệp"}
+    names = {
+        "lookup": "Tra cứu",
+        "compare": "So sánh",
+        "rank": "Xếp hạng",
+        "filter": "Lọc",
+        "count": "Đếm",
+        "streak": "Chuỗi quý liên tiếp",
+        "trend": "Diễn biến",
+        "growth": "Tăng trưởng",
+        "compare_periods": "So sánh hai kỳ",
+        "industry_agg": "Tổng hợp ngành",
+        "industry_rank": "Xếp hạng ngành",
+        "vs_industry": "So với ngành",
+        "best_period": "Kỳ cao/thấp nhất",
+        "company_count": "Đếm doanh nghiệp",
+    }
     names["explain_metric"] = "Giải thích chỉ số tài chính"
     parts.append(names.get(frame.intent, frame.intent))
     if frame.metrics:
@@ -95,7 +109,10 @@ def describe_frame(frame: QueryFrame) -> str:
     if frame.period:
         parts.append(frame.period.label)
     if frame.condition:
-        parts.append("điều kiện " + condition_text(frame.condition_expression or frame.condition, metric_label))
+        parts.append(
+            "điều kiện "
+            + condition_text(frame.condition_expression or frame.condition, metric_label)
+        )
     if frame.n_consecutive:
         parts.append(f"{frame.n_consecutive} quý liên tiếp")
     if frame.k and frame.intent in ("rank", "industry_rank"):
@@ -104,8 +121,17 @@ def describe_frame(frame: QueryFrame) -> str:
 
 
 class TextToPandas:
-    def __init__(self, frames: dict, catalog: Catalog, runner, *, dictionary: dict | None = None,
-                 examples: list | None = None, llm: LLMClient | None = None, max_repairs: int = 2):
+    def __init__(
+        self,
+        frames: dict,
+        catalog: Catalog,
+        runner,
+        *,
+        dictionary: dict | None = None,
+        examples: list | None = None,
+        llm: LLMClient | None = None,
+        max_repairs: int = 2,
+    ):
         self.frames, self.catalog, self.runner = frames, catalog, runner
         self.dictionary = dictionary or {}
         self.retriever = ExampleRetriever(examples or [])
@@ -119,9 +145,17 @@ class TextToPandas:
     def _rule(self, question: str) -> Answer:
         started = time.perf_counter()
         frame = self.parse(question)
-        answer = Answer(question, "rule_based", frame.action, frame=frame.to_dict(), source="rule",
-                        message=frame.message, assumptions=list(frame.assumptions), intent=frame.intent,
-                        understood=describe_frame(frame) if frame.action == "execute" else "")
+        answer = Answer(
+            question,
+            "rule_based",
+            frame.action,
+            frame=frame.to_dict(),
+            source="rule",
+            message=frame.message,
+            assumptions=list(frame.assumptions),
+            intent=frame.intent,
+            understood=describe_frame(frame) if frame.action == "execute" else "",
+        )
         if frame.action == "explain":
             answer.explanation, answer.message = frame.message, None
             answer.understood, answer.source = describe_frame(frame), "knowledge"
@@ -142,7 +176,10 @@ class TextToPandas:
         answer.value = result.value
         if empty_result(result.value, answer.intent if answer.source == "rule" else None):
             answer.action = "no_data"
-            answer.message = answer.message or "Không có số liệu phù hợp với điều kiện/kỳ được hỏi trong dữ liệu."
+            answer.message = (
+                answer.message
+                or "Không có số liệu phù hợp với điều kiện/kỳ được hỏi trong dữ liệu."
+            )
         else:
             answer.action = "execute"
         return result
@@ -151,8 +188,13 @@ class TextToPandas:
     def _system_prompt(self, with_dictionary: bool) -> str:
         if with_dictionary not in self._system:
             self._system[with_dictionary] = build_system_prompt(
-                self.frames["df"], self.frames["dfy"], self.dictionary, self.catalog.latest_period,
-                self.catalog.years, with_dictionary=with_dictionary)
+                self.frames["df"],
+                self.frames["dfy"],
+                self.dictionary,
+                self.catalog.latest_period,
+                self.catalog.years,
+                with_dictionary=with_dictionary,
+            )
         return self._system[with_dictionary]
 
     def _llm(self, question: str, method: str) -> Answer:
@@ -167,7 +209,11 @@ class TextToPandas:
         if method == "llm_full":
             shots = self.retriever.top(question, k=6)
             if shots:
-                content += "Ví dụ đã kiểm chứng:\n\n" + "\n\n".join(format_example(s) for s in shots) + "\n\n"
+                content += (
+                    "Ví dụ đã kiểm chứng:\n\n"
+                    + "\n\n".join(format_example(s) for s in shots)
+                    + "\n\n"
+                )
         content += f"Câu hỏi: {question}\nTrả về JSON."
         messages = [{"role": "user", "content": content}]
         repairs = self.max_repairs if method == "llm_full" else 0
@@ -191,41 +237,69 @@ class TextToPandas:
             answer.code = data.get("code", "") if answer.action == "execute" else ""
             if answer.action == "explain":
                 answer.intent = "explain_metric"
-                answer.frame = QueryFrame(question, action="explain", intent="explain_metric").to_dict()
+                answer.frame = QueryFrame(
+                    question, action="explain", intent="explain_metric"
+                ).to_dict()
                 answer.explanation, answer.message = answer.message, None
                 if not answer.explanation:
-                    answer.action, answer.message = "clarify", "Bạn muốn tìm hiểu khái niệm tài chính nào?"
+                    answer.action, answer.message = (
+                        "clarify",
+                        "Bạn muốn tìm hiểu khái niệm tài chính nào?",
+                    )
             if answer.action != "execute":
                 break
             result = self._run(answer)
             if result.ok:
                 break
-            messages += [{"role": "assistant", "content": json.dumps(data, ensure_ascii=False)},
-                         {"role": "user", "content": f"Mã chạy lỗi: {result.error}\nHãy sửa và trả lại JSON đầy đủ. "
-                                                     "Không thay đổi dữ liệu để né lỗi."}]
+            messages += [
+                {"role": "assistant", "content": json.dumps(data, ensure_ascii=False)},
+                {
+                    "role": "user",
+                    "content": f"Mã chạy lỗi: {result.error}\nHãy sửa và trả lại JSON đầy đủ. "
+                    "Không thay đổi dữ liệu để né lỗi.",
+                },
+            ]
         # End-to-end time with the real API time, also when the answer is replayed from the cache.
-        answer.latency_ms = (time.perf_counter() - started) * 1000 - live_api_ms + answer.llm_latency_ms
+        answer.latency_ms = (
+            (time.perf_counter() - started) * 1000 - live_api_ms + answer.llm_latency_ms
+        )
         return answer
 
     def _explain(self, question: str, frame: QueryFrame, method: str) -> Answer:
         """A text-only path: a model reply can never execute code here."""
         started = time.perf_counter()
-        answer = Answer(question, method, "explain", explanation=explain(frame.metrics),
-                        understood=describe_frame(frame), frame=frame.to_dict(),
-                        source="knowledge", intent="explain_metric")
+        answer = Answer(
+            question,
+            method,
+            "explain",
+            explanation=explain(frame.metrics),
+            understood=describe_frame(frame),
+            frame=frame.to_dict(),
+            source="knowledge",
+            intent="explain_metric",
+        )
         if method != "rule_based" and self.llm is not None:
-            reply = self.llm.complete_json(explanation_prompt(frame.metrics),
-                                          [{"role": "user", "content": question}])
+            reply = self.llm.complete_json(
+                explanation_prompt(frame.metrics), [{"role": "user", "content": question}]
+            )
             answer.attempts = 1
-            answer.llm_input_tokens, answer.llm_output_tokens = reply.input_tokens, reply.output_tokens
-            answer.llm_cache_read_tokens, answer.llm_latency_ms = reply.cache_read_tokens, reply.latency_ms
+            answer.llm_input_tokens, answer.llm_output_tokens = (
+                reply.input_tokens,
+                reply.output_tokens,
+            )
+            answer.llm_cache_read_tokens, answer.llm_latency_ms = (
+                reply.cache_read_tokens,
+                reply.latency_ms,
+            )
             data = reply.data if reply.ok and isinstance(reply.data, dict) else {}
             text = data.get("message")
             if data.get("action") == "explain" and isinstance(text, str) and text.strip():
                 answer.explanation, answer.source = text.strip(), "llm"
                 answer.understood = data.get("understood") or answer.understood
             else:
-                answer.assumptions.append("Phần giải thích được cung cấp từ từ điển chỉ số của dự án.")
+                answer.assumptions.append(
+                    "Phần giải thích được cung cấp từ từ điển chỉ số của dự án."
+                )
         answer.latency_ms = (time.perf_counter() - started) * 1000
         return answer
 
@@ -242,7 +316,10 @@ class TextToPandas:
             return self._llm(question, method)
         rule = self._rule(question)
         rule.method = "hybrid"
-        confident = rule.action in ("execute", "no_data", "out_of_scope") or rule.intent in ("risk", "risk_explain")
+        confident = rule.action in ("execute", "no_data", "out_of_scope") or rule.intent in (
+            "risk",
+            "risk_explain",
+        )
         if confident or self.llm is None:
             return rule
         llm = self._llm(question, "llm_full")
@@ -251,7 +328,12 @@ class TextToPandas:
             return rule
         llm.frame = rule.frame
         if llm.action == "explain":
-            llm.frame = {**(rule.frame or {}), "action": "explain", "intent": "explain_metric", "period": None}
+            llm.frame = {
+                **(rule.frame or {}),
+                "action": "explain",
+                "intent": "explain_metric",
+                "period": None,
+            }
             llm.intent = "explain_metric"
         llm.latency_ms += rule.latency_ms
         return llm

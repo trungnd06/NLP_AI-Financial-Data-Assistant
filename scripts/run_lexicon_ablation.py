@@ -41,14 +41,28 @@ def main():
     root = get_project_root(Path(__file__))
     app, ev = load_configs(root)
     data = load_analytics(root, app["feature_version"])
-    frames = {"df": data["df"].drop(columns=["available_at", "period_end"], errors="ignore"), "dfy": data["dfy"]}
+    frames = {
+        "df": data["df"].drop(columns=["available_at", "period_end"], errors="ignore"),
+        "dfy": data["dfy"],
+    }
     questions, truths = load_benchmark(root, ev["benchmark_version"])
-    sets = {"dev": questions["dev"], "test": questions["test"],
-            "stress": read_jsonl(project_path(root, "evaluation/questions/nlp_stress_v1/stress.jsonl")),
-            "stress_v2": read_jsonl(project_path(root, "evaluation/questions/nlp_stress_v2/stress.jsonl"))}
+    sets = {
+        "dev": questions["dev"],
+        "test": questions["test"],
+        "stress": read_jsonl(project_path(root, "evaluation/questions/nlp_stress_v1/stress.jsonl")),
+        "stress_v2": read_jsonl(
+            project_path(root, "evaluation/questions/nlp_stress_v2/stress.jsonl")
+        ),
+    }
     for version in ("nlp_stress_v1", "nlp_stress_v2"):
-        truths.update({t["question_id"]: t for t in
-                       read_jsonl(project_path(root, f"evaluation/questions/{version}/ground_truth.jsonl"))})
+        truths.update(
+            {
+                t["question_id"]: t
+                for t in read_jsonl(
+                    project_path(root, f"evaluation/questions/{version}/ground_truth.jsonl")
+                )
+            }
+        )
     rows = []
     with SandboxRunner(frames, timeout=app["nlp"]["sandbox_timeout_seconds"]) as runner:
         for variant in VARIANTS:
@@ -57,7 +71,9 @@ def main():
                 t2p = TextToPandas(frames, catalog, runner, llm=None)
                 for split, qs in sets.items():
                     for q in qs:
-                        row = score_answer(q, truths[q["question_id"]], t2p.answer(q["question"], "rule_based"), ev)
+                        row = score_answer(
+                            q, truths[q["question_id"]], t2p.answer(q["question"], "rule_based"), ev
+                        )
                         row.update(variant=variant, split=split, question=q["question"])
                         rows.append(row)
             print(f"  {variant}: done")
@@ -74,15 +90,38 @@ def main():
         for variant, group in part.groupby("variant", sort=False):
             other = group.set_index("question_id").correct.reindex(base.index)
             summary[split][variant] = {**summarize(group), "vs_full": mcnemar(base, other)}
-    table = pd.DataFrame({(s, v): {"accuracy": summary[s][v]["overall_accuracy"]} for s in summary for v in summary[s]}).T
+    table = pd.DataFrame(
+        {
+            (s, v): {"accuracy": summary[s][v]["overall_accuracy"]}
+            for s in summary
+            for v in summary[s]
+        }
+    ).T
     table.to_csv(out / "accuracy.csv", encoding="utf-8-sig")
-    (out / "summary.json").write_text(json.dumps({
-        "created_at": utc_now(), "method": "rule_based", "variants": VARIANTS, "lexicon_size": lexicon_size(),
-        "note": "Post-hoc analysis; no component was tuned on these numbers. McNemar exact test vs full.",
-        "splits": summary}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "summary.json").write_text(
+        json.dumps(
+            {
+                "created_at": utc_now(),
+                "method": "rule_based",
+                "variants": VARIANTS,
+                "lexicon_size": lexicon_size(),
+                "note": "Post-hoc analysis; no component was tuned on these numbers. McNemar exact test vs full.",
+                "splits": summary,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     for split in summary:
-        print(split, {v: (round(s["overall_accuracy"], 3), s["vs_full"]["lost"], s["vs_full"]["p_value"])
-                      for v, s in summary[split].items()})
+        print(
+            split,
+            {
+                v: (round(s["overall_accuracy"], 3), s["vs_full"]["lost"], s["vs_full"]["p_value"])
+                for v, s in summary[split].items()
+            },
+        )
 
 
 if __name__ == "__main__":

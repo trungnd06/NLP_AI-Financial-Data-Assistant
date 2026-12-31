@@ -1,7 +1,7 @@
 # Lối tắt cho pipeline. Trên Windows dùng Git Bash/MSYS make, hoặc chạy trực tiếp các lệnh python bên dưới.
 PY ?= python -X utf8
 
-.PHONY: install data replay features benchmark nlp-dev risk nlp-test stress stress-llm lexicon robustness analyze report all app test notebooks
+.PHONY: install data replay features benchmark nlp-dev risk risk-legacy nlp-test stress stress-llm lexicon robustness analyze report all app test notebooks lint format frontend-check
 
 install:
 	$(PY) -m pip install -e ".[all]"
@@ -28,10 +28,12 @@ benchmark:       ## bước 04
 nlp-dev:         ## bước 05 (chỉ dev)
 	$(PY) scripts/evaluate_nlp.py --split dev
 
-risk:            ## bước 06–09 + chấm điểm suy luận + phân tích độ nhạy hậu kiểm (buộc giữ mẫu)
+risk:            ## pipeline cảnh báo đang phục vụ trên web
+	$(PY) scripts/run_risk_pipeline.py --config configs/risk_v3.yaml
+
+risk-legacy:     ## tái lập giao thức cũ khi cần
 	$(PY) scripts/run_risk_pipeline.py
 	$(PY) scripts/run_risk_sensitivity.py
-	$(PY) scripts/run_risk_pipeline.py --config configs/risk_v3.yaml   # v3: độ phủ, mẫu itemset 8 quý, nhãn khởi phát
 
 nlp-test:        ## bước 09 NLP (test đóng băng, chạy một lần)
 	$(PY) scripts/evaluate_nlp.py --split test --final
@@ -58,10 +60,9 @@ robustness:      ## nhiễu giữ nguyên nghĩa: bản đóng băng (v1) + bả
 analyze:         ## McNemar ghép cặp + Holm, phân loại lỗi, chi phí/độ trễ (chỉ đọc kết quả đã lưu)
 	$(PY) scripts/analyze_nlp.py
 
-report:          ## bước 11 + gói Overleaf
+report:          ## bước 11: bảng và hình cục bộ
 	$(PY) scripts/export_report.py
 	$(PY) scripts/make_architecture_figure.py
-	$(PY) scripts/package_reports.py
 
 all: features benchmark nlp-dev risk nlp-test stress lexicon robustness analyze report
 
@@ -72,4 +73,15 @@ test:
 	$(PY) -m pytest -q
 
 notebooks:
-	cd scripts && $(PY) check_notebooks.py
+	$(PY) scripts/check_notebooks.py
+
+lint:
+	$(PY) -m ruff check src app scripts tests
+	$(PY) -m ruff format --check src app scripts tests
+
+format:
+	$(PY) -m ruff format src app scripts tests
+
+frontend-check:
+	npm run format:check
+	npm test

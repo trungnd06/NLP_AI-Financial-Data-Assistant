@@ -28,15 +28,25 @@ def runtime_paths(root):
     risk = yaml.safe_load((root / config["risk_config"]).read_text(encoding="utf-8"))
     fv, rv, bv = config["feature_version"], risk["risk_version"], config["benchmark_version"]
     feature = f"data/features/{fv}"
-    required = {f"{feature}/{name}" for name in (
-        "analytics.parquet", "annual.parquet", "companies.parquet", "data_dictionary.json",
-    )}
+    required = {
+        f"{feature}/{name}"
+        for name in (
+            "analytics.parquet",
+            "annual.parquet",
+            "companies.parquet",
+            "data_dictionary.json",
+        )
+    }
     required.add(f"data/features/{risk['feature_version']}/risk/{rv}/scores.parquet")
     optional = {f"{feature}/coverage_by_industry.csv"}
     for split in ("dev", "test", "stress", "stress_v2", "stress_v3"):
-        optional.update(f"evaluation/results/{bv}/nlp_{split}/{name}" for name in (
-            "summary.json", "accuracy_by_query_type.csv",
-        ))
+        optional.update(
+            f"evaluation/results/{bv}/nlp_{split}/{name}"
+            for name in (
+                "summary.json",
+                "accuracy_by_query_type.csv",
+            )
+        )
     for folder, names in {
         "nlp_robustness_prefix": ["accuracy.csv"],
         "nlp_robustness": ["accuracy_salt-v2.csv"],
@@ -44,10 +54,17 @@ def runtime_paths(root):
         "nlp_ablation": ["summary.json"],
     }.items():
         optional.update(f"evaluation/results/{bv}/{folder}/{name}" for name in names)
-    optional.update(f"evaluation/results/{rv}/final/{name}" for name in (
-        "risk_metrics.csv", "ablation_deltas.csv", "by_industry.csv", "by_sample_role.csv",
-        "by_target_period.csv", "manifest.json",
-    ))
+    optional.update(
+        f"evaluation/results/{rv}/final/{name}"
+        for name in (
+            "risk_metrics.csv",
+            "ablation_deltas.csv",
+            "by_industry.csv",
+            "by_sample_role.csv",
+            "by_target_period.csv",
+            "manifest.json",
+        )
+    )
     optional.add(f"evaluation/results/{rv}/risk_validation.csv")
     return required, optional, f"evaluation/results/{bv}/nlp_robustness/"
 
@@ -55,9 +72,13 @@ def runtime_paths(root):
 def allowed_name(name, required, optional, robust_prefix):
     if name in required | optional:
         return True
-    return name.startswith(robust_prefix) and re.fullmatch(
-        r"accuracy_[A-Za-z0-9_.-]*llm[A-Za-z0-9_.-]*_salt-v2\.csv", name[len(robust_prefix):]
-    ) is not None
+    return (
+        name.startswith(robust_prefix)
+        and re.fullmatch(
+            r"accuracy_[A-Za-z0-9_.-]*llm[A-Za-z0-9_.-]*_salt-v2\.csv", name[len(robust_prefix) :]
+        )
+        is not None
+    )
 
 
 def digest(path):
@@ -73,8 +94,10 @@ def pack(root, output):
     missing = sorted(name for name in required if not (root / name).is_file())
     if missing:
         raise ValueError("Missing runtime inputs:\n" + "\n".join(missing))
-    optional.update(p.relative_to(root).as_posix() for p in
-                    (root / robust_prefix).glob("accuracy_*llm*_salt-v2.csv"))
+    optional.update(
+        p.relative_to(root).as_posix()
+        for p in (root / robust_prefix).glob("accuracy_*llm*_salt-v2.csv")
+    )
     names = sorted(required | {name for name in optional if (root / name).is_file()})
     if sum((root / name).stat().st_size for name in names) > MAX_BYTES:
         raise ValueError("Runtime snapshot exceeds 100 MiB; inspect inputs before deploying.")
@@ -85,7 +108,9 @@ def pack(root, output):
     checksum = digest(output)
     output.with_suffix(".sha256").write_text(checksum + "\n", encoding="ascii")
     output.with_suffix(".files.txt").write_text("\n".join(names) + "\n", encoding="utf-8")
-    print(f"Created: {output}\nFiles: {len(names)}\nSize: {output.stat().st_size / 1048576:.2f} MiB")
+    print(
+        f"Created: {output}\nFiles: {len(names)}\nSize: {output.stat().st_size / 1048576:.2f} MiB"
+    )
     print(f"RUNTIME_DATA_SHA256={checksum}")
     return checksum
 
@@ -94,7 +119,9 @@ def extract(root, archive_path, expected):
     if not re.fullmatch(r"[0-9a-fA-F]{64}", expected):
         raise ValueError("RUNTIME_DATA_SHA256 must contain the 64-character SHA-256 from pack.")
     if digest(archive_path) != expected.lower():
-        raise ValueError("Snapshot checksum mismatch; verify URL and SHA-256 belong to the same ZIP.")
+        raise ValueError(
+            "Snapshot checksum mismatch; verify URL and SHA-256 belong to the same ZIP."
+        )
     required, optional, robust_prefix = runtime_paths(root)
     with zipfile.ZipFile(archive_path) as archive:
         members = archive.infolist()
@@ -121,7 +148,9 @@ def restore(root):
     url = os.environ.get("RUNTIME_DATA_URL", "").strip()
     checksum = os.environ.get("RUNTIME_DATA_SHA256", "").strip()
     if urllib.parse.urlsplit(url).scheme != "https":
-        raise ValueError("Set RUNTIME_DATA_URL to an HTTPS direct download URL for render-runtime.zip.")
+        raise ValueError(
+            "Set RUNTIME_DATA_URL to an HTTPS direct download URL for render-runtime.zip."
+        )
     if not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
         raise ValueError("Set RUNTIME_DATA_SHA256 to the checksum printed by pack.")
     request = urllib.request.Request(url, headers={"User-Agent": "financial-assistant-render/1.0"})
@@ -149,9 +178,13 @@ def main():
         else:
             restore(ROOT)
     except urllib.error.HTTPError as exc:
-        raise SystemExit(f"Snapshot download failed (HTTP {exc.code}); check the direct URL.") from None
+        raise SystemExit(
+            f"Snapshot download failed (HTTP {exc.code}); check the direct URL."
+        ) from None
     except urllib.error.URLError:
-        raise SystemExit("Snapshot download failed; check the URL and network availability.") from None
+        raise SystemExit(
+            "Snapshot download failed; check the URL and network availability."
+        ) from None
     except (ValueError, FileNotFoundError, zipfile.BadZipFile) as exc:
         raise SystemExit(str(exc)) from None
 

@@ -1,0 +1,12 @@
+{
+  "name": "financial-data-assistant-ui",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"app/static/**/*.{js,css,html}\" \"tests/app/*.cjs\"",
+    "format:check": "prettier --check \"app/static/**/*.{js,css,html}\" \"tests/app/*.cjs\"",
+    "test": "node tests/app/test_conversation_ui.cjs && node tests/app/test_evaluation_ui.cjs && node tests/app/test_risk_radar.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

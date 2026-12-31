@@ -1,55 +1,71 @@
-# Benchmark
+# Benchmark NLP
 
-Benchmark đánh giá bộ luật và Gemini `llm_full` trên **120 mục: 90 cơ bản / 30 tổ hợp**, với bảy kiểu diễn đạt: câu gốc, không dấu, viết thường, gõ sai chính tả, thêm từ đệm, teencode/viết tắt và văn nói kiểu chat. Mỗi phương pháp có 840 đầu vào, dùng cùng gold, snapshot và cách chấm theo kết quả thực thi.
+Bộ hiện hành so sánh bộ luật với Gemini `llm_full` trên **120 mục** (90 cơ bản, 30 tổ hợp), mỗi mục có bảy cách diễn đạt. Mỗi phương pháp có **840 đầu vào**, dùng chung snapshot, đáp án và cách chấm.
 
-Đây là bộ **development/calibration** gồm các câu đã biết, không phải phép đo held-out độc lập. Không chọn/bỏ câu theo đúng/sai và không ép điểm ở bộ chấm.
+Đây là bộ **phát triển/hiệu chỉnh** từ các câu đã biết. Bảy biến thể của một mục có tương quan, nên kết quả không phải phép đo held-out độc lập hoặc điểm hội thoại nhiều lượt trên web.
+
+## Kết quả đã lưu
+
+| Kiểu | Bộ luật | Gemini |
+| --- | ---: | ---: |
+| Câu gốc | 97/120 — 80,8% | 115/120 — 95,8% |
+| Không dấu | 97/120 — 80,8% | 116/120 — 96,7% |
+| Viết thường | 96/120 — 80,0% | 112/120 — 93,3% |
+| Gõ sai chính tả | 97/120 — 80,8% | 114/120 — 95,0% |
+| Thêm từ đệm | 97/120 — 80,8% | 114/120 — 95,0% |
+| Teencode/viết tắt | 96/120 — 80,0% | 116/120 — 96,7% |
+| Văn nói kiểu chat | 95/120 — 79,2% | 106/120 — 88,3% |
+| **Tổng** | **675/840 — 80,4%** | **793/840 — 94,4%** |
+
+- [Kết quả bộ luật](../reports/benchmark/RESULTS.md).
+- [So sánh và biểu đồ](../reports/benchmark/gemini_llm_full/RESULTS.md).
+- `reports/benchmark/gemini_llm_full/checkpoint.jsonl`: dự đoán từng lượt.
+- `completion_audit.json`: kiểm tra đủ 840 dự đoán; `run_manifest.json`: model và checksum đầu vào.
+
+Cả bảy kiểu Gemini lấy từ checkpoint hoàn tất. Các tỷ lệ tổng hợp cũ trong `external_results.json` chỉ được giữ làm thông tin nguồn, không thay thế các dự đoán đã đủ.
 
 ## Dữ liệu và cách chấm
 
-`evaluation/questions/benchmark/` lưu câu hỏi, đáp án chuẩn, các biến thể và manifest checksum. Nhóm cơ bản gồm 60 mục test cùng 30 mục dev chọn theo loại truy vấn/ID; nhóm tổ hợp lấy ba mục mỗi họ supported theo vị trí cố định. Các tập nguồn được ghi trong manifest để truy xuất thiết kế. Chuẩn hóa kỳ `YYYYQn` thành `quý n/YYYY`, giữ nguyên gold.
+`evaluation/questions/benchmark/` lưu câu hỏi, gold, biến thể, ví dụ và manifest. Nhóm cơ bản gồm 60 mục test cùng 30 mục dev của bộ khuôn mẫu; nhóm tổ hợp lấy ba mục theo ID của mỗi họ supported. Kỳ `YYYYQn` được chuẩn hóa thành `quý n/YYYY`, giữ nguyên đáp án.
 
-ID câu hỏi, nội dung đầu vào, gold và chữ ký checkpoint được giữ ổn định. Bộ chấm kiểm tra hành động, tập dòng, thứ tự và các cột chỉ tiêu theo answer_spec; không dùng một cột số bất kỳ để chấm thay.
+Một lượt đúng phải khớp hành động; với `execute`, còn phải khớp tập dòng, khóa, thứ tự khi cần và các cột chỉ tiêu theo `answer_spec`. Mã chạy được nhưng trả sai chỉ tiêu hoặc phạm vi vẫn bị tính sai. Gemini `llm_full` sinh mã từ schema, từ điển và ví dụ; đây là phương pháp thí nghiệm, khác chế độ `gemini` gọi API cho mọi lượt trên web.
 
-## Kết quả
-
-Lần chạy Gemini hiện đã hoàn tất **840/840 lượt**; giữ nguyên 491 kết quả đầu và chạy tiếp 349 lượt. Gemini đúng **793/840 (94,4%)**, bộ luật đúng **675/840 (80,4%)**. Cả bảy kiểu trong bảng và biểu đồ đều lấy từ checkpoint, không dùng các tỷ lệ tổng hợp cũ. `completion_audit.json` lưu kết quả kiểm tra.
-
-- [Bộ luật](../reports/benchmark/RESULTS.md): bảng, CSV từng lượt và biểu đồ bảy kiểu.
-- [So sánh luật và Gemini](../reports/benchmark/gemini_llm_full/RESULTS.md): đủ bảy kiểu; có bản [PNG](../reports/benchmark/gemini_llm_full/comparison.png), PDF, SVG và CSV trong cùng thư mục.
-- `external_results.json` lưu bốn tỷ lệ Gemini người dùng đã chạy ở máy khác: **94,5%; 96,5%; 97,0%; 94,3%**. `comparison.summary.json` ghi nguồn theo từng kiểu và ưu tiên checkpoint đã đủ 120 câu. Tỷ lệ từ máy khác chỉ dùng cho kiểu chưa hoàn tất; không suy ra số câu đúng hoặc tạo checkpoint từ tỷ lệ tổng hợp.
-- `gemini_llm_full/checkpoint.jsonl` và `summary.json` lưu tiến độ thực có trên máy này. `run_manifest.json` giữ nguyên hợp đồng của lần đo, gồm model, nguồn code và các checksum.
-
-Trang Đánh giá đọc kết quả từ `reports/benchmark/`, hiển thị so sánh đủ bảy kiểu và nguồn kết quả Gemini.
-
-## Xuất lại biểu đồ, không gọi API
-
-```powershell
-python scripts/plot_benchmark_comparison.py
-```
-
-Kiểm tra lại các dự đoán đã lưu bằng bộ chấm, không gọi API:
-
-```powershell
-python scripts/export_benchmark_comparison.py
-```
-
-Lệnh kiểm tra checkpoint xuất báo cáo cục bộ riêng. Sau khi chạy thêm, dùng lệnh vẽ biểu đồ để cập nhật bảng so sánh từ các kiểu đã hoàn tất; file tỷ lệ tổng hợp từ máy khác được giữ riêng làm nguồn tham khảo.
-
-## Chạy đánh giá khi cần
+## Chạy và xuất lại
 
 ```powershell
 python scripts/evaluate_benchmark.py --robustness
+python scripts/plot_benchmark_comparison.py
+python scripts/export_benchmark_comparison.py
+```
+
+Lệnh đầu đánh giá bộ luật. Hai lệnh sau chỉ đọc kết quả lưu, không gọi Gemini. Để đo Gemini trong một lần chạy mới:
+
+```powershell
 python scripts/evaluate_gemini.py --robustness --allow-network --run-id new_run
 ```
 
-`--data-root` trỏ đến snapshot nếu dữ liệu ở repo khác; `--env-root` trỏ đến thư mục có `.env` đã cấu hình. Khóa không được ghi vào báo cáo. Gemini tự sinh Pandas từ schema/từ điển và examples, khác chế độ web ưu tiên luật.
+`--data-root` chọn thư mục snapshot; `--env-root` chọn thư mục chứa `.env`. Runner lưu checkpoint sau mỗi câu; lỗi API/quota giữ tiến độ và dừng. Chỉ tiếp tục cùng run-id khi hợp đồng code/model/dữ liệu còn khớp; nếu đổi code suy luận, tạo run-id mới. `--cache-only` không gọi HTTP; `--max-items N` giới hạn số lượt mới.
 
-Runner lưu sau từng câu. API/quota lỗi thì dừng và giữ tiến độ; câu chưa chạy không bị tính sai. Có thể tiếp tục cùng `--run-id` khi hợp đồng đầu vào/model/code không đổi. Khi code hoặc cấu hình thay đổi, dùng run-id mới để tránh trộn các lần đo. `--cache-only` chỉ dùng các phản hồi cache khớp chính xác, không gọi HTTP; `--max-items N` giới hạn số câu mới.
+Cache trong `data/llm_cache/benchmark/` được Git bỏ qua. Token được ghi nhận có thể bao gồm phản hồi phát lại, không đồng nghĩa số token tính phí. Script `migrate_gemini_checkpoint.py` được giữ để truy xuất lần đổi tên metadata trước đây, không dùng ghép các lần chạy khác hợp đồng.
 
-Cache đặt trong `data/llm_cache/benchmark/` và được Git bỏ qua. Số token logic có thể bao gồm phản hồi phát lại, không phải số token tính phí thực tế.
+<a id="archived-benchmarks"></a>
 
-## Tiếp tục checkpoint sau khi đổi tên benchmark
+## Bộ thử nghiệm bổ sung
 
-Checkpoint cũ đã được chuyển từ tên `nlp_balanced_v2` sang `benchmark` sau khi đối chiếu câu hỏi, gold, biến thể, examples, snapshot, model và cấu hình sửa mã. Cả 491 dự đoán ban đầu được chấm lại và giữ nguyên. `checkpoint_migration.json` ghi chữ ký cũ/mới và kiểm tra; bản sao nguyên gốc nằm trong `reports/build/checkpoint_backups/` (Git bỏ qua). Runner tiếp tục từ những đầu vào chưa có kết quả, không chạy lại 491 câu.
+Các bộ nguồn được giữ để tái lập, không cộng điểm của chúng vào benchmark hiện hành:
 
-`scripts/migrate_gemini_checkpoint.py` chỉ phục vụ lần đổi metadata này; không dùng để ghép kết quả của model, dữ liệu hay mã suy luận đã thay đổi. Khi khác hợp đồng đánh giá, tạo run-id mới.
+| Bộ | Thiết kế và vai trò |
+| --- | --- |
+| `nlp_bench_v2` | 180 câu khuôn mẫu, chia examples/dev/test theo họ câu; là nguồn cho nhóm cơ bản |
+| `nlp_stress_v1–v3` | Câu viết tay dùng phân tích lỗi và kiểm tra trước/sau khi sửa parser |
+| `nlp_hard_v1` | 120 câu: 60 supported, 36 frontier, 24 abstention; nguồn cho nhóm tổ hợp và kết quả bổ sung trên web |
+| `nlp_balanced_v1` | Bộ hiệu chỉnh cũ, đã ngừng dùng; chỉ giữ đầu vào phục vụ truy xuất lịch sử |
+
+Với bộ khó, supported là phép tính trong phạm vi hiện có; frontier cần mở rộng hoặc kết hợp thao tác; abstention kiểm tra yêu cầu làm rõ/thiếu dữ liệu. Bộ chấm kiểm tra khóa và các cột được hỏi với dung sai rtol=1e-4, atol=1e-6. Các câu này không được thêm vào few-shot pool.
+
+```powershell
+python scripts/evaluate_hard_benchmark.py
+python scripts/evaluate_hard_benchmark.py --period-diagnostic
+```
+
+Mặc định chỉ đo luật, không mạng. Biến thể `--period-diagnostic` là đối chứng hậu kiểm định dạng kỳ, không phải tập độc lập mới. Xem [kết quả bộ khó](../reports/benchmarks/nlp_hard_v1/RESULTS.md) và [độ bền](../reports/benchmarks/nlp_hard_v1/robustness/RESULTS.md).

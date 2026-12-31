@@ -34,21 +34,57 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from ..mining.encode import ItemsetEncoder, StateEncoder
-from ..mining.miner import (emerging_patterns, frequent_patterns, itemset_candidates, matches_itemset_pattern,
-                            matches_pattern, pattern_table, pattern_text, prune_redundant)
+from ..mining.miner import (
+    emerging_patterns,
+    frequent_patterns,
+    itemset_candidates,
+    matches_itemset_pattern,
+    matches_pattern,
+    pattern_table,
+    pattern_text,
+    prune_redundant,
+)
 
 LAGS = 4
 METHOD_SPECS = {
     "P0": {"kind": "persistence", "label": "Persistence (trạng thái quý gần nhất)"},
     "B0": {"kind": "model", "lags": 1, "patterns": None, "label": "LR – chỉ tiêu quý gần nhất"},
     "B1": {"kind": "model", "lags": 4, "patterns": None, "label": "LR – lịch sử 4 quý (H)"},
-    "B1X": {"kind": "model", "lags": "sequence", "patterns": None, "raw_signals": True,
-            "label": "LR – H mở rộng (đủ số quý và tín hiệu thô của chuỗi mẫu)"},
-    "B2": {"kind": "model", "lags": 4, "patterns": "frequent", "encoder": "global", "label": "H + mẫu phổ biến"},
-    "B3": {"kind": "model", "lags": 4, "patterns": "emerging_pooled", "encoder": "global", "label": "H + mẫu emerging chung"},
-    "C1": {"kind": "model", "lags": 4, "patterns": "emerging_pooled", "encoder": "industry", "label": "H + ngưỡng theo ngành"},
-    "B4": {"kind": "model", "lags": 4, "patterns": "emerging_industry", "encoder": "industry",
-           "label": "H + emerging khai phá theo ngành"},
+    "B1X": {
+        "kind": "model",
+        "lags": "sequence",
+        "patterns": None,
+        "raw_signals": True,
+        "label": "LR – H mở rộng (đủ số quý và tín hiệu thô của chuỗi mẫu)",
+    },
+    "B2": {
+        "kind": "model",
+        "lags": 4,
+        "patterns": "frequent",
+        "encoder": "global",
+        "label": "H + mẫu phổ biến",
+    },
+    "B3": {
+        "kind": "model",
+        "lags": 4,
+        "patterns": "emerging_pooled",
+        "encoder": "global",
+        "label": "H + mẫu emerging chung",
+    },
+    "C1": {
+        "kind": "model",
+        "lags": 4,
+        "patterns": "emerging_pooled",
+        "encoder": "industry",
+        "label": "H + ngưỡng theo ngành",
+    },
+    "B4": {
+        "kind": "model",
+        "lags": 4,
+        "patterns": "emerging_industry",
+        "encoder": "industry",
+        "label": "H + emerging khai phá theo ngành",
+    },
 }
 
 
@@ -58,7 +94,9 @@ class QuantileClipper(BaseEstimator, TransformerMixin):
 
     def fit(self, X, y=None):
         X = np.asarray(X, dtype=float)
-        with warnings.catch_warnings():          # an all-missing train column has no quantile: do not clip it
+        with (
+            warnings.catch_warnings()
+        ):  # an all-missing train column has no quantile: do not clip it
             warnings.simplefilter("ignore", RuntimeWarning)
             self.lo_ = np.nan_to_num(np.nanquantile(X, self.low, axis=0), nan=-np.inf)
             self.hi_ = np.nan_to_num(np.nanquantile(X, self.high, axis=0), nan=np.inf)
@@ -74,11 +112,11 @@ def history_columns(features: list[str], lags: int) -> list[str]:
 
 @dataclass
 class PatternBlock:
-    mode: str                               # frequent | emerging_pooled | emerging_industry
+    mode: str  # frequent | emerging_pooled | emerging_industry
     encoder: StateEncoder | ItemsetEncoder
     params: dict
-    patterns: dict = field(default_factory=dict)    # group -> list[PatternStats]
-    group_map: dict | None = None                   # v3 B4: industry -> mined group (industry/sector/all)
+    patterns: dict = field(default_factory=dict)  # group -> list[PatternStats]
+    group_map: dict | None = None  # v3 B4: industry -> mined group (industry/sector/all)
 
     # ---- helpers shared by the legacy 3-bit and the v3 itemset encoders
     @property
@@ -96,10 +134,21 @@ class PatternBlock:
             return cache[key]
         if self.itemset:
             p = self.params
-            fn = lambda seq: itemset_candidates(seq, p.get("min_length", 2), p.get("max_length", 3),
-                                                p.get("max_gap", 1), p.get("max_element_size", 2))
-            stats = pattern_table(seqs, tickers, ys, group=group, candidate_fn=fn,
-                                  smoothing_alpha=p.get("smoothing_alpha"))
+            fn = lambda seq: itemset_candidates(
+                seq,
+                p.get("min_length", 2),
+                p.get("max_length", 3),
+                p.get("max_gap", 1),
+                p.get("max_element_size", 2),
+            )
+            stats = pattern_table(
+                seqs,
+                tickers,
+                ys,
+                group=group,
+                candidate_fn=fn,
+                smoothing_alpha=p.get("smoothing_alpha"),
+            )
         else:
             stats = pattern_table(seqs, tickers, ys, group=group)
         if cache is not None:
@@ -109,9 +158,15 @@ class PatternBlock:
     def _emerging(self, stats, max_patterns, seqs=None, group="all", cache=None):
         p = self.params
         overlap = p.get("max_overlap")
-        found = emerging_patterns(stats, p["min_windows"], p["min_companies"], p["min_growth_rate"],
-                                  max_patterns if overlap is None or seqs is None else 10 ** 9,
-                                  p.get("max_p_value"), p.get("rank_by", "growth_rate"))
+        found = emerging_patterns(
+            stats,
+            p["min_windows"],
+            p["min_companies"],
+            p["min_growth_rate"],
+            max_patterns if overlap is None or seqs is None else 10**9,
+            p.get("max_p_value"),
+            p.get("rank_by", "growth_rate"),
+        )
         if overlap is None or seqs is None:
             return found
         cache = {} if cache is None else cache
@@ -119,8 +174,11 @@ class PatternBlock:
         def coverage(pattern):
             key = ("coverage", group, len(seqs), pattern)
             if key not in cache:
-                cache[key] = frozenset(i for i, seq in enumerate(seqs) if self._matches(seq, pattern))
+                cache[key] = frozenset(
+                    i for i, seq in enumerate(seqs) if self._matches(seq, pattern)
+                )
             return cache[key]
+
         return prune_redundant(found, coverage, float(overlap), max_patterns)
 
     def _groups_for(self, industry: str) -> list[str]:
@@ -128,13 +186,21 @@ class PatternBlock:
         if mapping is not None:
             group = mapping.get(industry, "all")
             return [group] if group in self.patterns else []
-        return ["all"] if "all" in self.patterns else ([industry] if industry in self.patterns else [])
+        return (
+            ["all"] if "all" in self.patterns else ([industry] if industry in self.patterns else [])
+        )
 
     @staticmethod
     def _prefix(group: str) -> str:
         return "pat" if group == "all" else f"pat[{group}]"
 
-    def fit(self, train: pd.DataFrame, sequences: pd.Series, max_patterns: int, cache: dict | None = None):
+    def fit(
+        self,
+        train: pd.DataFrame,
+        sequences: pd.Series,
+        max_patterns: int,
+        cache: dict | None = None,
+    ):
         y = train.y.astype(int).tolist()
         if self.mode == "emerging_industry" and self.params.get("min_group_positives") is not None:
             # v3: hierarchical back-off industry -> ICB level-1 sector -> pooled market.
@@ -156,18 +222,27 @@ class PatternBlock:
                     idx = train.index
                 else:
                     level, name = group.split(":", 1)
-                    idx = train.index[train["industry" if level == "industry" else "sector_l1"].eq(name)]
+                    idx = train.index[
+                        train["industry" if level == "industry" else "sector_l1"].eq(name)
+                    ]
                 sub = train.loc[idx]
                 seqs = sequences.loc[idx].tolist()
-                stats = self._table(seqs, sub.ticker.tolist(), sub.y.astype(int).tolist(), group, cache)
+                stats = self._table(
+                    seqs, sub.ticker.tolist(), sub.y.astype(int).tolist(), group, cache
+                )
                 found = self._emerging(stats, max_patterns, seqs, group, cache)
                 if found:
                     self.patterns[group] = found
         elif self.mode == "emerging_industry":
             for industry, idx in train.groupby("industry").groups.items():
                 sub = train.loc[idx]
-                stats = self._table(sequences.loc[idx].tolist(), sub.ticker.tolist(), sub.y.astype(int).tolist(),
-                                    industry, cache)
+                stats = self._table(
+                    sequences.loc[idx].tolist(),
+                    sub.ticker.tolist(),
+                    sub.y.astype(int).tolist(),
+                    industry,
+                    cache,
+                )
                 found = self._emerging(stats, max_patterns)
                 if found:
                     self.patterns[industry] = found
@@ -175,9 +250,13 @@ class PatternBlock:
             seqs = sequences.tolist()
             stats = self._table(seqs, train.ticker.tolist(), y, "all", cache)
             if self.mode == "frequent":
-                found = frequent_patterns(stats, self.params["min_windows"], self.params["min_companies"], max_patterns)
+                found = frequent_patterns(
+                    stats, self.params["min_windows"], self.params["min_companies"], max_patterns
+                )
             else:
-                found = self._emerging(stats, max_patterns, seqs if self.itemset else None, "all", cache)
+                found = self._emerging(
+                    stats, max_patterns, seqs if self.itemset else None, "all", cache
+                )
             self.patterns["all"] = found
         return self
 
@@ -204,7 +283,12 @@ class PatternBlock:
         return pd.DataFrame(out, columns=names, index=samples.index)
 
     def matched(self, industry: str, seq: list[str]) -> list[dict]:
-        return [p.to_dict() for g in self._groups_for(industry) for p in self.patterns[g] if self._matches(seq, p.pattern)]
+        return [
+            p.to_dict()
+            for g in self._groups_for(industry)
+            for p in self.patterns[g]
+            if self._matches(seq, p.pattern)
+        ]
 
 
 @dataclass
@@ -217,7 +301,7 @@ class RiskMethod:
     feature_names: list = field(default_factory=list)
     threshold: float = 0.5
     validation: dict = field(default_factory=dict)
-    sequence_quarters: int = 4               # v3: lags available for B1X and the pattern sequence
+    sequence_quarters: int = 4  # v3: lags available for B1X and the pattern sequence
     signal_columns: list = field(default_factory=list)
 
     @property
@@ -231,7 +315,9 @@ class RiskMethod:
     def _columns(self) -> list[str]:
         features = list(self.history_features)
         if self.spec.get("raw_signals"):
-            features = list(dict.fromkeys(features + list(getattr(self, "signal_columns", []) or [])))
+            features = list(
+                dict.fromkeys(features + list(getattr(self, "signal_columns", []) or []))
+            )
         return history_columns(features, self._lags())
 
     def sequences(self, samples: pd.DataFrame) -> pd.Series | None:
@@ -243,17 +329,35 @@ class RiskMethod:
         cols = self._columns()
         X = samples.reindex(columns=cols).astype(float)
         if self.pattern_block is not None:
-            X = pd.concat([X, self.pattern_block.transform(samples, self.sequences(samples))], axis=1)
+            X = pd.concat(
+                [X, self.pattern_block.transform(samples, self.sequences(samples))], axis=1
+            )
         return X
 
     def _make_encoder(self):
         enc = self.params["encoder"]
         if enc.get("type") == "itemset":
-            return ItemsetEncoder(self.spec["encoder"], enc["signals"], enc["sequence_quarters"], enc["q_high"],
-                                  enc["q_low"], enc["min_group_companies"])
-        return StateEncoder(self.spec["encoder"], **{k: enc[k] for k in ("q_high", "q_low", "min_industry_companies")})
+            return ItemsetEncoder(
+                self.spec["encoder"],
+                enc["signals"],
+                enc["sequence_quarters"],
+                enc["q_high"],
+                enc["q_low"],
+                enc["min_group_companies"],
+            )
+        return StateEncoder(
+            self.spec["encoder"],
+            **{k: enc[k] for k in ("q_high", "q_low", "min_industry_companies")},
+        )
 
-    def fit(self, train: pd.DataFrame, clip=(0.01, 0.99), max_patterns=40, seed=0, shared: dict | None = None):
+    def fit(
+        self,
+        train: pd.DataFrame,
+        clip=(0.01, 0.99),
+        max_patterns=40,
+        seed=0,
+        shared: dict | None = None,
+    ):
         if self.spec["kind"] == "persistence":
             return self
         if self.spec.get("patterns"):
@@ -267,13 +371,27 @@ class RiskMethod:
         X = self.design(train)
         self.feature_names = list(X.columns)
         indicators = bool(self.params["model"].get("missing_indicators", False))
-        self.pipeline = Pipeline([
-            ("clip", QuantileClipper(*clip)),
-            ("impute", SimpleImputer(strategy="median", keep_empty_features=True, add_indicator=indicators)),
-            ("scale", StandardScaler()),
-            ("lr", LogisticRegression(C=self.params["model"]["C"], class_weight=self.params["model"]["class_weight"],
-                                      max_iter=5000, random_state=seed)),
-        ])
+        self.pipeline = Pipeline(
+            [
+                ("clip", QuantileClipper(*clip)),
+                (
+                    "impute",
+                    SimpleImputer(
+                        strategy="median", keep_empty_features=True, add_indicator=indicators
+                    ),
+                ),
+                ("scale", StandardScaler()),
+                (
+                    "lr",
+                    LogisticRegression(
+                        C=self.params["model"]["C"],
+                        class_weight=self.params["model"]["class_weight"],
+                        max_iter=5000,
+                        random_state=seed,
+                    ),
+                ),
+            ]
+        )
         with np.errstate(all="ignore"):
             self.pipeline.fit(X.to_numpy(), train.y.astype(int).to_numpy())
         return self
@@ -299,9 +417,18 @@ class RiskMethod:
     def contributions(self, samples: pd.DataFrame, top: int = 6) -> list[list[dict]]:
         """Per-sample linear contributions (coef × standardized value), largest first."""
         if self.spec["kind"] == "persistence":
-            return [[{"feature": "Quy tắc persistence: " + ", ".join(self.params.get("persistence") or
-                                                                       ["is_loss_lag0", "negative_cfo_lag0"]),
-                      "contribution": float(s)}] for s in self.score(samples)]
+            return [
+                [
+                    {
+                        "feature": "Quy tắc persistence: "
+                        + ", ".join(
+                            self.params.get("persistence") or ["is_loss_lag0", "negative_cfo_lag0"]
+                        ),
+                        "contribution": float(s),
+                    }
+                ]
+                for s in self.score(samples)
+            ]
         X = self.design(samples).to_numpy()
         steps = self.pipeline.named_steps
         with np.errstate(all="ignore"):
@@ -318,8 +445,13 @@ class RiskMethod:
             for i in order:
                 # value = the sample's own input (None if missing); indicators: 1 = missing, 0 = present
                 raw = X[r, i] if i < n_raw else imputed[r, i]
-                items.append({"feature": names[i], "contribution": float(row[i]),
-                              "value": None if np.isnan(raw) else float(raw)})
+                items.append(
+                    {
+                        "feature": names[i],
+                        "contribution": float(row[i]),
+                        "value": None if np.isnan(raw) else float(raw),
+                    }
+                )
             result.append(items)
         return result
 
@@ -339,58 +471,121 @@ def candidate_params(method_id: str, config: dict) -> list[dict]:
         return [{"persistence": config["persistence"]}] if config.get("persistence") else [{}]
     e = config["encoder"]
     if e.get("type") == "itemset":
-        enc = {"type": "itemset", "signals": e["signals"], "q_high": e["q_high"], "q_low": e["q_low"],
-               "min_group_companies": e["min_group_companies"],
-               "sequence_quarters": int(config.get("sequence_quarters", config["window_quarters"]))}
+        enc = {
+            "type": "itemset",
+            "signals": e["signals"],
+            "q_high": e["q_high"],
+            "q_low": e["q_low"],
+            "min_group_companies": e["min_group_companies"],
+            "sequence_quarters": int(config.get("sequence_quarters", config["window_quarters"])),
+        }
     else:
-        enc = {"q_high": e["q_high"], "q_low": e["q_low"], "min_industry_companies": e["min_industry_companies"]}
+        enc = {
+            "q_high": e["q_high"],
+            "q_low": e["q_low"],
+            "min_industry_companies": e["min_industry_companies"],
+        }
     extra = {"missing_indicators": True} if config["model"].get("missing_indicators") else {}
-    models = [{"C": c, "class_weight": w, **extra}
-              for c, w in itertools.product(config["model"]["grid"]["C"], config["model"]["grid"]["class_weight"])]
+    models = [
+        {"C": c, "class_weight": w, **extra}
+        for c, w in itertools.product(
+            config["model"]["grid"]["C"], config["model"]["grid"]["class_weight"]
+        )
+    ]
     if not spec.get("patterns"):
         return [{"model": m} for m in models]
     g = config["mining"]["grid"]
-    fixed = {k: config["mining"][k] for k in ("min_length", "max_length", "max_gap", "max_element_size",
-                                              "smoothing_alpha", "max_p_value", "rank_by", "max_overlap")
-             if k in config["mining"]}
+    fixed = {
+        k: config["mining"][k]
+        for k in (
+            "min_length",
+            "max_length",
+            "max_gap",
+            "max_element_size",
+            "smoothing_alpha",
+            "max_p_value",
+            "rank_by",
+            "max_overlap",
+        )
+        if k in config["mining"]
+    }
     if spec["patterns"] == "emerging_industry" and "min_group_positives" in config["mining"]:
         fixed["min_group_positives"] = config["mining"]["min_group_positives"]
     if e.get("type") != "itemset":
         fixed = {}
-    minings = [{"min_windows": a, "min_companies": b, "min_growth_rate": c, **fixed}
-               for a, b, c in itertools.product(g["min_windows"], g["min_companies"], g["min_growth_rate"])]
-    if "max_patterns" in g:      # v3: the number of kept patterns is tuned on validation like the other knobs
+    minings = [
+        {"min_windows": a, "min_companies": b, "min_growth_rate": c, **fixed}
+        for a, b, c in itertools.product(g["min_windows"], g["min_companies"], g["min_growth_rate"])
+    ]
+    if (
+        "max_patterns" in g
+    ):  # v3: the number of kept patterns is tuned on validation like the other knobs
         minings = [{**m, "max_patterns": k} for m in minings for k in g["max_patterns"]]
-    if spec["patterns"] == "frequent":   # GR is not used by frequent mining; deduplicate the grid
-        minings = [dict(t) for t in {tuple(sorted({**m, "min_growth_rate": None}.items())) for m in minings}]
-    return [{"model": m, "mining": mi, "encoder": enc} for m in models for mi in sorted(minings, key=str)]
+    if spec["patterns"] == "frequent":  # GR is not used by frequent mining; deduplicate the grid
+        minings = [
+            dict(t)
+            for t in {tuple(sorted({**m, "min_growth_rate": None}.items())) for m in minings}
+        ]
+    return [
+        {"model": m, "mining": mi, "encoder": enc}
+        for m in models
+        for mi in sorted(minings, key=str)
+    ]
 
 
-def select_method(method_id: str, train: pd.DataFrame, validation: pd.DataFrame, config: dict) -> tuple[RiskMethod, list]:
+def select_method(
+    method_id: str, train: pd.DataFrame, validation: pd.DataFrame, config: dict
+) -> tuple[RiskMethod, list]:
     """Fit every candidate on train, pick by validation PR-AUC, set the F1 threshold on validation."""
     trials, best, best_key = [], None, None
     yv = validation.y.astype(int).to_numpy()
-    shared = {}            # encoder, train sequences and candidate counts do not depend on the grid
+    shared = {}  # encoder, train sequences and candidate counts do not depend on the grid
     signal_columns = [s["column"] for s in config["encoder"].get("signals", [])]
     seq_q = int(config.get("sequence_quarters", config["window_quarters"]))
     for params in candidate_params(method_id, config):
-        method = RiskMethod(method_id, config["history_features"], params, sequence_quarters=seq_q,
-                            signal_columns=signal_columns)
-        method.fit(train, tuple(config["model"]["clip_quantiles"]), config["mining"]["max_patterns"], config["seed"],
-                   shared=shared)
+        method = RiskMethod(
+            method_id,
+            config["history_features"],
+            params,
+            sequence_quarters=seq_q,
+            signal_columns=signal_columns,
+        )
+        method.fit(
+            train,
+            tuple(config["model"]["clip_quantiles"]),
+            config["mining"]["max_patterns"],
+            config["seed"],
+            shared=shared,
+        )
         scores = method.score(validation)
         ap = float(average_precision_score(yv, scores)) if yv.sum() else math.nan
         n_features = len(method.feature_names)
-        trials.append({"method_id": method_id, **{f"model_{k}": v for k, v in params.get("model", {}).items()},
-                       **{f"mining_{k}": v for k, v in params.get("mining", {}).items()},
-                       "n_features": n_features, "val_pr_auc": ap,
-                       "n_patterns": (sum(len(v) for v in method.pattern_block.patterns.values())
-                                      if method.pattern_block else 0)})
+        trials.append(
+            {
+                "method_id": method_id,
+                **{f"model_{k}": v for k, v in params.get("model", {}).items()},
+                **{f"mining_{k}": v for k, v in params.get("mining", {}).items()},
+                "n_features": n_features,
+                "val_pr_auc": ap,
+                "n_patterns": (
+                    sum(len(v) for v in method.pattern_block.patterns.values())
+                    if method.pattern_block
+                    else 0
+                ),
+            }
+        )
         key = (round(ap, 6), -n_features, -(params.get("model", {}).get("C") or 0))
         if best is None or key > best_key:
             best, best_key = method, key
     scores = best.score(validation)
-    best.threshold, f1 = best_f1_threshold(yv, scores) if method_id != "P0" else (0.5, f1_score(yv, scores >= 0.5))
-    best.validation = {"pr_auc": float(average_precision_score(yv, scores)), "f1_at_threshold": float(f1),
-                       "threshold": best.threshold, "n": int(len(yv)), "positives": int(yv.sum())}
+    best.threshold, f1 = (
+        best_f1_threshold(yv, scores) if method_id != "P0" else (0.5, f1_score(yv, scores >= 0.5))
+    )
+    best.validation = {
+        "pr_auc": float(average_precision_score(yv, scores)),
+        "f1_at_threshold": float(f1),
+        "threshold": best.threshold,
+        "n": int(len(yv)),
+        "positives": int(yv.sum()),
+    }
     return best, trials

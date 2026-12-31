@@ -3,14 +3,31 @@
 from dataclasses import asdict, dataclass, field
 
 ACTIONS = ("explain", "execute", "clarify", "no_data", "out_of_scope")
-INTENTS = ("explain_metric", "lookup", "compare", "rank", "filter", "count", "streak", "trend", "growth",
-           "compare_periods", "industry_agg", "industry_rank", "vs_industry", "best_period", "company_count",
-           "risk", "risk_explain", "none")
+INTENTS = (
+    "explain_metric",
+    "lookup",
+    "compare",
+    "rank",
+    "filter",
+    "count",
+    "streak",
+    "trend",
+    "growth",
+    "compare_periods",
+    "industry_agg",
+    "industry_rank",
+    "vs_industry",
+    "best_period",
+    "company_count",
+    "risk",
+    "risk_explain",
+    "none",
+)
 
 
 @dataclass
 class Period:
-    kind: str                      # quarter | year | range | latest | all
+    kind: str  # quarter | year | range | latest | all
     year: int | None = None
     quarter: int | None = None
     end_year: int | None = None
@@ -35,15 +52,17 @@ class Period:
 @dataclass
 class Condition:
     metric: str
-    op: str                        # < | > | <= | >= | ==
+    op: str  # < | > | <= | >= | ==
     value: float
-    other: str | None = None       # compare with another metric ("nợ phải trả lớn hơn vốn chủ") instead of value
+    other: str | None = (
+        None  # compare with another metric ("nợ phải trả lớn hơn vốn chủ") instead of value
+    )
 
 
 @dataclass
 class ConditionGroup:
-    operator: str                  # and | or
-    children: list                 # Condition | ConditionGroup
+    operator: str  # and | or
+    children: list  # Condition | ConditionGroup
 
 
 def condition_leaves(expression):
@@ -70,7 +89,7 @@ class QueryFrame:
     tickers: list = field(default_factory=list)
     excluded_tickers: list = field(default_factory=list)
     metrics: list = field(default_factory=list)
-    industry: tuple | None = None          # (field, value)
+    industry: tuple | None = None  # (field, value)
     period: Period | None = None
     periods: list = field(default_factory=list)  # for compare_periods
     k: int | None = None
@@ -79,7 +98,7 @@ class QueryFrame:
     condition_expression: Condition | ConditionGroup | None = None
     n_consecutive: int | None = None
     agg: str | None = None
-    granularity: str = "quarter"           # trend: quarter (df) | year (dfy)
+    granularity: str = "quarter"  # trend: quarter (df) | year (dfy)
     message: str | None = None
     assumptions: list = field(default_factory=list)
     unknown_tickers: list = field(default_factory=list)

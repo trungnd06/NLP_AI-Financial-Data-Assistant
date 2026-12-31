@@ -16,11 +16,24 @@ TICKER = re.compile(r"^[A-Z0-9]{3}$")
 WORD = re.compile(r"\S+")
 # Common chat abbreviations (applied to whole words/phrases, case-insensitive on the original text).
 TEENCODE = [
-    (r"\bdoanh nghiệp\b", "dn"), (r"\bcông ty\b", "cty"), (r"\bbao nhiêu\b", "bn"), (r"\bkhông\b", "ko"),
-    (r"\bđược\b", "dc"), (r"\bnhững\b", "nhg"), (r"\btrong\b", "trg"), (r"\bquý (\d)", r"q\1"),
-    (r"\bnăm (\d{4})", r"\1"), (r"\bvới\b", "vs"),
+    (r"\bdoanh nghiệp\b", "dn"),
+    (r"\bcông ty\b", "cty"),
+    (r"\bbao nhiêu\b", "bn"),
+    (r"\bkhông\b", "ko"),
+    (r"\bđược\b", "dc"),
+    (r"\bnhững\b", "nhg"),
+    (r"\btrong\b", "trg"),
+    (r"\bquý (\d)", r"q\1"),
+    (r"\bnăm (\d{4})", r"\1"),
+    (r"\bvới\b", "vs"),
 ]
-FILLERS = [("cho mình hỏi ", ""), ("bạn ơi, ", " với"), ("ad ơi ", " nhé"), ("", " ạ"), ("mình cần biết ", "")]
+FILLERS = [
+    ("cho mình hỏi ", ""),
+    ("bạn ơi, ", " với"),
+    ("ad ơi ", " nhé"),
+    ("", " ạ"),
+    ("mình cần biết ", ""),
+]
 
 
 def strip_diacritics(text: str) -> str:
@@ -42,7 +55,7 @@ def typo(text: str, rng: random.Random) -> str:
     i = rng.choice(candidates)
     w = words[i]
     j = rng.randrange(1, len(w) - 2)
-    words[i] = w[:j] + w[j + 1] + w[j] + w[j + 2:]
+    words[i] = w[:j] + w[j + 1] + w[j] + w[j + 2 :]
     return " ".join(words)
 
 
@@ -57,7 +70,11 @@ def filler(text: str, rng: random.Random) -> str:
     head, tail = rng.choice(FILLERS)
     body = text.rstrip(" ?")
     if head:
-        body = body[0].lower() + body[1:] if body[:1].isupper() and not TICKER.match(body.split()[0]) else body
+        body = (
+            body[0].lower() + body[1:]
+            if body[:1].isupper() and not TICKER.match(body.split()[0])
+            else body
+        )
     return f"{head}{body}{tail}" + ("?" if text.rstrip().endswith("?") else "")
 
 

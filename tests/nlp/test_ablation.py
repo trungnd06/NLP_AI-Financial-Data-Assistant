@@ -12,7 +12,10 @@ def test_variants_change_and_restore_lexicon(synthetic):
     assert semantic_parser.parse("lnst của HPG quý 2 năm 2024", full).metrics == ["net_income"]
     with lexicon_variant("no_lexicon"):
         reduced = Catalog.from_frames(synthetic["df"], synthetic["companies"])
-        assert "net_income" not in semantic_parser.parse("lnst của HPG quý 2 năm 2024", reduced).metrics
+        assert (
+            "net_income"
+            not in semantic_parser.parse("lnst của HPG quý 2 năm 2024", reduced).metrics
+        )
         assert catalog_module.INDUSTRY_ALIASES == {}
     assert (len(semantic_parser.LEXICON), dict(catalog_module.INDUSTRY_ALIASES)) == before
 

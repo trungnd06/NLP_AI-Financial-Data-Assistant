@@ -42,7 +42,9 @@ class ConversationStore:
             reset = bool(conversation_id and conversation_id not in self._sessions)
             if conversation_id not in self._sessions:
                 if len(self._sessions) >= self.max_sessions:
-                    victim = next((key for key, value in self._sessions.items() if not value.users), None)
+                    victim = next(
+                        (key for key, value in self._sessions.items() if not value.users), None
+                    )
                     if victim is None:
                         raise ConversationCapacityError("Các phiên đang bận. Bạn hãy thử lại sau.")
                     del self._sessions[victim]
@@ -85,40 +87,83 @@ class ConversationalAssistant:
         started = time.perf_counter()
         with self.store.open(conversation_id) as (identifier, session, reset):
             resolution = resolve(question, session.memory, self.assistant.catalog)
-            selected = method or getattr(self.assistant, "config", {}).get("nlp", {}).get("default_method", "hybrid")
+            selected = method or getattr(self.assistant, "config", {}).get("nlp", {}).get(
+                "default_method", "hybrid"
+            )
             if resolution.clear:
                 session.memory = Memory()
                 session.dialogue.clear()
             if selected == "gemini":
-                payload = self.assistant.ask_gemini(question, resolution=resolution, history=session.dialogue)
+                payload = self.assistant.ask_gemini(
+                    question, resolution=resolution, history=session.dialogue
+                )
             elif resolution.message:
                 action = "explain" if resolution.social else "clarify"
                 frame = QueryFrame(question, action=action)
-                payload = {"question": question, "type": "knowledge" if resolution.social else "analytics",
-                           "action": action, "method": method or "hybrid", "source": "conversation",
-                           "frame": frame.to_dict(), "understood": "", "message": None if resolution.social else resolution.message,
-                           "explanation": resolution.message if resolution.social else None,
-                           "assumptions": [], "code": "", "result": None, "chart": None,
-                           "llm_tokens": 0, "attempts": 0, "error": None}
+                payload = {
+                    "question": question,
+                    "type": "knowledge" if resolution.social else "analytics",
+                    "action": action,
+                    "method": method or "hybrid",
+                    "source": "conversation",
+                    "frame": frame.to_dict(),
+                    "understood": "",
+                    "message": None if resolution.social else resolution.message,
+                    "explanation": resolution.message if resolution.social else None,
+                    "assumptions": [],
+                    "code": "",
+                    "result": None,
+                    "chart": None,
+                    "llm_tokens": 0,
+                    "attempts": 0,
+                    "error": None,
+                }
             else:
-                payload = self.assistant.ask(resolution.question, "rule_based" if resolution.result_scope else method)
+                payload = self.assistant.ask(
+                    resolution.question, "rule_based" if resolution.result_scope else method
+                )
             # A general chat answer does not replace the current financial frame/result scope.
             if payload.get("type") != "chat":
-                remember(session.memory, resolution, payload, self.assistant.catalog, turn=session.turns + 1)
+                remember(
+                    session.memory,
+                    resolution,
+                    payload,
+                    self.assistant.catalog,
+                    turn=session.turns + 1,
+                )
             if selected == "gemini" and payload.get("action") != "error":
-                text = payload.get("explanation") or payload.get("message") or payload.get("understood") or ""
-                session.dialogue.extend([{"role": "user", "content": question[:1000]},
-                                         {"role": "assistant", "content": text[:1000]}])
+                text = (
+                    payload.get("explanation")
+                    or payload.get("message")
+                    or payload.get("understood")
+                    or ""
+                )
+                session.dialogue.extend(
+                    [
+                        {"role": "user", "content": question[:1000]},
+                        {"role": "assistant", "content": text[:1000]},
+                    ]
+                )
                 del session.dialogue[:-6]  # Three turn pairs, at most 6,000 characters per session.
             session.turns += 1
             payload["question"] = question
-            payload["conversation"] = {"id": identifier, "turn": session.turns,
-                                       "used_context": resolution.used, "inherited": resolution.inherited,
-                                       "resolved_question": resolution.question if resolution.used else None,
-                                       "reset": reset, "cleared": resolution.clear, "result_scope": resolution.result_scope}
+            payload["conversation"] = {
+                "id": identifier,
+                "turn": session.turns,
+                "used_context": resolution.used,
+                "inherited": resolution.inherited,
+                "resolved_question": resolution.question if resolution.used else None,
+                "reset": reset,
+                "cleared": resolution.clear,
+                "result_scope": resolution.result_scope,
+            }
             result_context = session.memory.result_context
-            payload["conversation"]["result_available"] = bool(result_context and not result_context.reason)
+            payload["conversation"]["result_available"] = bool(
+                result_context and not result_context.reason
+            )
             if reset:
-                payload.setdefault("assumptions", []).append("Phiên trước đã kết thúc hoặc máy chủ khởi động lại; câu hỏi này dùng phiên mới.")
+                payload.setdefault("assumptions", []).append(
+                    "Phiên trước đã kết thúc hoặc máy chủ khởi động lại; câu hỏi này dùng phiên mới."
+                )
             payload["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
             return payload

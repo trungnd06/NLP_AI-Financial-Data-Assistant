@@ -1,7 +1,7 @@
 """Collect annual (audited) statements for the 519-company universe.
 
-    python scripts/collect_annual.py --allow-network      # first time (~17 minutes, 1 request/s)
-    python scripts/collect_annual.py                      # offline replay + checksum verification
+python scripts/collect_annual.py --allow-network      # first time (~17 minutes, 1 request/s)
+python scripts/collect_annual.py                      # offline replay + checksum verification
 """
 
 import argparse
@@ -22,12 +22,17 @@ def main():
 
     def progress(p):
         if p["completed"] % 25 == 0 or p["completed"] == p["total"]:
-            print(f"  {p['completed']}/{p['total']} {p['ticker']} · failures {p['failures']} · "
-                  f"requests {p['network_requests']}", flush=True)
+            print(
+                f"  {p['completed']}/{p['total']} {p['ticker']} · failures {p['failures']} · "
+                f"requests {p['network_requests']}",
+                flush=True,
+            )
 
     result = collect_annual(root, args.config, allow_network=args.allow_network, progress=progress)
     inv = result["inventory"]
-    print(f"rows {len(inv)} · tickers {inv.ticker.nunique() if len(inv) else 0} · failures {len(result['failures'])}")
+    print(
+        f"rows {len(inv)} · tickers {inv.ticker.nunique() if len(inv) else 0} · failures {len(result['failures'])}"
+    )
     print(f"manifest: {result['manifest_path']}")
 
 

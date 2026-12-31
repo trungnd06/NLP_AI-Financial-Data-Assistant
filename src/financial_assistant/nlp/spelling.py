@@ -46,8 +46,13 @@ def VI_LOWER_TICKER_GUARD(token: str) -> bool:
     from .schema_linking.catalog import ACRONYMS, COMMON_SYLLABLES, VI_SYLLABLE
 
     t = token.lower()
-    return (bool(VI_SYLLABLE.match(t)) or t in COMMON_SYLLABLES or t.upper() in ACRONYMS
-            or t in lexicon_words() or t in {label for label, _, _ in ABBREVIATIONS})
+    return (
+        bool(VI_SYLLABLE.match(t))
+        or t in COMMON_SYLLABLES
+        or t.upper() in ACRONYMS
+        or t in lexicon_words()
+        or t in {label for label, _, _ in ABBREVIATIONS}
+    )
 
 
 def catalog_vocabulary(catalog) -> frozenset:
@@ -64,17 +69,17 @@ def catalog_vocabulary(catalog) -> frozenset:
 def _transpositions(word: str):
     for i in range(len(word) - 1):
         if word[i] != word[i + 1]:
-            yield word[:i] + word[i + 1] + word[i] + word[i + 2:]
+            yield word[:i] + word[i + 1] + word[i] + word[i + 2 :]
 
 
 def _single_edits(word: str):
     for i in range(len(word) + 1):
         for c in LETTERS:
-            yield word[:i] + c + word[i:]                       # insertion
+            yield word[:i] + c + word[i:]  # insertion
             if i < len(word) and c != word[i]:
-                yield word[:i] + c + word[i + 1:]               # substitution
+                yield word[:i] + c + word[i + 1 :]  # substitution
         if i < len(word):
-            yield word[:i] + word[i + 1:]                       # deletion
+            yield word[:i] + word[i + 1 :]  # deletion
 
 
 def correct_word(word: str, vocabulary: frozenset) -> str | None:
@@ -90,10 +95,16 @@ def correct_word(word: str, vocabulary: frozenset) -> str | None:
 # Chat abbreviations on folded text: (pattern, expansion). "bn" is "bao nhiêu" except in "bn ơi" (= bạn);
 # "vs" is "với" after "so" or at the end of the sentence (elsewhere it stays "versus").
 ABBREVIATIONS = [
-    ("cty", r"\bcty\b", "cong ty"), ("dn", r"\bdn\b", "doanh nghiep"),
-    ("bn", r"\bbn\b(?!\s+oi\b)", "bao nhieu"), ("trg", r"\btrg\b", "trong"), ("ko", r"\bko\b", "khong"),
-    ("khg", r"\bkhg\b", "khong"), ("dc", r"\bdc\b", "duoc"), ("nhg", r"\bnhg\b", "nhung"),
-    ("vs", r"\bso vs\b", "so voi"), ("vs", r"\bvs(?=\s*[,.]?\s*$)", "voi"),
+    ("cty", r"\bcty\b", "cong ty"),
+    ("dn", r"\bdn\b", "doanh nghiep"),
+    ("bn", r"\bbn\b(?!\s+oi\b)", "bao nhieu"),
+    ("trg", r"\btrg\b", "trong"),
+    ("ko", r"\bko\b", "khong"),
+    ("khg", r"\bkhg\b", "khong"),
+    ("dc", r"\bdc\b", "duoc"),
+    ("nhg", r"\bnhg\b", "nhung"),
+    ("vs", r"\bso vs\b", "so voi"),
+    ("vs", r"\bvs(?=\s*[,.]?\s*$)", "voi"),
 ]
 
 

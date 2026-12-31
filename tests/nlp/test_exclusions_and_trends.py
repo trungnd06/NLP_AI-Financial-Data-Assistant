@@ -29,29 +29,48 @@ def answer(question, env):
     return frame, executed.value
 
 
-@pytest.mark.parametrize("cue", [
-    "loại trừ", "ngoại trừ", "trừ", "không tính", "không tính đến",
-    "không bao gồm", "không gồm", "không lấy", "bỏ qua", "loại bỏ", "exclude", "except",
-])
+@pytest.mark.parametrize(
+    "cue",
+    [
+        "loại trừ",
+        "ngoại trừ",
+        "trừ",
+        "không tính",
+        "không tính đến",
+        "không bao gồm",
+        "không gồm",
+        "không lấy",
+        "bỏ qua",
+        "loại bỏ",
+        "exclude",
+        "except",
+    ],
+)
 def test_excluded_ticker_is_not_a_lookup(cue, env):
     frame, result = answer(f"Top 3 doanh nghiệp doanh thu cao nhất năm 2024, {cue} HPG", env)
     assert frame.intent == "rank" and frame.k == 3
     assert frame.tickers == [] and frame.excluded_tickers == ["HPG"]
     annual = env[0]["dfy"]
-    expected = annual[(annual.year == 2024) & (annual.ticker != "HPG")].sort_values(
-        ["revenue", "ticker"], ascending=[False, True]).head(3)
+    expected = (
+        annual[(annual.year == 2024) & (annual.ticker != "HPG")]
+        .sort_values(["revenue", "ticker"], ascending=[False, True])
+        .head(3)
+    )
     assert result.ticker.tolist() == expected.ticker.tolist()
     assert "loại trừ HPG" in describe_frame(frame)
     assert frame.to_dict()["excluded_tickers"] == ["HPG"]
 
 
-@pytest.mark.parametrize("question", [
-    "Loại trừ FPT, top 3 doanh nghiệp có doanh thu cao nhất quý 4/2024",
-    "Top 3 công ty, loại trừ FPT, có doanh thu cao nhất quý 4/2024",
-    "Top 3 công ty có doanh thu cao nhất quý 4/2024 (trừ FPT)",
-    "Top 3 công ty có doanh thu cao nhất quý 4/2024 và loại trừ FPT",
-    "top 3 cong ty doanh thu cao nhat quy 4/2024 loai tru fpt",
-])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Loại trừ FPT, top 3 doanh nghiệp có doanh thu cao nhất quý 4/2024",
+        "Top 3 công ty, loại trừ FPT, có doanh thu cao nhất quý 4/2024",
+        "Top 3 công ty có doanh thu cao nhất quý 4/2024 (trừ FPT)",
+        "Top 3 công ty có doanh thu cao nhất quý 4/2024 và loại trừ FPT",
+        "top 3 cong ty doanh thu cao nhat quy 4/2024 loai tru fpt",
+    ],
+)
 def test_exclusion_precedes_top_k_and_preserves_period(question, env):
     frame, result = answer(question, env)
     assert frame.intent == "rank" and frame.period.code == "2024Q4"
@@ -61,42 +80,53 @@ def test_exclusion_precedes_top_k_and_preserves_period(question, env):
     assert result.ticker.tolist() == expected.ticker.tolist() and len(result) == 3
 
 
-@pytest.mark.parametrize("names,excluded", [
-    ("HPG và FPT", ["HPG", "FPT"]),
-    ("HPG, FPT", ["HPG", "FPT"]),
-    ("HPG/FPT", ["HPG", "FPT"]),
-    ("mã HPG và mã FPT", ["HPG", "FPT"]),
-    ("Hòa Phát và Vinamilk", ["HPG", "VNM"]),
-    ("CTCP Tập đoàn Hòa Phát và CTCP FPT", ["HPG", "FPT"]),
-    ("HPG và HPG", ["HPG"]),
-    ("HPG và loại trừ FPT", ["HPG", "FPT"]),
-])
+@pytest.mark.parametrize(
+    "names,excluded",
+    [
+        ("HPG và FPT", ["HPG", "FPT"]),
+        ("HPG, FPT", ["HPG", "FPT"]),
+        ("HPG/FPT", ["HPG", "FPT"]),
+        ("mã HPG và mã FPT", ["HPG", "FPT"]),
+        ("Hòa Phát và Vinamilk", ["HPG", "VNM"]),
+        ("CTCP Tập đoàn Hòa Phát và CTCP FPT", ["HPG", "FPT"]),
+        ("HPG và HPG", ["HPG"]),
+        ("HPG và loại trừ FPT", ["HPG", "FPT"]),
+    ],
+)
 def test_lists_names_and_repeated_clauses(names, excluded, env):
     frame, result = answer(f"Top 3 doanh nghiệp doanh thu cao nhất năm 2024, loại trừ {names}", env)
     assert frame.tickers == [] and frame.excluded_tickers == excluded
     y = env[0]["dfy"]
-    expected = y[(y.year == 2024) & ~y.ticker.isin(excluded)].sort_values(
-        ["revenue", "ticker"], ascending=[False, True]).head(3)
+    expected = (
+        y[(y.year == 2024) & ~y.ticker.isin(excluded)]
+        .sort_values(["revenue", "ticker"], ascending=[False, True])
+        .head(3)
+    )
     assert result.ticker.tolist() == expected.ticker.tolist()
 
 
 def test_positive_and_negative_company_scopes_are_separate(env):
-    frame, result = answer("Top 2 doanh thu cao nhất của HPG, HSG và NKG năm 2024, loại trừ HPG", env)
+    frame, result = answer(
+        "Top 2 doanh thu cao nhất của HPG, HSG và NKG năm 2024, loại trừ HPG", env
+    )
     assert frame.intent == "rank" and frame.tickers == ["HSG", "NKG"]
     assert set(result.ticker) == {"HSG", "NKG"}
     frame, result = answer("So sánh doanh thu HPG, HSG và NKG năm 2024, trừ HPG", env)
     assert frame.intent == "compare" and set(result.ticker) == {"HSG", "NKG"}
 
 
-@pytest.mark.parametrize("question", [
-    "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ ZZZ",
-    "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ HPG và ZZZ",
-    "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ",
-    "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ HPG và",
-    "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ ngành thép",
-    "Doanh thu HPG năm 2024, loại trừ HPG",
-    "So sánh doanh thu HPG và HSG năm 2024, loại trừ HPG",
-])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ ZZZ",
+        "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ HPG và ZZZ",
+        "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ",
+        "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ HPG và",
+        "Top 3 doanh nghiệp doanh thu cao nhất 2024, loại trừ ngành thép",
+        "Doanh thu HPG năm 2024, loại trừ HPG",
+        "So sánh doanh thu HPG và HSG năm 2024, loại trừ HPG",
+    ],
+)
 def test_unresolved_or_conflicting_exclusions_never_execute(question, env):
     class NeverRun:
         def run(self, code):
@@ -109,7 +139,9 @@ def test_unresolved_or_conflicting_exclusions_never_execute(question, env):
 def test_exclusion_applies_before_count_and_industry_aggregation(env):
     frame, count = answer("Có bao nhiêu công ty trong bộ dữ liệu, loại trừ HPG", env)
     assert frame.intent == "company_count" and count == 5
-    frame, count = answer("Có bao nhiêu công ty có doanh thu trên 1000 tỷ quý 4/2024, loại trừ FPT", env)
+    frame, count = answer(
+        "Có bao nhiêu công ty có doanh thu trên 1000 tỷ quý 4/2024, loại trừ FPT", env
+    )
     df = env[0]["df"]
     q = df[(df.period == "2024Q4") & (df.ticker != "FPT")]
     assert count == q.loc[q.revenue > 1000, "ticker"].nunique()
@@ -122,7 +154,9 @@ def test_exclusion_applies_before_count_and_industry_aggregation(env):
 def test_compound_filter_keeps_exclusion_and_both_conditions(env):
     frame, result = answer("Doanh thu trên 1000 tỷ và lợi nhuận âm quý 4/2024 và loại trừ FPT", env)
     df = env[0]["df"]
-    expected = df[(df.period == "2024Q4") & (df.revenue > 1000) & (df.net_income < 0) & (df.ticker != "FPT")]
+    expected = df[
+        (df.period == "2024Q4") & (df.revenue > 1000) & (df.net_income < 0) & (df.ticker != "FPT")
+    ]
     assert result.ticker.tolist() == expected.sort_values("ticker").ticker.tolist()
     assert frame.condition_expression.operator == "and" and frame.excluded_tickers == ["FPT"]
 
@@ -136,26 +170,38 @@ def test_exclusions_do_not_mutate_or_leak_between_queries(env):
         pd.testing.assert_frame_equal(env[0][key], before[key])
 
 
-@pytest.mark.parametrize("phrase", [
-    "Diễn biến lợi nhuận", "diễn biến lợi nhuận sau thuế", "Dien bien loi nhuan",
-    "dien bien loi nhaun", "Xu hướng lợi nhuận", "Biến động lợi nhuận",
-])
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "Diễn biến lợi nhuận",
+        "diễn biến lợi nhuận sau thuế",
+        "Dien bien loi nhuan",
+        "dien bien loi nhaun",
+        "Xu hướng lợi nhuận",
+        "Biến động lợi nhuận",
+    ],
+)
 def test_profit_trend_returns_currency_values(phrase, env):
     frame, result = answer(f"{phrase} của HPG từ 2021 đến 2025", env)
     assert frame.intent == "trend" and frame.metrics == ["net_income"]
     expected = env[0]["df"].loc[lambda d: d.ticker == "HPG"].sort_values("period_index")
-    pd.testing.assert_series_equal(result.net_income.reset_index(drop=True), expected.net_income.reset_index(drop=True))
+    pd.testing.assert_series_equal(
+        result.net_income.reset_index(drop=True), expected.net_income.reset_index(drop=True)
+    )
     assert len(result) == 20 and "net_margin" not in result.columns
 
 
-@pytest.mark.parametrize("phrase,metric", [
-    ("Diễn biến biên lợi nhuận", "net_margin"),
-    ("Diễn biến biên lợi nhuận ròng", "net_margin"),
-    ("Diễn biến tỷ suất lợi nhuận", "net_margin"),
-    ("Diễn biến LNST công ty mẹ", "net_income_parent"),
-    ("Diễn biến ROE", "roe"),
-    ("Biên lợi nhuận", "net_margin"),
-])
+@pytest.mark.parametrize(
+    "phrase,metric",
+    [
+        ("Diễn biến biên lợi nhuận", "net_margin"),
+        ("Diễn biến biên lợi nhuận ròng", "net_margin"),
+        ("Diễn biến tỷ suất lợi nhuận", "net_margin"),
+        ("Diễn biến LNST công ty mẹ", "net_income_parent"),
+        ("Diễn biến ROE", "roe"),
+        ("Biên lợi nhuận", "net_margin"),
+    ],
+)
 def test_explicit_ratios_and_other_metrics_are_preserved(phrase, metric, env):
     frame, result = answer(f"{phrase} HPG từ 2021 đến 2025", env)
     assert frame.metrics == [metric] and metric in result.columns
@@ -180,10 +226,17 @@ def test_yearly_profit_trend_and_trend_exclusion(env):
 def test_risk_ranking_excludes_before_head(env, synthetic):
     fa = FinancialAssistant.__new__(FinancialAssistant)
     fa.df, fa.companies = env[0]["df"], synthetic["companies"]
-    fa.risk = SimpleNamespace(ready=True, scores=pd.DataFrame({
-        "ticker": ["HPG", "HSG", "NKG", "FPT"], "score": [0.9, 0.8, 0.7, 0.6],
-        "split": ["inference"] * 4, "industry": ["test"] * 4,
-    }))
+    fa.risk = SimpleNamespace(
+        ready=True,
+        scores=pd.DataFrame(
+            {
+                "ticker": ["HPG", "HSG", "NKG", "FPT"],
+                "score": [0.9, 0.8, 0.7, 0.6],
+                "split": ["inference"] * 4,
+                "industry": ["test"] * 4,
+            }
+        ),
+    )
     result = fa.risk_ranking(top=3, excluded_tickers=["HPG"])
     assert result.ticker.tolist() == ["HSG", "NKG", "FPT"]
     frame = parse("Top 3 công ty có rủi ro cao nhất, loại trừ HPG", env[1])
@@ -213,10 +266,13 @@ def test_excluding_tickers_with_digits(ticker, synthetic):
     assert ticker not in result.ticker.tolist() and len(result) == 3
 
 
-@pytest.mark.parametrize("metric_phrase,metric,unit", [
-    ("lợi nhuận", "net_income", "tỷ đồng"),
-    ("biên lợi nhuận", "net_margin", "%"),
-])
+@pytest.mark.parametrize(
+    "metric_phrase,metric,unit",
+    [
+        ("lợi nhuận", "net_income", "tỷ đồng"),
+        ("biên lợi nhuận", "net_margin", "%"),
+    ],
+)
 def test_annual_trend_service_includes_narrative_and_chart(metric_phrase, metric, unit, env):
     class InlineRunner:
         def run(self, code):

@@ -6,8 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from financial_assistant.assistant.conversation import (ConversationalAssistant, ConversationStore,
-                                                        ConversationCapacityError)
+from financial_assistant.assistant.conversation import (
+    ConversationalAssistant,
+    ConversationStore,
+    ConversationCapacityError,
+)
 from financial_assistant.execution import run_inline
 from financial_assistant.execution.runner import encode_value
 from financial_assistant.nlp.generator import TextToPandas
@@ -25,11 +28,17 @@ class LocalAssistant:
 
     def ask(self, question, method=None):
         answer = self.engine.answer(question, method or "rule_based")
-        return {"question": question, "action": answer.action, "frame": answer.frame,
-                "message": answer.message, "explanation": answer.explanation,
-                "assumptions": list(answer.assumptions), "code": answer.code,
-                "result": encode_value(answer.value) if answer.value is not None else None,
-                "error": answer.error}
+        return {
+            "question": question,
+            "action": answer.action,
+            "frame": answer.frame,
+            "message": answer.message,
+            "explanation": answer.explanation,
+            "assumptions": list(answer.assumptions),
+            "code": answer.code,
+            "result": encode_value(answer.value) if answer.value is not None else None,
+            "error": answer.error,
+        }
 
 
 @pytest.fixture
@@ -38,7 +47,9 @@ def chat(synthetic):
 
 
 def turn(chat, question, previous=None):
-    return chat.ask(question, "rule_based", conversation_id=previous["conversation"]["id"] if previous else None)
+    return chat.ask(
+        question, "rule_based", conversation_id=previous["conversation"]["id"] if previous else None
+    )
 
 
 def test_metric_growth_and_added_company_with_exact_result(chat, synthetic):
@@ -57,11 +68,16 @@ def test_metric_growth_and_added_company_with_exact_result(chat, synthetic):
     assert compare["frame"]["period"]["year"] == 2024
 
 
-@pytest.mark.parametrize("question,field,value", [
-    ("Còn ROE?", "metrics", ["roe"]), ("Còn HSG thì sao?", "tickers", ["HSG"]),
-    ("Còn năm 2023?", "period", 2023), ("con loi nhuan thi sao", "metrics", ["net_income"]),
-    ("Lợi nhuận?", "metrics", ["net_income"]),
-])
+@pytest.mark.parametrize(
+    "question,field,value",
+    [
+        ("Còn ROE?", "metrics", ["roe"]),
+        ("Còn HSG thì sao?", "tickers", ["HSG"]),
+        ("Còn năm 2023?", "period", 2023),
+        ("con loi nhuan thi sao", "metrics", ["net_income"]),
+        ("Lợi nhuận?", "metrics", ["net_income"]),
+    ],
+)
 def test_slot_followups(chat, question, field, value):
     first = turn(chat, "Doanh thu HPG năm 2024")
     result = turn(chat, question, first)
@@ -116,13 +132,18 @@ def test_new_complete_question_does_not_inherit_old_filters_or_year(chat):
 
 
 def test_ranking_keeps_all_conditions_and_exclusions_when_changing_year(chat):
-    first = turn(chat, "Top 3 doanh nghiệp doanh thu trên 1000 tỷ và lợi nhuận âm năm 2024, loại trừ HPG")
+    first = turn(
+        chat, "Top 3 doanh nghiệp doanh thu trên 1000 tỷ và lợi nhuận âm năm 2024, loại trừ HPG"
+    )
     result = turn(chat, "Còn năm 2023?", first)
     assert result["action"] == "execute", result
     frame = result["frame"]
     assert frame["intent"] == "rank" and frame["k"] == 3 and frame["excluded_tickers"] == ["HPG"]
     assert frame["condition_expression"]["operator"] == "and"
-    assert {leaf["metric"] for leaf in frame["condition_expression"]["children"]} == {"revenue", "net_income"}
+    assert {leaf["metric"] for leaf in frame["condition_expression"]["children"]} == {
+        "revenue",
+        "net_income",
+    }
     assert frame["period"]["year"] == 2023
 
 
@@ -216,18 +237,29 @@ def test_deleted_session_does_not_recover_context(chat):
 def test_http_api_lifecycle_and_validation(chat, monkeypatch):
     from fastapi.testclient import TestClient
 
-    spec = importlib.util.spec_from_file_location("conversation_api_test", Path(__file__).resolve().parents[2] / "app/server.py")
+    spec = importlib.util.spec_from_file_location(
+        "conversation_api_test", Path(__file__).resolve().parents[2] / "app/server.py"
+    )
     web = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(web)
     monkeypatch.setitem(web.STATE, "conversation", chat)
-    client = TestClient(web.app)  # No lifespan: use the synthetic assistant above, not local data/keys.
-    first = client.post("/api/ask", json={"question": "Doanh thu HPG năm 2024", "method": "rule_based"}).json()
+    client = TestClient(
+        web.app
+    )  # No lifespan: use the synthetic assistant above, not local data/keys.
+    first = client.post(
+        "/api/ask", json={"question": "Doanh thu HPG năm 2024", "method": "rule_based"}
+    ).json()
     identifier = first["conversation"]["id"]
-    second = client.post("/api/ask", json={"question": "Còn lợi nhuận?", "conversation_id": identifier}).json()
+    second = client.post(
+        "/api/ask", json={"question": "Còn lợi nhuận?", "conversation_id": identifier}
+    ).json()
     assert second["frame"]["metrics"] == ["net_income"]
     assert client.delete(f"/api/conversations/{identifier}").status_code == 204
     assert client.post("/api/ask", json={"question": " "}).status_code == 422
-    assert client.post("/api/ask", json={"question": "test", "conversation_id": "../bad"}).status_code == 422
+    assert (
+        client.post("/api/ask", json={"question": "test", "conversation_id": "../bad"}).status_code
+        == 422
+    )
 
 
 def test_new_ranking_question_does_not_inherit_previous_company(chat):
@@ -261,7 +293,10 @@ def test_comparison_signs_and_exclusions_survive_context(chat):
     first = turn(chat, "Doanh nghiệp doanh thu >= 1000 tỷ và LNST <= 0 năm 2024, loại trừ HPG")
     result = turn(chat, "Còn năm 2023?", first)
     assert result["action"] == "execute", result
-    assert [child["op"] for child in result["frame"]["condition_expression"]["children"]] == [">=", "<="]
+    assert [child["op"] for child in result["frame"]["condition_expression"]["children"]] == [
+        ">=",
+        "<=",
+    ]
     assert result["frame"]["excluded_tickers"] == ["HPG"]
 
 
@@ -273,7 +308,10 @@ def test_changing_ranking_metric_with_filters_asks_for_clarity(chat):
 
 def test_frozen_single_turn_benchmark_is_unchanged(chat):
     import json
-    question_file = Path(__file__).resolve().parents[2] / "evaluation/questions/nlp_bench_v2/test.jsonl"
+
+    question_file = (
+        Path(__file__).resolve().parents[2] / "evaluation/questions/nlp_bench_v2/test.jsonl"
+    )
     for line in question_file.read_text(encoding="utf-8").splitlines():
         question = json.loads(line)["question"]
         direct = chat.assistant.ask(question, "rule_based")
@@ -300,6 +338,7 @@ def test_complete_period_comparison_does_not_carry_old_filter(chat):
 
 def test_pending_context_is_bounded(chat):
     from financial_assistant.nlp.conversation import Memory, resolve
+
     memory = Memory(pending="Doanh thu " + " " * 2000)
     result = resolve("HPG", memory, chat.assistant.catalog)
     assert result.message and result.pending is None and not result.used
@@ -307,11 +346,16 @@ def test_pending_context_is_bounded(chat):
 
 def test_http_capacity_reports_retryable_429(chat, monkeypatch):
     from fastapi.testclient import TestClient
-    spec = importlib.util.spec_from_file_location("conversation_capacity_api", Path(__file__).resolve().parents[2] / "app/server.py")
+
+    spec = importlib.util.spec_from_file_location(
+        "conversation_capacity_api", Path(__file__).resolve().parents[2] / "app/server.py"
+    )
     web = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(web)
     store = ConversationStore(max_sessions=1)
-    monkeypatch.setitem(web.STATE, "conversation", ConversationalAssistant(chat.assistant, store=store))
+    monkeypatch.setitem(
+        web.STATE, "conversation", ConversationalAssistant(chat.assistant, store=store)
+    )
     client = TestClient(web.app)
     with store.open():
         response = client.post("/api/ask", json={"question": "Doanh thu HPG năm 2024"})

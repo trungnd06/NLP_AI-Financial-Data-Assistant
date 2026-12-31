@@ -24,7 +24,9 @@ SIGNAL_COLUMNS = ["cfo", "debt_to_assets", "net_margin"]
 
 
 def sample_id(ticker: str, decision_at, target_period: str, version: str) -> str:
-    return hashlib.sha256(json.dumps([ticker, str(decision_at), target_period, version]).encode()).hexdigest()[:20]
+    return hashlib.sha256(
+        json.dumps([ticker, str(decision_at), target_period, version]).encode()
+    ).hexdigest()[:20]
 
 
 def dataset_options(config: dict) -> dict:
@@ -52,7 +54,9 @@ def _period_code(index: int) -> str:
 def _period_end(index: int) -> pd.Timestamp:
     """End of the quarter's last day = 00:00 of the first day of the next quarter."""
     year, quarter = divmod(index, 4)
-    return pd.Timestamp(year=year + (quarter == 3), month=(3 * (quarter + 1)) % 12 + 1, day=1, tz="Asia/Ho_Chi_Minh")
+    return pd.Timestamp(
+        year=year + (quarter == 3), month=(3 * (quarter + 1)) % 12 + 1, day=1, tz="Asia/Ho_Chi_Minh"
+    )
 
 
 def distress_states(g: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
@@ -73,8 +77,14 @@ def build_samples(df: pd.DataFrame, config: dict) -> pd.DataFrame:
     opt = dataset_options(config)
     w, L, h = opt["window"], opt["sequence"], opt["horizon"]
     legacy = opt["kind"] == "adverse_state"
-    hist_cols = list(dict.fromkeys(config["history_features"] + opt["signal_columns"] + SIGNAL_COLUMNS
-                                   + ["net_income", "revenue"]))
+    hist_cols = list(
+        dict.fromkeys(
+            config["history_features"]
+            + opt["signal_columns"]
+            + SIGNAL_COLUMNS
+            + ["net_income", "revenue"]
+        )
+    )
     rows = []
     for ticker, group in df.groupby("ticker", sort=True):
         g = group.set_index("period_index").sort_index()
@@ -120,16 +130,29 @@ def build_samples(df: pd.DataFrame, config: dict) -> pd.DataFrame:
                     elif now == 1:
                         reasons.append("already_distressed")
             row = {
-                "sample_id": sample_id(ticker, decision_at, target_period, config["label"]["version"]),
-                "ticker": ticker, "industry": industry, "industry_code": g.industry_code.iloc[0],
-                "sector_l1": g.sector_l1.iloc[0], "sample_role": g.sample_role.iloc[0],
-                "window_end_period": last.period, "window_end_index": int(t),
-                "window_period_ids": json.dumps([f"provider:{p}" for p in window.period.fillna("missing")]),
-                "decision_at": decision_at, "target_period": target_period,
-                "target_period_end": target_end, "label_available_at": label_available, "y": label,
+                "sample_id": sample_id(
+                    ticker, decision_at, target_period, config["label"]["version"]
+                ),
+                "ticker": ticker,
+                "industry": industry,
+                "industry_code": g.industry_code.iloc[0],
+                "sector_l1": g.sector_l1.iloc[0],
+                "sample_role": g.sample_role.iloc[0],
+                "window_end_period": last.period,
+                "window_end_index": int(t),
+                "window_period_ids": json.dumps(
+                    [f"provider:{p}" for p in window.period.fillna("missing")]
+                ),
+                "decision_at": decision_at,
+                "target_period": target_period,
+                "target_period_end": target_end,
+                "label_available_at": label_available,
+                "y": label,
                 "protocol": config["protocol"],
                 "lead_days_to_target_end": (target_end - decision_at).days,
-                "input_feature_record_ids": json.dumps(seq_window.financial_record_id.dropna().tolist()),
+                "input_feature_record_ids": json.dumps(
+                    seq_window.financial_record_id.dropna().tolist()
+                ),
             }
             if not legacy:
                 row["distressed_now"] = distress.get(t, np.nan)
@@ -164,20 +187,39 @@ def assign_splits(samples: pd.DataFrame, config: dict) -> pd.DataFrame:
     E = pd.Timestamp(config["splits"]["evaluation_as_of"])
     s = samples.copy()
     labelled = s.y.notna()
-    known_at = lambda cutoff: labelled & s.label_available_at.notna() & (s.label_available_at < cutoff)
+    known_at = lambda cutoff: (
+        labelled & s.label_available_at.notna() & (s.label_available_at < cutoff)
+    )
     split = np.full(len(s), "excluded", dtype=object)
     reason = s.exclusion_reason.fillna("").to_numpy(dtype=object)
     ok = s.eligible_for_comparison.to_numpy()
     train = ok & (s.decision_at < F).to_numpy() & known_at(F).to_numpy()
-    val = ok & (s.decision_at >= F).to_numpy() & (s.decision_at < S).to_numpy() & known_at(S).to_numpy()
+    val = (
+        ok
+        & (s.decision_at >= F).to_numpy()
+        & (s.decision_at < S).to_numpy()
+        & known_at(S).to_numpy()
+    )
     test = ok & (s.decision_at > S).to_numpy() & known_at(E).to_numpy()
     # Inference = the forward-looking set: windows ending at the latest quarter in the data, label unknown.
     latest = s.window_end_index.max()
-    inference = ok & ~labelled.to_numpy() & (s.decision_at > S).to_numpy() & s.window_end_index.eq(latest).to_numpy()
-    split[train], split[val], split[test], split[inference] = "train", "validation", "test", "inference"
+    inference = (
+        ok
+        & ~labelled.to_numpy()
+        & (s.decision_at > S).to_numpy()
+        & s.window_end_index.eq(latest).to_numpy()
+    )
+    split[train], split[val], split[test], split[inference] = (
+        "train",
+        "validation",
+        "test",
+        "inference",
+    )
     embargo = ok & (split == "excluded") & labelled.to_numpy()
     reason = np.where(embargo, "label_not_mature_at_cutoff (embargo)", reason)
-    reason = np.where(ok & (split == "excluded") & ~labelled.to_numpy(), "target_quarter_missing", reason)
+    reason = np.where(
+        ok & (split == "excluded") & ~labelled.to_numpy(), "target_quarter_missing", reason
+    )
     s["split"] = split
     s["exclusion_reason"] = [r or None for r in reason]
     return s
@@ -191,17 +233,25 @@ def protocol_checks(s: pd.DataFrame, config: dict) -> dict:
         "train_labels_before_F": bool((tr.label_available_at < F).all()),
         "validation_labels_before_S": bool((va.label_available_at < S).all()),
         "test_decisions_after_S": bool((te.decision_at > S).all()),
-        "decision_before_target_end": bool((s.loc[s.split.ne("excluded")].decision_at
-                                            < s.loc[s.split.ne("excluded")].target_period_end).all()),
-        "both_classes_train": bool(tr.y.nunique() == 2), "both_classes_validation": bool(va.y.nunique() == 2),
+        "decision_before_target_end": bool(
+            (
+                s.loc[s.split.ne("excluded")].decision_at
+                < s.loc[s.split.ne("excluded")].target_period_end
+            ).all()
+        ),
+        "both_classes_train": bool(tr.y.nunique() == 2),
+        "both_classes_validation": bool(va.y.nunique() == 2),
     }
     opt = dataset_options(config)
     cohort = s.loc[s.split.isin(["train", "validation", "test"])]
     if opt["policy"] == "complete_case":
-        checks["no_missing_signals_in_cohort"] = bool(not cohort[[f"{c}_lag{l}" for c in SIGNAL_COLUMNS
-                                                                  for l in range(4)]].isna().any().any())
+        checks["no_missing_signals_in_cohort"] = bool(
+            not cohort[[f"{c}_lag{l}" for c in SIGNAL_COLUMNS for l in range(4)]].isna().any().any()
+        )
     else:
-        checks["history_present_in_cohort"] = bool((cohort.present_quarters >= opt["min_present"]).all())
+        checks["history_present_in_cohort"] = bool(
+            (cohort.present_quarters >= opt["min_present"]).all()
+        )
     if opt["population"] == "not_distressed":
         scored = s.loc[s.split.ne("excluded")]
         checks["cohort_not_distressed_at_decision"] = bool((scored.distressed_now == 0).all())
@@ -210,8 +260,16 @@ def protocol_checks(s: pd.DataFrame, config: dict) -> dict:
 
 
 def split_summary(s: pd.DataFrame) -> pd.DataFrame:
-    return (s.groupby("split").agg(samples=("sample_id", "size"), companies=("ticker", "nunique"),
-                                   positives=("y", lambda v: int(np.nansum(v))), positive_rate=("y", "mean"),
-                                   first_decision=("decision_at", "min"), last_decision=("decision_at", "max"),
-                                   median_lead_days=("lead_days_to_target_end", "median"))
-            .reset_index())
+    return (
+        s.groupby("split")
+        .agg(
+            samples=("sample_id", "size"),
+            companies=("ticker", "nunique"),
+            positives=("y", lambda v: int(np.nansum(v))),
+            positive_rate=("y", "mean"),
+            first_decision=("decision_at", "min"),
+            last_decision=("decision_at", "max"),
+            median_lead_days=("lead_days_to_target_end", "median"),
+        )
+        .reset_index()
+    )

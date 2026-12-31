@@ -22,14 +22,16 @@ jobs:
         run: python -m pip install -e ".[data,ml,app,dev]"
       - name: Verify dependency consistency
         run: python -m pip check
+      - name: Lint Python
+        run: python -m ruff check src app scripts tests
+      - name: Check Python formatting
+        run: python -m ruff format --check src app scripts tests
       - name: Unit tests (synthetic data only, no network, no credentials)
         run: python -m pytest -q
 
-      - name: Conversation UI checks (offline)
-        run: node tests/app/test_conversation_ui.cjs
-
-      - name: Evaluation UI checks (offline saved results)
-        run: node tests/app/test_evaluation_ui.cjs
-
-      - name: Risk radar checks (offline)
-        run: node tests/app/test_risk_radar.cjs
+      - name: Install frontend development tools
+        run: npm ci --ignore-scripts
+      - name: Check frontend formatting
+        run: npm run format:check
+      - name: UI checks (offline)
+        run: npm test

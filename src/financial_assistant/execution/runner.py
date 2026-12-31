@@ -35,9 +35,9 @@ SECRET_MARKERS = ("KEY", "TOKEN", "SECRET", "PASSWORD", "CREDENTIAL")
 @dataclass
 class ExecutionResult:
     ok: bool
-    value: object = None              # DataFrame, Series or Python scalar
+    value: object = None  # DataFrame, Series or Python scalar
     error: str | None = None
-    error_type: str | None = None     # validation | runtime | timeout | serialization
+    error_type: str | None = None  # validation | runtime | timeout | serialization
     elapsed_ms: float = 0.0
     truncated: bool = False
     meta: dict = field(default_factory=dict)
@@ -87,18 +87,26 @@ def encode_value(value) -> dict:
         truncated = len(frame) > MAX_RESULT_ROWS
         frame = frame.head(MAX_RESULT_ROWS)
         return {
-            "kind": "table", "columns": [str(c) for c in frame.columns],
+            "kind": "table",
+            "columns": [str(c) for c in frame.columns],
             "rows": [[_plain(v) for v in row] for row in frame.itertuples(index=False, name=None)],
             "truncated": truncated,
         }
     if isinstance(value, (list, tuple, set)):
         items = list(value)[:MAX_RESULT_ROWS]
-        return {"kind": "table", "columns": ["value"], "rows": [[_plain(v)] for v in items],
-                "truncated": len(value) > MAX_RESULT_ROWS}
+        return {
+            "kind": "table",
+            "columns": ["value"],
+            "rows": [[_plain(v)] for v in items],
+            "truncated": len(value) > MAX_RESULT_ROWS,
+        }
     if isinstance(value, dict):
-        return {"kind": "table", "columns": ["key", "value"],
-                "rows": [[_plain(k), _plain(v)] for k, v in list(value.items())[:MAX_RESULT_ROWS]],
-                "truncated": len(value) > MAX_RESULT_ROWS}
+        return {
+            "kind": "table",
+            "columns": ["key", "value"],
+            "rows": [[_plain(k), _plain(v)] for k, v in list(value.items())[:MAX_RESULT_ROWS]],
+            "truncated": len(value) > MAX_RESULT_ROWS,
+        }
     return {"kind": "scalar", "value": _plain(value)}
 
 
@@ -111,8 +119,23 @@ def decode_value(envelope: dict):
 # numpy/pandas C code imports lazily through the *calling* frame's builtins (e.g. ndarray.mean ->
 # numpy._core._methods). Generated code cannot name __import__ (the validator rejects "_" names and "__"
 # strings), so this hook only serves those internal imports, limited to the analytics stack.
-INTERNAL_IMPORT_ROOTS = {"numpy", "pandas", "dateutil", "pytz", "tzdata", "math", "decimal", "numbers",
-                         "datetime", "collections", "functools", "operator", "itertools", "warnings", "re"}
+INTERNAL_IMPORT_ROOTS = {
+    "numpy",
+    "pandas",
+    "dateutil",
+    "pytz",
+    "tzdata",
+    "math",
+    "decimal",
+    "numbers",
+    "datetime",
+    "collections",
+    "functools",
+    "operator",
+    "itertools",
+    "warnings",
+    "re",
+}
 
 
 def _internal_import(name, globals=None, locals=None, fromlist=(), level=0):
@@ -122,8 +145,7 @@ def _internal_import(name, globals=None, locals=None, fromlist=(), level=0):
 
 
 def _restricted_builtins():
-    allowed = {name: getattr(_builtins, name) for name in SAFE_BUILTINS
-               if hasattr(_builtins, name)}
+    allowed = {name: getattr(_builtins, name) for name in SAFE_BUILTINS if hasattr(_builtins, name)}
     allowed["__import__"] = _internal_import
     return allowed
 
@@ -133,19 +155,30 @@ def _execute(code: str, frames: dict) -> dict:
     try:
         tree = validate_code(code)
     except CodeValidationError as exc:
-        return {"ok": False, "error": str(exc), "error_type": "validation",
-                "elapsed_ms": (time.perf_counter() - started) * 1000}
+        return {
+            "ok": False,
+            "error": str(exc),
+            "error_type": "validation",
+            "elapsed_ms": (time.perf_counter() - started) * 1000,
+        }
     namespace = {"__builtins__": _restricted_builtins(), "pd": pd, "np": np}
     namespace.update({name: frame.copy(deep=True) for name, frame in frames.items()})
     try:
         exec(compile(tree, "<generated>", "exec"), namespace)  # noqa: S102 - validated above
         envelope = encode_value(namespace["result"])
         json.dumps(envelope, allow_nan=False)
-        return {"ok": True, "envelope": envelope,
-                "elapsed_ms": (time.perf_counter() - started) * 1000}
+        return {
+            "ok": True,
+            "envelope": envelope,
+            "elapsed_ms": (time.perf_counter() - started) * 1000,
+        }
     except Exception as exc:  # noqa: BLE001 - every failure is reported to the caller
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:800],
-                "error_type": "runtime", "elapsed_ms": (time.perf_counter() - started) * 1000}
+        return {
+            "ok": False,
+            "error": f"{type(exc).__name__}: {exc}"[:800],
+            "error_type": "runtime",
+            "elapsed_ms": (time.perf_counter() - started) * 1000,
+        }
 
 
 def _disable_network():
@@ -157,7 +190,8 @@ def _disable_network():
 
     socket.socket = _Blocked
     socket.create_connection = lambda *a, **k: (_ for _ in ()).throw(
-        PermissionError("Network access is disabled in the sandbox."))
+        PermissionError("Network access is disabled in the sandbox.")
+    )
 
 
 def _blocked_io(*args, **kwargs):
@@ -169,13 +203,20 @@ def _disable_pandas_io():
     dispatch of apply/agg/transform, including names built at run time)."""
     classes = [pd.DataFrame, pd.Series, pd.Index]
     try:
-        from pandas.io.formats.style import Styler   # needs jinja2; without it df.style cannot run at all
+        from pandas.io.formats.style import (
+            Styler,
+        )  # needs jinja2; without it df.style cannot run at all
+
         classes.append(Styler)
     except ImportError:
         pass
     for cls in classes:
         for name in dir(cls):
-            if (name.startswith("to_") and name not in SAFE_CONVERSIONS) or name in ("eval", "query", "pipe"):
+            if (name.startswith("to_") and name not in SAFE_CONVERSIONS) or name in (
+                "eval",
+                "query",
+                "pipe",
+            ):
                 try:
                     setattr(cls, name, _blocked_io)
                 except (AttributeError, TypeError):
@@ -183,10 +224,31 @@ def _disable_pandas_io():
 
 
 # Audit events that change the file system or start processes (PEP 578); raised from C code too.
-BLOCKED_AUDIT_EVENTS = ("os.remove", "os.rename", "os.rmdir", "os.mkdir", "os.chmod", "os.chown", "os.truncate",
-                        "os.link", "os.symlink", "os.utime", "os.system", "os.exec", "os.spawn", "os.posix_spawn",
-                        "os.startfile", "os.kill", "os.fork", "subprocess.Popen", "shutil.", "socket.connect",
-                        "socket.bind", "urllib.Request", "webbrowser.open")
+BLOCKED_AUDIT_EVENTS = (
+    "os.remove",
+    "os.rename",
+    "os.rmdir",
+    "os.mkdir",
+    "os.chmod",
+    "os.chown",
+    "os.truncate",
+    "os.link",
+    "os.symlink",
+    "os.utime",
+    "os.system",
+    "os.exec",
+    "os.spawn",
+    "os.posix_spawn",
+    "os.startfile",
+    "os.kill",
+    "os.fork",
+    "subprocess.Popen",
+    "shutil.",
+    "socket.connect",
+    "socket.bind",
+    "urllib.Request",
+    "webbrowser.open",
+)
 _WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC
 
 
@@ -194,7 +256,9 @@ def _sandbox_audit(event: str, args):
     if event == "open":
         mode = args[1] if len(args) > 1 else None
         flags = args[2] if len(args) > 2 else 0
-        if (isinstance(mode, str) and any(c in mode for c in "wax+")) or (isinstance(flags, int) and flags & _WRITE_FLAGS):
+        if (isinstance(mode, str) and any(c in mode for c in "wax+")) or (
+            isinstance(flags, int) and flags & _WRITE_FLAGS
+        ):
             raise PermissionError("Writing files is disabled in the sandbox.")
     elif event.startswith(BLOCKED_AUDIT_EVENTS):
         raise PermissionError(f"{event} is disabled in the sandbox.")
@@ -319,32 +383,58 @@ class SandboxRunner:
                 if not self._connection.poll(self.timeout):
                     # Discard the whole pipe: no late reply can reach a queued caller.
                     self._stop_locked(graceful=False)
-                    return ExecutionResult(False, error=f"Quá thời gian {self.timeout:g}s.", error_type="timeout",
-                                           elapsed_ms=(time.perf_counter() - started) * 1000)
+                    return ExecutionResult(
+                        False,
+                        error=f"Quá thời gian {self.timeout:g}s.",
+                        error_type="timeout",
+                        elapsed_ms=(time.perf_counter() - started) * 1000,
+                    )
                 reply = self._connection.recv()
             except (EOFError, OSError, ValueError, RuntimeError):
                 self._stop_locked(graceful=False)
-                return ExecutionResult(False, error="Tiến trình thực thi dừng bất thường.", error_type="runtime",
-                                       elapsed_ms=(time.perf_counter() - started) * 1000)
+                return ExecutionResult(
+                    False,
+                    error="Tiến trình thực thi dừng bất thường.",
+                    error_type="runtime",
+                    elapsed_ms=(time.perf_counter() - started) * 1000,
+                )
             except BaseException:
                 # Also invalidate an interrupted exchange (e.g. KeyboardInterrupt),
                 # otherwise its unread reply could be mistaken for the next request.
                 self._stop_locked(graceful=False)
                 raise
             if not reply["ok"]:
-                return ExecutionResult(False, error=reply["error"], error_type=reply["error_type"],
-                                       elapsed_ms=reply["elapsed_ms"])
+                return ExecutionResult(
+                    False,
+                    error=reply["error"],
+                    error_type=reply["error_type"],
+                    elapsed_ms=reply["elapsed_ms"],
+                )
             envelope = reply["envelope"]
-            return ExecutionResult(True, value=decode_value(envelope), elapsed_ms=reply["elapsed_ms"],
-                                   truncated=bool(envelope.get("truncated")), meta={"envelope": envelope})
+            return ExecutionResult(
+                True,
+                value=decode_value(envelope),
+                elapsed_ms=reply["elapsed_ms"],
+                truncated=bool(envelope.get("truncated")),
+                meta={"envelope": envelope},
+            )
 
 
 def run_inline(code: str, frames: dict) -> ExecutionResult:
     """Same validation/serialization without process isolation; for tests and gold building."""
     reply = _execute(code, frames)
     if not reply["ok"]:
-        return ExecutionResult(False, error=reply["error"], error_type=reply["error_type"],
-                               elapsed_ms=reply["elapsed_ms"])
+        return ExecutionResult(
+            False,
+            error=reply["error"],
+            error_type=reply["error_type"],
+            elapsed_ms=reply["elapsed_ms"],
+        )
     envelope = reply["envelope"]
-    return ExecutionResult(True, value=decode_value(envelope), elapsed_ms=reply["elapsed_ms"],
-                           truncated=bool(envelope.get("truncated")), meta={"envelope": envelope})
+    return ExecutionResult(
+        True,
+        value=decode_value(envelope),
+        elapsed_ms=reply["elapsed_ms"],
+        truncated=bool(envelope.get("truncated")),
+        meta={"envelope": envelope},
+    )

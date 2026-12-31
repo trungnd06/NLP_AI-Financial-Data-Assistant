@@ -14,11 +14,23 @@ from .terms import METRICS
 OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
-        "action": {"type": "string", "enum": ["execute", "explain", "clarify", "no_data", "out_of_scope"]},
-        "understood": {"type": "string", "description": "Câu hỏi đã hiểu, diễn đạt lại ngắn gọn bằng tiếng Việt"},
-        "code": {"type": "string", "description": "Mã Pandas gán kết quả vào biến result; rỗng nếu không thực thi"},
+        "action": {
+            "type": "string",
+            "enum": ["execute", "explain", "clarify", "no_data", "out_of_scope"],
+        },
+        "understood": {
+            "type": "string",
+            "description": "Câu hỏi đã hiểu, diễn đạt lại ngắn gọn bằng tiếng Việt",
+        },
+        "code": {
+            "type": "string",
+            "description": "Mã Pandas gán kết quả vào biến result; rỗng nếu không thực thi",
+        },
         "assumptions": {"type": "array", "items": {"type": "string"}},
-        "message": {"type": "string", "description": "Câu trả lời kiến thức khi explain; câu hỏi lại/thông báo cho các hành động khác execute"},
+        "message": {
+            "type": "string",
+            "description": "Câu trả lời kiến thức khi explain; câu hỏi lại/thông báo cho các hành động khác execute",
+        },
     },
     "required": ["action", "understood", "code", "assumptions", "message"],
     "additionalProperties": False,
@@ -55,8 +67,15 @@ def schema_text(df: pd.DataFrame, dfy: pd.DataFrame, dictionary: dict) -> str:
     def describe(frame, name):
         lines = [f"Bảng `{name}` – {len(frame):,} dòng. Cột:"]
         for col in frame.columns:
-            if col in ("financial_record_id", "source_observation_ids", "quality_flags", "provider_report_type",
-                       "exploration_eligible", "available_at", "period_end"):
+            if col in (
+                "financial_record_id",
+                "source_observation_ids",
+                "quality_flags",
+                "provider_report_type",
+                "exploration_eligible",
+                "available_at",
+                "period_end",
+            ):
                 continue
             meta = dictionary.get(col, {})
             unit = f" [{meta.get('unit')}]" if meta.get("unit") else ""
@@ -65,40 +84,74 @@ def schema_text(df: pd.DataFrame, dfy: pd.DataFrame, dictionary: dict) -> str:
 
     industries = sorted(df.industry.dropna().unique())
     subs = sorted(df.subindustry.dropna().unique())
-    parts = [describe(df, "df"), describe(dfy, "dfy"),
-             "Giá trị cột industry (ICB cấp 2): " + "; ".join(industries),
-             "Một số giá trị subindustry (ICB cấp 4): " + "; ".join(subs[:60]),
-             f"Kỳ có dữ liệu: {df.period.min()} → {df.period.max()}.",
-             "Ví dụ 3 dòng df:\n" + df[["ticker", "short_name", "industry", "subindustry", "period", "revenue",
-                                        "net_income", "cfo", "net_margin", "debt_to_assets"]].head(3).to_string(index=False)]
+    parts = [
+        describe(df, "df"),
+        describe(dfy, "dfy"),
+        "Giá trị cột industry (ICB cấp 2): " + "; ".join(industries),
+        "Một số giá trị subindustry (ICB cấp 4): " + "; ".join(subs[:60]),
+        f"Kỳ có dữ liệu: {df.period.min()} → {df.period.max()}.",
+        "Ví dụ 3 dòng df:\n"
+        + df[
+            [
+                "ticker",
+                "short_name",
+                "industry",
+                "subindustry",
+                "period",
+                "revenue",
+                "net_income",
+                "cfo",
+                "net_margin",
+                "debt_to_assets",
+            ]
+        ]
+        .head(3)
+        .to_string(index=False),
+    ]
     return "\n\n".join(parts)
 
 
 def dictionary_text() -> str:
     lines = ["Từ điển thuật ngữ tài chính (từ đồng nghĩa → cột):"]
     for metric, (label, kind, unit, synonyms) in METRICS.items():
-        lines.append(f"- {metric} ({label}; {unit}; {'luồng' if kind == 'flow' else 'số dư' if kind == 'stock' else 'tỷ lệ'}): "
-                     + ", ".join(synonyms[:8]))
-    lines.append("Công thức: net_margin = net_income/revenue×100; roa = net_income/total_assets×100; "
-                 "roe = net_income/equity×100; debt_to_assets = total_liabilities/total_assets×100; "
-                 "debt_to_equity = total_liabilities/equity; accruals_to_assets = (net_income − cfo)/total_assets×100.")
+        lines.append(
+            f"- {metric} ({label}; {unit}; {'luồng' if kind == 'flow' else 'số dư' if kind == 'stock' else 'tỷ lệ'}): "
+            + ", ".join(synonyms[:8])
+        )
+    lines.append(
+        "Công thức: net_margin = net_income/revenue×100; roa = net_income/total_assets×100; "
+        "roe = net_income/equity×100; debt_to_assets = total_liabilities/total_assets×100; "
+        "debt_to_equity = total_liabilities/equity; accruals_to_assets = (net_income − cfo)/total_assets×100."
+    )
     return "\n".join(lines)
 
 
-def build_system_prompt(df, dfy, dictionary: dict, latest: str, years: list, *, with_dictionary: bool) -> str:
-    header = ("Bạn là trợ lý phân tích báo cáo tài chính doanh nghiệp niêm yết Việt Nam. Nhiệm vụ: chuyển câu hỏi "
-              "tiếng Việt thành mã Pandas chính xác trên dữ liệu đã cho, giải thích kiến thức tài chính, hoặc chọn hành động hỏi lại/không có dữ liệu/"
-              "ngoài phạm vi. Trả lời đúng định dạng JSON được yêu cầu.")
-    parts = [header, schema_text(df, dfy, dictionary),
-             RULES.format(latest=latest, years=f"{years[0]}–{years[-1]}")]
+def build_system_prompt(
+    df, dfy, dictionary: dict, latest: str, years: list, *, with_dictionary: bool
+) -> str:
+    header = (
+        "Bạn là trợ lý phân tích báo cáo tài chính doanh nghiệp niêm yết Việt Nam. Nhiệm vụ: chuyển câu hỏi "
+        "tiếng Việt thành mã Pandas chính xác trên dữ liệu đã cho, giải thích kiến thức tài chính, hoặc chọn hành động hỏi lại/không có dữ liệu/"
+        "ngoài phạm vi. Trả lời đúng định dạng JSON được yêu cầu."
+    )
+    parts = [
+        header,
+        schema_text(df, dfy, dictionary),
+        RULES.format(latest=latest, years=f"{years[0]}–{years[-1]}"),
+    ]
     if with_dictionary:
         parts.append(dictionary_text())
     return "\n\n".join(parts)
 
 
 def format_example(example: dict) -> str:
-    answer = {"action": example.get("expected_action", "execute"), "understood": example.get("understood", ""),
-              "code": example.get("gold_code") or "", "assumptions": [], "message": example.get("expected_message", "")}
+    answer = {
+        "action": example.get("expected_action", "execute"),
+        "understood": example.get("understood", ""),
+        "code": example.get("gold_code") or "",
+        "assumptions": [],
+        "message": example.get("expected_message", ""),
+    }
     return f"Câu hỏi: {example['question']}\nJSON: {json.dumps(answer, ensure_ascii=False)}"
 
 
@@ -112,12 +165,18 @@ class ExampleRetriever:
         self.examples = examples
         self._fold = fold
         self.vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), sublinear_tf=True)
-        self.matrix = self.vectorizer.fit_transform([fold(e["question"]) for e in examples]) if examples else None
+        self.matrix = (
+            self.vectorizer.fit_transform([fold(e["question"]) for e in examples])
+            if examples
+            else None
+        )
 
     def top(self, question: str, k: int = 6) -> list[dict]:
         if not self.examples:
             return []
-        scores = (self.matrix @ self.vectorizer.transform([self._fold(question)]).T).toarray().ravel()
+        scores = (
+            (self.matrix @ self.vectorizer.transform([self._fold(question)]).T).toarray().ravel()
+        )
         order = scores.argsort()[::-1]
         chosen, families = [], set()
         for idx in order:  # diversify: at most one example per template family

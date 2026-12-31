@@ -25,12 +25,32 @@ def _frames():
                 assets = revenue * 4
                 liab = assets * (0.3 + 0.08 * ci)
                 cfo = ni * 1.1 + rng.normal(0, 20)
-                rows.append({"ticker": ticker, "year": year, "quarter": q, "period": f"{year}Q{q}",
-                             "period_index": year * 4 + q - 1, "short_name": short, "company_name": legal,
-                             "floor": "HOSE", "industry": industry, "industry_code": f"icb_{ci}", "sector_l1": industry,
-                             "subindustry": sub, "sample_role": "pilot", "revenue": revenue, "net_income": ni,
-                             "net_income_parent": ni * 0.9, "total_assets": assets, "total_liabilities": liab,
-                             "equity": assets - liab, "cfo": cfo, "cfi": -cfo / 2, "cff": -cfo / 3})
+                rows.append(
+                    {
+                        "ticker": ticker,
+                        "year": year,
+                        "quarter": q,
+                        "period": f"{year}Q{q}",
+                        "period_index": year * 4 + q - 1,
+                        "short_name": short,
+                        "company_name": legal,
+                        "floor": "HOSE",
+                        "industry": industry,
+                        "industry_code": f"icb_{ci}",
+                        "sector_l1": industry,
+                        "subindustry": sub,
+                        "sample_role": "pilot",
+                        "revenue": revenue,
+                        "net_income": ni,
+                        "net_income_parent": ni * 0.9,
+                        "total_assets": assets,
+                        "total_liabilities": liab,
+                        "equity": assets - liab,
+                        "cfo": cfo,
+                        "cfi": -cfo / 2,
+                        "cff": -cfo / 3,
+                    }
+                )
     df = pd.DataFrame(rows)
     df = df.loc[~((df.ticker == "FPT") & (df.period == "2025Q4"))].reset_index(drop=True)
     df["net_margin"] = df.net_income / df.revenue * 100
@@ -49,11 +69,18 @@ def _frames():
     df["negative_cfo"] = df.cfo < 0
     df["negative_equity"] = df.equity < 0
     flows = ["revenue", "net_income", "net_income_parent", "cfo", "cfi", "cff"]
-    dfy = (df.groupby(["ticker", "year"]).agg(**{c: (c, "sum") for c in flows}, quarters_reported=("quarter", "size"))
-           .reset_index())
-    stocks = df.loc[df.quarter.eq(4), ["ticker", "year", "total_assets", "total_liabilities", "equity"]]
+    dfy = (
+        df.groupby(["ticker", "year"])
+        .agg(**{c: (c, "sum") for c in flows}, quarters_reported=("quarter", "size"))
+        .reset_index()
+    )
+    stocks = df.loc[
+        df.quarter.eq(4), ["ticker", "year", "total_assets", "total_liabilities", "equity"]
+    ]
     dfy = dfy.merge(stocks, on=["ticker", "year"], how="left")
-    meta = df.drop_duplicates("ticker")[["ticker", "short_name", "company_name", "industry", "subindustry", "sector_l1"]]
+    meta = df.drop_duplicates("ticker")[
+        ["ticker", "short_name", "company_name", "industry", "subindustry", "sector_l1"]
+    ]
     dfy = dfy.merge(meta, on="ticker")
     dfy["net_margin"] = dfy.net_income / dfy.revenue * 100
     dfy["roe"] = dfy.net_income / dfy.equity * 100
@@ -63,8 +90,19 @@ def _frames():
     dfy["audited"] = dfy.quarters_reported.eq(4)
     dfy["annual_source"] = np.where(dfy.audited, "audited_annual", "quarterly_sum")
     dfy["audit_adjustment_pct"] = np.where(dfy.audited, (dfy.index % 7 - 3) * 5.0, np.nan)
-    companies = df.drop_duplicates("ticker")[["ticker", "short_name", "company_name", "floor", "industry",
-                                              "industry_code", "sector_l1", "subindustry", "sample_role"]]
+    companies = df.drop_duplicates("ticker")[
+        [
+            "ticker",
+            "short_name",
+            "company_name",
+            "floor",
+            "industry",
+            "industry_code",
+            "sector_l1",
+            "subindustry",
+            "sample_role",
+        ]
+    ]
     return df, dfy, companies.reset_index(drop=True)
 
 

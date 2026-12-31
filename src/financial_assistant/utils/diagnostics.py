@@ -28,13 +28,17 @@ def package_inventory(config: dict) -> list[dict]:
         compatible = installed is not None and (
             not constraint or installed in SpecifierSet(constraint)
         )
-        rows.append({
-            "package": name,
-            "version": installed,
-            "constraint": constraint or "optional",
-            "required": required,
-            "status": "ok" if compatible else ("missing" if installed is None else "incompatible"),
-        })
+        rows.append(
+            {
+                "package": name,
+                "version": installed,
+                "constraint": constraint or "optional",
+                "required": required,
+                "status": "ok"
+                if compatible
+                else ("missing" if installed is None else "incompatible"),
+            }
+        )
     return rows
 
 
@@ -46,7 +50,8 @@ def assert_core_ready(config: dict, rows: list[dict]) -> None:
         problems.append(f"Python {'/'.join(expected)} required, current {actual}")
     if problems:
         raise RuntimeError(
-            "Setup chua dat: " + ", ".join(problems)
+            "Setup chua dat: "
+            + ", ".join(problems)
             + ". Chon kernel Python 3.10/3.11 va cai package voi extra [notebook]."
         )
 
@@ -56,10 +61,12 @@ def pandas_smoke_test():
     import numpy as np
     import pandas as pd
 
-    toy = pd.DataFrame({
-        "company": ["A", "B", "A"],
-        "revenue": [100, 150, 200],
-    })
+    toy = pd.DataFrame(
+        {
+            "company": ["A", "B", "A"],
+            "revenue": [100, 150, 200],
+        }
+    )
     grouped = toy.groupby("company")["revenue"].sum().sort_index()
     if grouped.to_dict() != {"A": 300, "B": 150}:
         raise AssertionError("Pandas aggregation produced an unexpected result.")
@@ -87,7 +94,10 @@ def docker_status(enabled: bool, timeout: int) -> dict:
     try:
         probe = subprocess.run(
             ["docker", "version", "--format", "{{.Server.Version}}"],
-            capture_output=True, text=True, timeout=timeout, check=False,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
         )
     except (OSError, subprocess.TimeoutExpired):
         return {**result, "status": "daemon_unavailable"}
@@ -107,13 +117,21 @@ def seq2pat_status(enabled: bool, timeout: int) -> dict:
     try:
         probe = subprocess.run(
             [sys.executable, "-m", __name__, "--seq2pat-smoke"],
-            capture_output=True, text=True, timeout=timeout, check=False,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
         )
         if probe.returncode == 0 and json.loads(probe.stdout)["passed"]:
             return {"status": "ok", "version": version, "smoke_test": "passed"}
     except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, KeyError):
         pass
-    return {"status": "probe_failed", "version": version, "smoke_test": "failed", "needed_before": "07"}
+    return {
+        "status": "probe_failed",
+        "version": version,
+        "smoke_test": "failed",
+        "needed_before": "07",
+    }
 
 
 def environment_report(config: dict, rows: list[dict], integrations: dict, seed_info: dict) -> dict:

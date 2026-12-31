@@ -43,9 +43,11 @@ def test_simultaneous_first_requests_start_one_worker_and_match_replies():
 def test_concurrent_tables_remain_associated_with_the_request_and_cannot_mutate_source():
     frame = pd.DataFrame({"value": [10, 20, 30]})
     with SandboxRunner({"df": frame}, timeout=10) as runner:
+
         def ask(index):
             result = runner.run(f"df['request_id'] = {index}\nresult = df[['request_id', 'value']]")
             return index, result
+
         with ThreadPoolExecutor(max_workers=6) as pool:
             answers = list(pool.map(ask, range(36)))
         for index, answer in answers:
@@ -121,11 +123,14 @@ def test_close_waits_for_current_exchange_and_releases_handles():
         runner.close()
 
 
-@pytest.mark.parametrize("operation,error", [
-    ("send", BrokenPipeError("synthetic failed send")),
-    ("poll", OSError("synthetic failed poll")),
-    ("recv", EOFError("synthetic failed receive")),
-])
+@pytest.mark.parametrize(
+    "operation,error",
+    [
+        ("send", BrokenPipeError("synthetic failed send")),
+        ("poll", OSError("synthetic failed poll")),
+        ("recv", EOFError("synthetic failed receive")),
+    ],
+)
 def test_failed_ipc_discards_the_exchange_and_next_request_recovers(operation, error):
     with SandboxRunner({"df": pd.DataFrame({"value": [1]})}, timeout=5) as runner:
         assert runner.run("result = 0").ok
@@ -182,8 +187,10 @@ def test_worker_start_failure_closes_both_pipe_ends_and_allows_retry(stage):
         return child
 
     try:
-        with patch.object(runner._context, "Pipe", side_effect=pipe), \
-             patch.object(runner._context, "Process", side_effect=process):
+        with (
+            patch.object(runner._context, "Pipe", side_effect=pipe),
+            patch.object(runner._context, "Process", side_effect=process),
+        ):
             failed = runner.run("result = 12")
         assert not failed.ok and failed.error_type == "runtime"
         assert len(ends) == 2 and all(end.closed for end in ends)

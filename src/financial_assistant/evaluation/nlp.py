@@ -31,7 +31,11 @@ def close(a, b, rtol=1e-4, atol=1e-6) -> bool:
 def to_scalar(value):
     """Reduce a prediction to one number when that is unambiguous."""
     if isinstance(value, pd.DataFrame):
-        numeric = [c for c in value.columns if c not in KEY_CANDIDATES and pd.api.types.is_numeric_dtype(value[c])]
+        numeric = [
+            c
+            for c in value.columns
+            if c not in KEY_CANDIDATES and pd.api.types.is_numeric_dtype(value[c])
+        ]
         if value.shape == (1, 1):
             return value.iloc[0, 0]
         if len(value) == 1 and len(numeric) == 1:
@@ -68,8 +72,13 @@ def score_table(pred, gold: pd.DataFrame, spec: dict, rtol, atol) -> tuple[bool,
         # Single-row comparison of named values (e.g. company vs industry mean).
         for col in spec["values"]:
             target = gold[col].iloc[0]
-            candidates = [pred[col].iloc[0]] if col in pred.columns else [
-                pred[c].iloc[0] for c in pred.columns if pd.api.types.is_numeric_dtype(pred[c])]
+            candidates = (
+                [pred[col].iloc[0]]
+                if col in pred.columns
+                else [
+                    pred[c].iloc[0] for c in pred.columns if pd.api.types.is_numeric_dtype(pred[c])
+                ]
+            )
             if not any(close(c, target, rtol, atol) for c in candidates):
                 return False, f"value {col} mismatch"
         return True, "ok"
@@ -77,9 +86,13 @@ def score_table(pred, gold: pd.DataFrame, spec: dict, rtol, atol) -> tuple[bool,
     if missing:
         return False, f"missing key columns {missing}"
     if spec.get("ordered"):
-        if [tuple(r) for r in pred[keys].itertuples(index=False)] != [tuple(r) for r in gold[keys].itertuples(index=False)]:
+        if [tuple(r) for r in pred[keys].itertuples(index=False)] != [
+            tuple(r) for r in gold[keys].itertuples(index=False)
+        ]:
             return False, "row order/keys mismatch"
-    elif sorted(map(tuple, pred[keys].astype(str).values)) != sorted(map(tuple, gold[keys].astype(str).values)):
+    elif sorted(map(tuple, pred[keys].astype(str).values)) != sorted(
+        map(tuple, gold[keys].astype(str).values)
+    ):
         return False, "row keys mismatch"
     merged = gold.merge(pred, on=keys, suffixes=("_gold", ""), how="left")
     for col in spec.get("values", []):
@@ -87,8 +100,11 @@ def score_table(pred, gold: pd.DataFrame, spec: dict, rtol, atol) -> tuple[bool,
         if col in pred.columns:
             ok = all(close(a, b, rtol, atol) for a, b in zip(merged[col], merged[gold_col]))
         else:
-            ok = any(all(close(a, b, rtol, atol) for a, b in zip(merged[c], merged[gold_col]))
-                     for c in pred.columns if c not in keys and pd.api.types.is_numeric_dtype(pred[c]))
+            ok = any(
+                all(close(a, b, rtol, atol) for a, b in zip(merged[c], merged[gold_col]))
+                for c in pred.columns
+                if c not in keys and pd.api.types.is_numeric_dtype(pred[c])
+            )
         if not ok:
             return False, f"values of {col} mismatch"
     return True, "ok"
@@ -114,14 +130,24 @@ def score_answer(question: dict, truth: dict, answer, contract: dict) -> dict:
             else:
                 result_ok, reason = score_table(answer.value, gold, spec, rtol, atol)
     return {
-        "question_id": question["question_id"], "split": question["split"],
-        "query_type": question["query_type"], "template_family_id": question["template_family_id"],
-        "expected_action": expected, "predicted_action": predicted, "action_correct": action_ok,
-        "result_correct": result_ok, "correct": bool(action_ok and (result_ok is not False)),
-        "reason": reason, "error": answer.error, "latency_ms": answer.latency_ms, "attempts": answer.attempts,
-        "llm_input_tokens": answer.llm_input_tokens, "llm_output_tokens": answer.llm_output_tokens,
+        "question_id": question["question_id"],
+        "split": question["split"],
+        "query_type": question["query_type"],
+        "template_family_id": question["template_family_id"],
+        "expected_action": expected,
+        "predicted_action": predicted,
+        "action_correct": action_ok,
+        "result_correct": result_ok,
+        "correct": bool(action_ok and (result_ok is not False)),
+        "reason": reason,
+        "error": answer.error,
+        "latency_ms": answer.latency_ms,
+        "attempts": answer.attempts,
+        "llm_input_tokens": answer.llm_input_tokens,
+        "llm_output_tokens": answer.llm_output_tokens,
         "llm_latency_ms": getattr(answer, "llm_latency_ms", 0.0),
-        "source": answer.source, "code": answer.code,
+        "source": answer.source,
+        "code": answer.code,
     }
 
 
@@ -129,11 +155,16 @@ def summarize(rows: pd.DataFrame) -> dict:
     execute = rows.loc[rows.expected_action.eq("execute")]
     return {
         "questions": len(rows),
-        "execution_accuracy": float(execute.result_correct.astype("boolean").fillna(False).astype(bool).mean()) if len(execute) else None,
+        "execution_accuracy": float(
+            execute.result_correct.astype("boolean").fillna(False).astype(bool).mean()
+        )
+        if len(execute)
+        else None,
         "execute_questions": len(execute),
         "action_accuracy": float(rows.action_correct.mean()),
         "overall_accuracy": float(rows.correct.mean()),
         "runtime_error_rate": float(rows.predicted_action.eq("error").mean()),
         "mean_latency_ms": float(rows.latency_ms.mean()),
-        "llm_input_tokens": int(rows.llm_input_tokens.sum()), "llm_output_tokens": int(rows.llm_output_tokens.sum()),
+        "llm_input_tokens": int(rows.llm_input_tokens.sum()),
+        "llm_output_tokens": int(rows.llm_output_tokens.sum()),
     }

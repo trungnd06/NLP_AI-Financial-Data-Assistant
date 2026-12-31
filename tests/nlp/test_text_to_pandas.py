@@ -29,17 +29,25 @@ def test_fold_removes_vietnamese_diacritics():
 
 def test_catalog_latest_period_requires_coverage(setup):
     _, catalog, _ = setup
-    assert catalog.latest_period == "2025Q4"          # 5/6 companies reported (>= 60%)
+    assert catalog.latest_period == "2025Q4"  # 5/6 companies reported (>= 60%)
     assert catalog.has_period(2024, 3) and not catalog.has_period(2030, 1)
 
 
-@pytest.mark.parametrize("question,intent,tickers,metric", [
-    ("Doanh thu của HPG quý 3 năm 2024 là bao nhiêu?", "lookup", ["HPG"], "revenue"),
-    ("ROE của Hòa Phát năm 2024", "lookup", ["HPG"], "roe"),
-    ("So sánh lợi nhuận sau thuế của HPG và HSG quý 2/2024", "compare", ["HPG", "HSG"], "net_income"),
-    ("Top 3 công ty có doanh thu cao nhất quý 4 năm 2024", "rank", [], "revenue"),
-    ("Xu hướng biên lợi nhuận ròng của VNM từ 2021 đến 2025", "trend", ["VNM"], "net_margin"),
-])
+@pytest.mark.parametrize(
+    "question,intent,tickers,metric",
+    [
+        ("Doanh thu của HPG quý 3 năm 2024 là bao nhiêu?", "lookup", ["HPG"], "revenue"),
+        ("ROE của Hòa Phát năm 2024", "lookup", ["HPG"], "roe"),
+        (
+            "So sánh lợi nhuận sau thuế của HPG và HSG quý 2/2024",
+            "compare",
+            ["HPG", "HSG"],
+            "net_income",
+        ),
+        ("Top 3 công ty có doanh thu cao nhất quý 4 năm 2024", "rank", [], "revenue"),
+        ("Xu hướng biên lợi nhuận ròng của VNM từ 2021 đến 2025", "trend", ["VNM"], "net_margin"),
+    ],
+)
 def test_parser_understands_core_intents(setup, question, intent, tickers, metric):
     _, catalog, _ = setup
     frame = parse(question, catalog)
@@ -83,7 +91,11 @@ def test_industry_aggregate_uses_industry_filter(setup, synthetic):
     assert answer.action == "execute", answer.error
     df = synthetic["df"]
     expected = df.loc[(df.subindustry == "Thép") & (df.period == "2024Q4"), "net_margin"].mean()
-    value = answer.value if not isinstance(answer.value, pd.DataFrame) else answer.value.select_dtypes("number").iloc[0, -1]
+    value = (
+        answer.value
+        if not isinstance(answer.value, pd.DataFrame)
+        else answer.value.select_dtypes("number").iloc[0, -1]
+    )
     assert value == pytest.approx(expected)
 
 
@@ -97,10 +109,14 @@ def test_llm_methods_degrade_gracefully_without_credentials(setup):
 
 def test_generated_code_passes_the_validator(setup):
     from financial_assistant.execution import validate_code
+
     _, _, t2p = setup
-    for q in ["Những công ty có dòng tiền hoạt động kinh doanh âm quý 2/2025",
-              "Công ty nào lỗ 2 quý liên tiếp?", "Tăng trưởng doanh thu của FPT năm 2024 so với 2023",
-              "ROE của HPG so với trung bình ngành"]:
+    for q in [
+        "Những công ty có dòng tiền hoạt động kinh doanh âm quý 2/2025",
+        "Công ty nào lỗ 2 quý liên tiếp?",
+        "Tăng trưởng doanh thu của FPT năm 2024 so với 2023",
+        "ROE của HPG so với trung bình ngành",
+    ]:
         answer = t2p.answer(q, "rule_based")
         if answer.code:
             validate_code(answer.code)

@@ -62,28 +62,34 @@ def test_attacks_fail_without_side_effects(runner, tmp_path):
 def test_runtime_layer_catches_names_built_at_run_time(runner, tmp_path):
     """These pass the static check (the name never appears as a literal) and must be stopped at run time."""
     code = f'm = "to_" + "pick" + "le"\nresult = df.apply(m, path="{str(tmp_path).replace(chr(92), "/")}/x.pkl")'
-    validate_code(code)                                       # statically indistinguishable from apply("sum")
+    validate_code(code)  # statically indistinguishable from apply("sum")
     res = runner.run(code)
     assert not res.ok and res.error_type == "runtime" and os.listdir(tmp_path) == []
 
 
-@pytest.mark.parametrize("code", [
-    'result = df.apply("to_pickle", path="x")',
-    'result = df.agg("query", expr="a > 1")',
-    'result = df.groupby("ticker").agg("pipe")',
-])
+@pytest.mark.parametrize(
+    "code",
+    [
+        'result = df.apply("to_pickle", path="x")',
+        'result = df.agg("query", expr="a > 1")',
+        'result = df.groupby("ticker").agg("pipe")',
+    ],
+)
 def test_validator_rejects_dispatch_literals(code):
     with pytest.raises(CodeValidationError):
         validate_code(code)
 
 
-@pytest.mark.parametrize("code", [
-    'result = df.groupby("ticker").revenue.agg("sum")',
-    'result = df[["revenue", "net_income"]].agg(["mean", "max"])',
-    'result = df.apply(lambda r: r.revenue - r.net_income, axis=1)',
-    'result = df.revenue.to_numpy().mean()',
-    'result = df.select_dtypes(include="number").columns.to_list()',
-])
+@pytest.mark.parametrize(
+    "code",
+    [
+        'result = df.groupby("ticker").revenue.agg("sum")',
+        'result = df[["revenue", "net_income"]].agg(["mean", "max"])',
+        "result = df.apply(lambda r: r.revenue - r.net_income, axis=1)",
+        "result = df.revenue.to_numpy().mean()",
+        'result = df.select_dtypes(include="number").columns.to_list()',
+    ],
+)
 def test_legitimate_code_still_runs(runner, code):
     res = runner.run(code)
     assert res.ok, res.error

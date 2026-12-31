@@ -30,7 +30,9 @@ METHODS = ("B3", "C1", "B4")
 
 
 def n_patterns(method: RiskMethod) -> int:
-    return sum(len(v) for v in method.pattern_block.patterns.values()) if method.pattern_block else 0
+    return (
+        sum(len(v) for v in method.pattern_block.patterns.values()) if method.pattern_block else 0
+    )
 
 
 def select_with_patterns(method_id, train, validation, config):
@@ -38,7 +40,12 @@ def select_with_patterns(method_id, train, validation, config):
     best, best_key = None, None
     for params in candidate_params(method_id, config):
         method = RiskMethod(method_id, config["history_features"], params)
-        method.fit(train, tuple(config["model"]["clip_quantiles"]), config["mining"]["max_patterns"], config["seed"])
+        method.fit(
+            train,
+            tuple(config["model"]["clip_quantiles"]),
+            config["mining"]["max_patterns"],
+            config["seed"],
+        )
         if n_patterns(method) == 0:
             continue
         ap = float(average_precision_score(yv, method.score(validation)))
@@ -73,27 +80,51 @@ def main():
         pm = point_metrics(frame.y, frame[col], method.threshold)
         ci = bootstrap_ci(frame, col, method.threshold, resamples=B, seed=seed)
         delta = paired_delta(frame, col, "B1", resamples=B, seed=seed)
-        rows.append({"method_id": method_id, "n_patterns": n_patterns(method),
-                     "mining": json.dumps(method.params["mining"]), "model_C": method.params["model"]["C"],
-                     "class_weight": method.params["model"]["class_weight"],
-                     "val_pr_auc": method.validation["pr_auc"], "test_pr_auc": pm["pr_auc"],
-                     "test_pr_auc_lo": ci["pr_auc"][0], "test_pr_auc_hi": ci["pr_auc"][1],
-                     "test_roc_auc": pm["roc_auc"], "delta_vs_B1": delta["delta_pr_auc"],
-                     "delta_lo": delta["ci_low"], "delta_hi": delta["ci_high"],
-                     "p_delta_le_0": delta["p_delta_le_0"]})
-        print(f"{method_id}: {n_patterns(method)} patterns, val {method.validation['pr_auc']:.3f}, "
-              f"test {pm['pr_auc']:.3f} [{ci['pr_auc'][0]:.3f}, {ci['pr_auc'][1]:.3f}], "
-              f"Δ vs B1 {delta['delta_pr_auc']:+.3f} [{delta['ci_low']:+.3f}, {delta['ci_high']:+.3f}]")
+        rows.append(
+            {
+                "method_id": method_id,
+                "n_patterns": n_patterns(method),
+                "mining": json.dumps(method.params["mining"]),
+                "model_C": method.params["model"]["C"],
+                "class_weight": method.params["model"]["class_weight"],
+                "val_pr_auc": method.validation["pr_auc"],
+                "test_pr_auc": pm["pr_auc"],
+                "test_pr_auc_lo": ci["pr_auc"][0],
+                "test_pr_auc_hi": ci["pr_auc"][1],
+                "test_roc_auc": pm["roc_auc"],
+                "delta_vs_B1": delta["delta_pr_auc"],
+                "delta_lo": delta["ci_low"],
+                "delta_hi": delta["ci_high"],
+                "p_delta_le_0": delta["p_delta_le_0"],
+            }
+        )
+        print(
+            f"{method_id}: {n_patterns(method)} patterns, val {method.validation['pr_auc']:.3f}, "
+            f"test {pm['pr_auc']:.3f} [{ci['pr_auc'][0]:.3f}, {ci['pr_auc'][1]:.3f}], "
+            f"Δ vs B1 {delta['delta_pr_auc']:+.3f} [{delta['ci_low']:+.3f}, {delta['ci_high']:+.3f}]"
+        )
     out = project_path(root, f"evaluation/results/{config['risk_version']}/sensitivity")
     out.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(rows)
     table.to_csv(out / "forced_patterns.csv", index=False)
-    (out / "manifest.json").write_text(json.dumps({
-        "risk_version": config["risk_version"], "created_at": utc_now(), "kind": "post_hoc_diagnostic",
-        "rule": "frozen grid and selection rule restricted to candidates with >= 1 mined pattern",
-        "test_used_for_selection": False, "test_samples": int(len(frame)), "positives": int(frame.y.sum()),
-        "B1_test_pr_auc": float(average_precision_score(frame.y, frame.B1)),
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(
+        json.dumps(
+            {
+                "risk_version": config["risk_version"],
+                "created_at": utc_now(),
+                "kind": "post_hoc_diagnostic",
+                "rule": "frozen grid and selection rule restricted to candidates with >= 1 mined pattern",
+                "test_used_for_selection": False,
+                "test_samples": int(len(frame)),
+                "positives": int(frame.y.sum()),
+                "B1_test_pr_auc": float(average_precision_score(frame.y, frame.B1)),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print(f"-> {out.relative_to(root)}")
 
 

@@ -18,7 +18,9 @@ def project(root):
     (root / "configs/app.yaml").write_text(
         "feature_version: features_test\nrisk_config: configs/risk.yaml\nbenchmark_version: bench_test\n"
     )
-    (root / "configs/risk.yaml").write_text("feature_version: features_test\nrisk_version: risk_test\n")
+    (root / "configs/risk.yaml").write_text(
+        "feature_version: features_test\nrisk_version: risk_test\n"
+    )
     return root
 
 

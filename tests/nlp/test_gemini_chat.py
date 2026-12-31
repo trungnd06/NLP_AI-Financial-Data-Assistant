@@ -21,8 +21,13 @@ class Model:
 
     def complete_json(self, system, messages):
         self.calls.append((system, [dict(m) for m in messages]))
-        return LLMReply(self.ok, data=self.data, error=None if self.ok else "Lỗi Gemini API 429.",
-                        input_tokens=12, output_tokens=8)
+        return LLMReply(
+            self.ok,
+            data=self.data,
+            error=None if self.ok else "Lỗi Gemini API 429.",
+            input_tokens=12,
+            output_tokens=8,
+        )
 
     def complete_json_live(self, system, messages):
         return self.complete_json(system, messages)
@@ -48,8 +53,18 @@ def service(synthetic):
     return a
 
 
-@pytest.mark.parametrize("question", ["xin chào", "cảm ơn", "Python là gì?", "Hướng dẫn học tiếng Anh",
-                                      "ROA là gì?", "Giá cổ phiếu HPG hôm nay", "bắt đầu lại"])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "xin chào",
+        "cảm ơn",
+        "Python là gì?",
+        "Hướng dẫn học tiếng Anh",
+        "ROA là gì?",
+        "Giá cổ phiếu HPG hôm nay",
+        "bắt đầu lại",
+    ],
+)
 def test_every_question_reaches_gemini(service, question):
     result = ConversationalAssistant(service).ask(question)
     assert len(service.model.calls) == 1
@@ -103,14 +118,20 @@ def test_scope_guard_still_calls_model_and_prevents_global_execution(service):
 def test_previous_result_scope_stays_local(service):
     chat = ConversationalAssistant(service)
     first = chat.ask("Top 3 doanh nghiệp doanh thu cao nhất năm 2024")
-    second = chat.ask("Trong số đó, công ty nào có lợi nhuận âm?", conversation_id=first["conversation"]["id"])
+    second = chat.ask(
+        "Trong số đó, công ty nào có lợi nhuận âm?", conversation_id=first["conversation"]["id"]
+    )
     assert len(service.model.calls) == 2
     assert second["action"] == "execute" and second["conversation"]["result_scope"]["count"] == 3
     assert len(second["frame"]["tickers"]) == 3
 
 
 def test_general_chat_never_runs_code_from_explanation(service):
-    service.model.data = {"action": "explain", "message": "Python là ngôn ngữ lập trình.", "code": "import os"}
+    service.model.data = {
+        "action": "explain",
+        "message": "Python là ngôn ngữ lập trình.",
+        "code": "import os",
+    }
     result = service.ask("Python là gì?")
     assert result["action"] == "explain" and result["type"] == "chat"
     assert not result["code"] and result["result"] is None and not service.executions
@@ -124,8 +145,10 @@ def test_unknown_financial_query_runs_only_in_existing_sandbox(service):
     assert all("import os" in code for code in service.executions)
 
 
-@pytest.mark.parametrize("data", [[], {}, {"action": "explain", "message": []},
-                                  {"action": "explain", "assumptions": [123]}])
+@pytest.mark.parametrize(
+    "data",
+    [[], {}, {"action": "explain", "message": []}, {"action": "explain", "assumptions": [123]}],
+)
 def test_bad_model_payload_returns_explicit_error(service, data):
     service.model.data = data
     result = service.ask("Python là gì?")
@@ -214,7 +237,9 @@ def test_web_default_routes_all_turns_and_advertises_gemini(service, monkeypatch
     from pathlib import Path
     from fastapi.testclient import TestClient
 
-    spec = importlib.util.spec_from_file_location("gemini_chat_api_test", Path(__file__).resolve().parents[2] / "app/server.py")
+    spec = importlib.util.spec_from_file_location(
+        "gemini_chat_api_test", Path(__file__).resolve().parents[2] / "app/server.py"
+    )
     web = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(web)
     service.llm_model, service.llm_provider = "test-model", "gemini"
@@ -227,6 +252,9 @@ def test_web_default_routes_all_turns_and_advertises_gemini(service, monkeypatch
     assert meta["default_method"] == "gemini"
     assert [method["id"] for method in meta["methods"]] == ["gemini"]
     first = client.post("/api/ask", json={"question": "xin chào"}).json()
-    second = client.post("/api/ask", json={"question": "Python là gì?", "conversation_id": first["conversation"]["id"]}).json()
+    second = client.post(
+        "/api/ask",
+        json={"question": "Python là gì?", "conversation_id": first["conversation"]["id"]},
+    ).json()
     assert first["action"] == second["action"] == "explain" and len(service.model.calls) == 2
     assert second["conversation"]["turn"] == 2

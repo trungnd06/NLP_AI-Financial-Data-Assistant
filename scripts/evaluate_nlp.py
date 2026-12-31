@@ -19,10 +19,14 @@ from financial_assistant.utils.paths import get_project_root
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--methods", nargs="*", default=list(METHODS))
-    parser.add_argument("--final", action="store_true", help="required for the test split (step 09)")
+    parser.add_argument(
+        "--final", action="store_true", help="required for the test split (step 09)"
+    )
     parser.add_argument("--run-id", default="nlp_bench_v2")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")

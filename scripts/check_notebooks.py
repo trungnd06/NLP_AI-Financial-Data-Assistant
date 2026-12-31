@@ -19,14 +19,29 @@ from nbclient import NotebookClient
 
 from financial_assistant.utils.paths import get_project_root
 
-ORDER = ["00_setup", "01_collect_data", "02_clean_standardize", "03_features", "04_nlp_benchmark",
-         "05_text_to_pandas", "06_risk_dataset", "07_pattern_mining", "08_model_selection",
-         "09_final_evaluation", "10_assistant_demo", "11_report_export", "12_conversation", "13_result_context"]
+ORDER = [
+    "00_setup",
+    "01_collect_data",
+    "02_clean_standardize",
+    "03_features",
+    "04_nlp_benchmark",
+    "05_text_to_pandas",
+    "06_risk_dataset",
+    "07_pattern_mining",
+    "08_model_selection",
+    "09_final_evaluation",
+    "10_assistant_demo",
+    "11_report_export",
+    "12_conversation",
+    "13_result_context",
+]
 OFFLINE = {"01_collect_data", "02_clean_standardize"}
-NETWORK_GUARD = ("from unittest.mock import patch\n"
-                 "network_guard = patch('requests.sessions.Session.request', "
-                 "side_effect=AssertionError('This check must stay offline'))\n"
-                 "network_guard.start()")
+NETWORK_GUARD = (
+    "from unittest.mock import patch\n"
+    "network_guard = patch('requests.sessions.Session.request', "
+    "side_effect=AssertionError('This check must stay offline'))\n"
+    "network_guard.start()"
+)
 
 
 class CurrentInterpreterSpec(KernelSpecManager):
@@ -34,8 +49,11 @@ class CurrentInterpreterSpec(KernelSpecManager):
 
     def get_kernel_spec(self, kernel_name):
         if kernel_name == "financial-assistant-check":
-            return KernelSpec(argv=[sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
-                              display_name="Financial Assistant (current interpreter)", language="python")
+            return KernelSpec(
+                argv=[sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
+                display_name="Financial Assistant (current interpreter)",
+                language="python",
+            )
         return super().get_kernel_spec(kernel_name)
 
 
@@ -57,9 +75,14 @@ def run(root: Path, stem: str, destination: Path) -> float:
     prepare(stem, notebook)
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="kernel-", dir=destination) as runtime:
-        manager = KernelManager(kernel_name="financial-assistant-check", kernel_spec_manager=CurrentInterpreterSpec(),
-                                connection_file=str(Path(runtime) / "connection.json"))
-        client = NotebookClient(notebook, km=manager, timeout=900, resources={"metadata": {"path": str(source.parent)}})
+        manager = KernelManager(
+            kernel_name="financial-assistant-check",
+            kernel_spec_manager=CurrentInterpreterSpec(),
+            connection_file=str(Path(runtime) / "connection.json"),
+        )
+        client = NotebookClient(
+            notebook, km=manager, timeout=900, resources={"metadata": {"path": str(source.parent)}}
+        )
         try:
             client.execute()
         finally:
