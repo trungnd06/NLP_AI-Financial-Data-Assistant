@@ -21,8 +21,8 @@ enough risk windows and otherwise backs off to its ICB level-1 sector, then to t
 
 from dataclasses import dataclass, field
 import itertools
-import warnings
 import math
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -134,13 +134,16 @@ class PatternBlock:
             return cache[key]
         if self.itemset:
             p = self.params
-            fn = lambda seq: itemset_candidates(
-                seq,
-                p.get("min_length", 2),
-                p.get("max_length", 3),
-                p.get("max_gap", 1),
-                p.get("max_element_size", 2),
-            )
+
+            def fn(seq):
+                return itemset_candidates(
+                    seq,
+                    p.get("min_length", 2),
+                    p.get("max_length", 3),
+                    p.get("max_gap", 1),
+                    p.get("max_element_size", 2),
+                )
+
             stats = pattern_table(
                 seqs,
                 tickers,

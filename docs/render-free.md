@@ -9,7 +9,7 @@ Tài liệu: [Render Free](https://render.com/docs/free), [FastAPI](https://rend
 Mở terminal PowerShell tại repo đang dùng:
 
 ```powershell
-cd D:\DHCN\HK5\NLP\AI_Financial_Data_Assistant
+cd D:\DHCN\HK5\NLP\NLP_AI-Financial-Data-Assistant
 conda activate data_processing
 python scripts/render_data.py pack
 ```
@@ -37,15 +37,15 @@ git push origin main
 `data/` vẫn không được commit lên Git. ZIP sẽ được tải riêng khi Render build.
 Với repo public, file trên Releases cũng công khai: hãy xem `render-runtime.files.txt` và chỉ upload khi bạn đồng ý chia sẻ các bảng đã xử lý đó.
 
-1. Mở repo [2627_NLP_AI-Financial-Data-Assistant](https://github.com/trungnd06/2627_NLP_AI-Financial-Data-Assistant).
+1. Mở repo [NLP_AI-Financial-Data-Assistant](https://github.com/trungnd06/NLP_AI-Financial-Data-Assistant).
 2. Vào **Releases → Draft a new release**.
-3. Tạo tag `web-data-v1`, đặt tên `Web data v1`.
+3. Tạo tag `web-data-v3`, đặt tên `Web data v3`.
 4. Kéo **chỉ file `dist/render-runtime.zip`** vào vùng upload asset; đừng upload `.env`.
 5. Nhấn **Publish release**.
 6. Copy link của asset ZIP. Với tag trên, link là:
 
 ```text
-https://github.com/trungnd06/2627_NLP_AI-Financial-Data-Assistant/releases/download/web-data-v1/render-runtime.zip
+https://github.com/trungnd06/NLP_AI-Financial-Data-Assistant/releases/download/web-data-v3/render-runtime.zip
 ```
 
 Mở thử link trong cửa sổ ẩn danh: phải tải được ZIP, không phải trang HTML/đăng nhập.
@@ -123,7 +123,7 @@ Tôi đã kiểm tra gói dữ liệu ở môi trường local; chưa xác nhậ
 ## 6. Cập nhật về sau và xử lý lỗi
 
 - **Chỉ sửa code:** commit/push `main`; Render có thể tự deploy khi bật Auto-Deploy.
-- **Đổi dữ liệu:** chạy lại `pack`, tạo release mới `web-data-v2`, cập nhật cả URL và SHA-256 trên Render rồi **rebuild and deploy**. Không dùng checksum cũ cho ZIP mới.
+- **Đổi dữ liệu:** chạy lại `pack`, tạo release mới `web-data-v4`, cập nhật cả URL và SHA-256 trên Render rồi **rebuild and deploy**. Không dùng checksum cũ cho ZIP mới.
 - **HTTP 404 khi build:** sai URL/tag/asset, release còn nháp hoặc repo cần đăng nhập.
 - **Checksum mismatch:** ZIP và SHA-256 không cùng bản.
 - **Thiếu `analytics.parquet`:** xem log restore và kiểm tra Build Command có chạy `render_data.py restore` không.

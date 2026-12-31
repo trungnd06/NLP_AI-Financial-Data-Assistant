@@ -1,10 +1,10 @@
 """Export the reviewed company candidate manifest; no network or training."""
 
 import argparse
-import csv
-import json
 from collections import Counter
+import csv
 from datetime import date
+import json
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -26,7 +26,7 @@ def main():
     sources = manifest["sources"]
     if len(rows) != 100 or len({row["ticker"] for row in rows}) != 100:
         raise ValueError("Expected exactly 100 distinct company tickers.")
-    if set(row["primary_evidence"] for row in rows) - set(manifest["evidence_types"]):
+    if {row["primary_evidence"] for row in rows} - set(manifest["evidence_types"]):
         raise ValueError("Unknown evidence type.")
     for row in rows:
         date.fromisoformat(row["document_date"])

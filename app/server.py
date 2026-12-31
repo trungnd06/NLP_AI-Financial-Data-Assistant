@@ -20,21 +20,21 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from fastapi import FastAPI, HTTPException, Query  # noqa: E402
-from fastapi.responses import FileResponse, JSONResponse, Response  # noqa: E402
-from fastapi.staticfiles import StaticFiles  # noqa: E402
-from pydantic import BaseModel, Field  # noqa: E402
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
-from financial_assistant.assistant.service import FinancialAssistant  # noqa: E402
 from financial_assistant.assistant.conversation import (
     ConversationalAssistant,
-    ConversationStore,
     ConversationCapacityError,
-)  # noqa: E402
-from financial_assistant.execution.runner import encode_value  # noqa: E402
-from financial_assistant.mining.encode import token_meaning  # noqa: E402
-from financial_assistant.nlp.generator import METHODS  # noqa: E402
-from financial_assistant.nlp.terms import METRICS  # noqa: E402
+    ConversationStore,
+)
+from financial_assistant.assistant.service import FinancialAssistant
+from financial_assistant.execution.runner import encode_value
+from financial_assistant.mining.encode import token_meaning
+from financial_assistant.nlp.generator import METHODS
+from financial_assistant.nlp.terms import METRICS
 
 CONFIG_PATH = Path(os.environ.get("FA_APP_CONFIG", ROOT / "configs" / "app.yaml"))
 STATIC = Path(__file__).resolve().parent / "static"
@@ -429,7 +429,10 @@ def patterns(mode: str = "industry"):
         legend_tokens.append("x" * width)
     else:
         legend_tokens = ["000", "001", "010", "011", "100", "101", "110", "111"]
-    view = lambda items: [a._pattern_view(x, bits) for x in items]
+
+    def view(items):
+        return [a._pattern_view(x, bits) for x in items]
+
     per_industry = {
         k: {**v, "emerging": view(v["emerging"])} for k, v in data["per_industry"].items()
     }

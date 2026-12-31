@@ -4,8 +4,8 @@ from dataclasses import asdict
 from types import SimpleNamespace
 
 import pytest
-
 from test_conversation import LocalAssistant, turn
+
 from financial_assistant.assistant.conversation import ConversationalAssistant
 from financial_assistant.nlp.result_context import capture_result, resolve_reference
 

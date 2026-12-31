@@ -74,9 +74,9 @@ def plot(rows, version, output):
     import matplotlib
 
     matplotlib.use("Agg")
+    from matplotlib import font_manager
     import matplotlib.pyplot as plt
     import numpy as np
-    from matplotlib import font_manager
 
     font = Path("C:/Windows/Fonts/arial.ttf")
     if font.is_file():
@@ -197,7 +197,10 @@ def main():
             if r["gemini_source"] == "local_checkpoint"
             else "Người dùng cung cấp từ máy khác"
         )
-        percent = lambda value: f"{value:.1f}%".replace(".", ",")
+
+        def percent(value):
+            return f"{value:.1f}%".replace(".", ",")
+
         lines.append(
             f"| {r['label']} | {percent(r['rule_accuracy_percent'])} ({r['rule_correct']}/120) | {percent(r['gemini_accuracy_percent'])} | {source} |"
         )

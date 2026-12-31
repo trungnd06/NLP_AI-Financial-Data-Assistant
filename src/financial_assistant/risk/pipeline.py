@@ -242,7 +242,7 @@ def _run_mining_itemset(root, config, display_params=None) -> dict:
             .rename_axis("token")
             .reset_index(name="count")
         )
-        token_dist["meaning"] = token_dist.token.map(lambda t: token_meaning(t, bits))
+        token_dist["meaning"] = [token_meaning(t, bits) for t in token_dist.token]
         rows = [x.to_dict() for x in stats.values() if x.count >= p["min_windows"]]
         out = d["patterns"] / mode
         _write_json(out / "encoder.json", encoder.to_dict())

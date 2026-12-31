@@ -5,15 +5,15 @@ import re
 
 from .exclusions import extract_exclusions
 from .frame import Period
-from .semantic_parser import extract_metrics, extract_periods, extract_tickers, extract_k, parse
+from .semantic_parser import extract_k, extract_metrics, extract_periods, extract_tickers, parse
 from .terms import (
     ASC_WORDS,
-    DESC_WORDS,
     AVG_WORDS,
-    MEDIAN_WORDS,
-    SUM_WORDS,
     COUNT_WORDS,
+    DESC_WORDS,
+    MEDIAN_WORDS,
     METRICS,
+    SUM_WORDS,
     fold,
     has_any,
 )

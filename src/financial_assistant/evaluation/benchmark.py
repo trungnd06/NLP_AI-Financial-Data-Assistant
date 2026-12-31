@@ -4,8 +4,8 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from .benchmark_scoring import read_jsonl, normalize_period
-from .challenge import dumps, digest
+from .benchmark_scoring import normalize_period, read_jsonl
+from .challenge import digest, dumps
 
 VERSION = "benchmark"
 LEVELS = {

@@ -767,7 +767,10 @@ def main():
         truths[qid] = truth
     qdir = project_path(root, f"evaluation/questions/{VERSION}")
     qdir.mkdir(parents=True, exist_ok=True)
-    plain = lambda o: o.item() if hasattr(o, "item") else str(o)
+
+    def plain(o):
+        return o.item() if hasattr(o, "item") else str(o)
+
     (qdir / "stress.jsonl").write_text(
         "".join(json.dumps(q, ensure_ascii=False) + "\n" for q in questions), encoding="utf-8"
     )

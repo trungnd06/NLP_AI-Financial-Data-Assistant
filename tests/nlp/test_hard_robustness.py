@@ -6,13 +6,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from financial_assistant.evaluation.challenge import digest
 from financial_assistant.evaluation.hard_robustness import (
     STYLES,
     build_variants,
     freeze_variants,
     verify_surface,
 )
-from financial_assistant.evaluation.challenge import digest
 
 ROOT = Path(__file__).resolve().parents[2]
 QDIR = ROOT / "evaluation/questions/nlp_hard_v1"
@@ -97,6 +97,7 @@ def test_report_matches_row_level_results_and_original_benchmark():
 def test_evaluation_api_serves_noise_report(monkeypatch):
     import importlib.util
     from types import SimpleNamespace
+
     from fastapi.testclient import TestClient
 
     spec = importlib.util.spec_from_file_location("hard_noise_api_test", ROOT / "app/server.py")

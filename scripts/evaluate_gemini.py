@@ -17,15 +17,15 @@ import pandas as pd
 import yaml
 
 from financial_assistant.data.features import load_analytics
-from financial_assistant.evaluation.benchmark_scoring import score, read_jsonl
 from financial_assistant.evaluation.benchmark import VERSION, freeze
+from financial_assistant.evaluation.benchmark_scoring import read_jsonl, score
 from financial_assistant.evaluation.challenge import digest
 from financial_assistant.evaluation.hard_robustness import STYLES, build_variants
 from financial_assistant.evaluation.llm_progress import (
     Ledger,
     MeasuredClient,
-    ProviderUnavailable,
     ModelOutputError,
+    ProviderUnavailable,
     atomic_json,
     summarize_progress,
 )
@@ -58,9 +58,9 @@ def plot_compare(output, rule, llm):
     import matplotlib
 
     matplotlib.use("Agg")
+    from matplotlib import font_manager
     import matplotlib.pyplot as plt
     import numpy as np
-    from matplotlib import font_manager
 
     font = Path("C:/Windows/Fonts/arial.ttf")
     if font.is_file():

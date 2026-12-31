@@ -12,10 +12,10 @@ import sys
 import tempfile
 import time
 
-import nbformat
 from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpec, KernelSpecManager
 from nbclient import NotebookClient
+import nbformat
 
 from financial_assistant.utils.paths import get_project_root
 

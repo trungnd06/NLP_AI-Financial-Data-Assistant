@@ -8,10 +8,10 @@ no_data / out_of_scope) following the benchmark contract in ``configs/evaluation
 
 import re
 
-from .frame import Period, QueryFrame, condition_leaves
 from .conditions import extract_conditions, normalize_comparison_operators
 from .exclusions import extract_exclusions
-from .knowledge import explanation_request, explain
+from .frame import Period, QueryFrame, condition_leaves
+from .knowledge import explain, explanation_request
 from .messages import UNAVAILABLE_METRICS, industry_rank_assumption, unavailable_metric_message
 from .schema_linking.catalog import ACRONYMS, COMMON_SYLLABLES, Catalog
 from .spelling import (
@@ -21,6 +21,7 @@ from .spelling import (
     expand_abbreviations,
 )
 from .terms import (
+    ANNUAL_ONLY,
     ASC_WORDS,
     AVG_WORDS,
     BEST_PERIOD_WORDS,
@@ -41,11 +42,10 @@ from .terms import (
     TREND_WORDS,
     WHY_WORDS,
     YEARLY_WORDS,
-    ANNUAL_ONLY,
     fold,
     has_any,
-    metric_kind,
     mask_trend_cues,
+    metric_kind,
     metric_lexicon,
 )
 
@@ -154,9 +154,10 @@ def extract_tickers(original: str, f: str, catalog: Catalog):
 def extract_industry(f: str, catalog: Catalog):
     best = None
     for alias, target in catalog.industries.items():
-        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", f):
-            if best is None or len(alias) > len(best[0]):
-                best = (alias, target)
+        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", f) and (
+            best is None or len(alias) > len(best[0])
+        ):
+            best = (alias, target)
     if best is None:
         return None
     # A bare industry word (e.g. "dien") must be introduced by "nganh"/"linh vuc" to count.
@@ -315,14 +316,17 @@ def parse(question: str, catalog: Catalog) -> QueryFrame:
                     metrics.append(metric)
     frame.metrics = metrics
     # Intent selection --------------------------------------------------------------------
-    if wants_count and not metrics and frame.condition is None and frame.industry is not None:
-        frame.intent = "company_count"
-    elif (
+    if (
         wants_count
         and not metrics
         and frame.condition is None
-        and not tickers
-        and (frame.excluded_tickers or re.search(r"(bo du lieu|du lieu|tong cong)", f))
+        and (
+            frame.industry is not None
+            or (
+                not tickers
+                and (frame.excluded_tickers or re.search(r"(bo du lieu|du lieu|tong cong)", f))
+            )
+        )
     ):
         frame.intent = "company_count"
     elif frame.condition is not None and frame.n_consecutive:

@@ -101,9 +101,12 @@ def build_benchmark(root, app_config: dict, eval_config: dict) -> dict:
 def load_benchmark(root, version: str):
     qdir = project_path(root, f"evaluation/questions/{version}")
     gdir = project_path(root, f"evaluation/ground_truth/{version}")
-    read = lambda p: [
-        json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()
-    ]
+
+    def read(p):
+        return [
+            json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()
+        ]
+
     questions = {s: read(qdir / f"{s}.jsonl") for s in ("examples", "dev", "test")}
     truths = {t["question_id"]: t for t in read(gdir / "ground_truth.jsonl")}
     return questions, truths

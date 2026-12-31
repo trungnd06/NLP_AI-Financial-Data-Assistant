@@ -95,9 +95,9 @@ class Ledger:
             for i, line in enumerate(chunks):
                 try:
                     r = json.loads(line)
-                except (ValueError, UnicodeDecodeError):
+                except (ValueError, UnicodeDecodeError) as error:
                     if i != len(chunks) - 1:
-                        raise ValueError("Invalid checkpoint row before last line")
+                        raise ValueError("Invalid checkpoint row before last line") from error
                     self.path.write_bytes(b"".join(valid))
                     break
                 key = (r["question_id"], r["perturbation"])

@@ -21,6 +21,5 @@ def test_variants_change_and_restore_lexicon(synthetic):
 
 
 def test_unknown_variant_rejected():
-    with pytest.raises(ValueError):
-        with lexicon_variant("nope"):
-            pass
+    with pytest.raises(ValueError), lexicon_variant("nope"):
+        pass

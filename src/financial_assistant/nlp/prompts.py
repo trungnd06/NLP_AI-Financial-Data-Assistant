@@ -160,6 +160,7 @@ class ExampleRetriever:
 
     def __init__(self, examples: list[dict]):
         from sklearn.feature_extraction.text import TfidfVectorizer
+
         from .terms import fold
 
         self.examples = examples

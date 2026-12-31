@@ -8,7 +8,8 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 import re
 
-from .frame import Period, QueryFrame, Condition, ConditionGroup, condition_leaves
+from .frame import Condition, ConditionGroup, Period, QueryFrame, condition_leaves
+from .result_context import ResultContext, capture_result, resolve_reference
 from .semantic_parser import (
     extract_industry,
     extract_metrics,
@@ -16,7 +17,6 @@ from .semantic_parser import (
     extract_tickers,
     parse,
 )
-from .result_context import ResultContext, capture_result, resolve_reference
 from .spelling import expand_abbreviations
 from .terms import METRICS, fold
 

@@ -281,8 +281,7 @@ def export_report(root, app_config_path="configs/app.yaml") -> dict:
     ]
     for r in data_tab.itertuples():
         lines.append(
-            f"{r.Group} & {r.Companies} & {getattr(r, '_3'):,} & {getattr(r, '_4'):.1f} & "
-            f"{getattr(r, '_5'):.1f} & {getattr(r, '_6'):.1f} \\\\"
+            f"{r.Group} & {r.Companies} & {r._3:,} & {r._4:.1f} & {r._5:.1f} & {r._6:.1f} \\\\"
         )
     lines += [
         r"\midrule",
@@ -633,7 +632,7 @@ def export_report(root, app_config_path="configs/app.yaml") -> dict:
         lines += [r"\bottomrule", r"\end{tabular}"]
         (tabs / "patterns.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if itemset:
-        _export_risk_versions(root, rv, tabs, summary)
+        _export_risk_versions(root, tabs, summary)
     out = project_path(root, "reports/paper/results_summary.json")
     out.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8"
@@ -686,7 +685,7 @@ def _risk_version_row(root, config_path) -> dict | None:
     }
 
 
-def _export_risk_versions(root, rv, tabs, summary):
+def _export_risk_versions(root, tabs, summary):
     """Table comparing the earlier protocol (v2) with the served one (v3): coverage, label, redundancy."""
     rows = [
         r
@@ -699,8 +698,13 @@ def _export_risk_versions(root, rv, tabs, summary):
     if len(rows) < 2:
         return
     v2, v3 = rows
-    f = lambda v, d=3: "--" if v is None else f"{v:.{d}f}"
-    n = lambda v: "--" if v is None else f"{v:,}"
+
+    def f(v, d=3):
+        return "--" if v is None else f"{v:.{d}f}"
+
+    def n(v):
+        return "--" if v is None else f"{v:,}"
+
     lines = [
         r"\begin{tabular}{lrr}",
         r"\toprule",

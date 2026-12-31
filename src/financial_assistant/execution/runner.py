@@ -14,14 +14,14 @@ Isolation layers (Docker is optional and not assumed on student machines):
 5. One lock serializes request/reply exchanges and start/close/recovery for shared callers.
 """
 
-from dataclasses import dataclass, field
 import builtins as _builtins
+from dataclasses import dataclass, field
 import json
 import math
 import multiprocessing as mp
 import os
-import time
 import threading
+import time
 
 import numpy as np
 import pandas as pd
@@ -298,7 +298,7 @@ class SandboxRunner:
     """
 
     def __init__(self, frames: dict, timeout: float = 10.0):
-        self.frames = {name: frame for name, frame in frames.items()}
+        self.frames = dict(frames)
         self.timeout = timeout
         self._context = mp.get_context("spawn")
         self._process = None

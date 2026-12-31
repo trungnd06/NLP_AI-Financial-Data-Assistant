@@ -5,7 +5,7 @@ import time
 
 from ..nlp.frame import QueryFrame
 from ..nlp.generator import Answer
-from ..nlp.prompts import RULES, schema_text, dictionary_text
+from ..nlp.prompts import RULES, dictionary_text, schema_text
 
 
 def system_prompt(engine):

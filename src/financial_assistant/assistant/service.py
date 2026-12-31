@@ -24,12 +24,11 @@ from ..explanation.formatter import (
 )
 from ..mining.encode import LEGACY_BITS, element_text, token_meaning
 from ..nlp.generator import METHODS, TextToPandas
-from ..risk.models import METHOD_SPECS
 from ..nlp.llm import llm_settings, load_local_env, make_llm
 from ..nlp.schema_linking.catalog import Catalog
 from ..nlp.semantic_parser import parse
+from ..risk.models import METHOD_SPECS
 from ..utils.paths import project_path
-
 
 ANNUAL_CARD_COLUMNS = [
     "year",
@@ -83,9 +82,9 @@ class FinancialAssistant:
         )
         examples = (
             [
-                json.loads(l)
-                for l in examples_path.read_text(encoding="utf-8").splitlines()
-                if l.strip()
+                json.loads(line)
+                for line in examples_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
             ]
             if examples_path.is_file()
             else []

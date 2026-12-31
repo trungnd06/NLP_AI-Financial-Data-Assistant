@@ -7,7 +7,7 @@ from secrets import token_urlsafe
 import threading
 import time
 
-from ..nlp.conversation import Memory, resolve, remember
+from ..nlp.conversation import Memory, remember, resolve
 from ..nlp.frame import QueryFrame
 
 

@@ -1,8 +1,8 @@
 """Deterministic seven-condition robustness inputs for the frozen hard benchmark."""
 
 import json
-import re
 from pathlib import Path
+import re
 
 from .challenge import digest
 from .perturb import perturb

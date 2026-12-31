@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import yaml
-from financial_assistant.evaluation.benchmark import freeze, VERSION
+
+from financial_assistant.evaluation.benchmark import VERSION, freeze
 from financial_assistant.evaluation.benchmark_scoring import read_jsonl, score
 from financial_assistant.evaluation.challenge import digest
 from financial_assistant.evaluation.hard_robustness import build_variants

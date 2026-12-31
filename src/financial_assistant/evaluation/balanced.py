@@ -7,8 +7,9 @@ import re
 
 import pandas as pd
 
-from .challenge import digest, score as strict_score, dumps
 from ..execution.runner import decode_value
+from .challenge import digest, dumps
+from .challenge import score as strict_score
 from .nlp import close
 
 VERSION = "nlp_balanced_v1"

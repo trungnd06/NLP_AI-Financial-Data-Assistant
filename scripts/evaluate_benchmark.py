@@ -1,6 +1,6 @@
 """Evaluate the moderate-difficulty calibration suite with rules only (no API).
 
-python scripts/evaluate_benchmark.py --data-root "D:/DHCN/HK5/NLP/AI_Financial_Data_Assistant" --robustness
+python scripts/evaluate_benchmark.py --robustness
 """
 
 import argparse
@@ -17,7 +17,7 @@ import pandas as pd
 import yaml
 
 from financial_assistant.data.features import load_analytics
-from financial_assistant.evaluation.benchmark import VERSION, LEVELS, freeze
+from financial_assistant.evaluation.benchmark import LEVELS, VERSION, freeze
 from financial_assistant.evaluation.benchmark_scoring import score
 from financial_assistant.evaluation.challenge import digest
 from financial_assistant.evaluation.hard_robustness import STYLES, build_variants
@@ -30,8 +30,8 @@ def plot(rows, output, caption=None):
     import matplotlib
 
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     from matplotlib import font_manager
+    import matplotlib.pyplot as plt
 
     font = Path("C:/Windows/Fonts/arial.ttf")
     if font.is_file():
@@ -155,13 +155,13 @@ def main():
                 "correct": sum(r["correct"] for r in block),
                 "accuracy": sum(r["correct"] for r in block) / len(block),
                 "by_level": {
-                    l: {
-                        "questions": len([r for r in block if r["level"] == l]),
-                        "correct": sum(r["correct"] for r in block if r["level"] == l),
-                        "accuracy": sum(r["correct"] for r in block if r["level"] == l)
-                        / level_counts[l],
+                    level: {
+                        "questions": len([r for r in block if r["level"] == level]),
+                        "correct": sum(r["correct"] for r in block if r["level"] == level),
+                        "accuracy": sum(r["correct"] for r in block if r["level"] == level)
+                        / level_counts[level],
                     }
-                    for l in LEVELS
+                    for level in LEVELS
                 },
             }
         )

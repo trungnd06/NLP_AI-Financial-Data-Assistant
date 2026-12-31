@@ -11,8 +11,8 @@ import pytest
 from financial_assistant.evaluation.balanced import (
     VERSION,
     freeze,
-    read_jsonl,
     normalize_period,
+    read_jsonl,
     score,
 )
 from financial_assistant.evaluation.challenge import digest

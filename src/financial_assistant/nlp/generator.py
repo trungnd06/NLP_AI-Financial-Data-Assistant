@@ -19,8 +19,9 @@ import pandas as pd
 
 from ..execution.runner import ExecutionResult
 from .codegen import generate
-from .knowledge import explain, explanation_prompt, label as knowledge_label
 from .frame import QueryFrame, condition_text
+from .knowledge import explain, explanation_prompt
+from .knowledge import label as knowledge_label
 from .llm import LLMClient, LLMReply
 from .prompts import ExampleRetriever, build_system_prompt, format_example
 from .schema_linking.catalog import Catalog

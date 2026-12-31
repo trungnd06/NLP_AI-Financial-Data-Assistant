@@ -3,9 +3,10 @@
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
+
+from fastapi.testclient import TestClient
 import numpy as np
 import pandas as pd
-from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("radar_api_test", ROOT / "app/server.py")
@@ -42,7 +43,7 @@ def fixture():
     return SimpleNamespace(
         companies=companies,
         risk_ranking=ranking,
-        risk_presentation=lambda: {},
+        risk_presentation=dict,
         risk=SimpleNamespace(
             ready=True,
             scores=pd.concat([rank, distressed], ignore_index=True),

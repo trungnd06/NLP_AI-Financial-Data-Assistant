@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd
+
 from financial_assistant.evaluation.benchmark_scoring import read_jsonl, score
 from financial_assistant.execution.runner import decode_value
 
@@ -84,7 +85,7 @@ def main():
         "Chạy lại cùng lệnh bên dưới; checkpoint bỏ qua các lượt đã hoàn thành, không chạy lại từ đầu:",
         "",
         "```powershell",
-        'python scripts/evaluate_gemini.py --robustness --allow-network --data-root "D:\\DHCN\\HK5\\NLP\\AI_Financial_Data_Assistant" --env-root "D:\\DHCN\\HK5\\NLP\\AI_Financial_Data_Assistant"',
+        "python scripts/evaluate_gemini.py --robustness --allow-network",
         "```",
         "",
         "Cache-only không gọi mạng: thay `--allow-network` bằng `--cache-only`. Tất cả đầu vào chưa có phản hồi cache vẫn để pending.",

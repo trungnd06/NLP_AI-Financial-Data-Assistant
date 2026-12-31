@@ -65,7 +65,10 @@ def test_smoothed_growth_rate_fisher_screen_and_pruning():
     seqs = [["100", "100"]] * 6 + [["000", "100"]] * 2 + [["000", "000"]] * 12 + [["100", "100"]]
     labels = [1] * 6 + [1] * 2 + [0] * 12 + [0]
     tickers = [f"T{i}" for i in range(len(seqs))]
-    fn = lambda s: itemset_candidates(s, 2, 2, 1, 1)
+
+    def fn(s):
+        return itemset_candidates(s, 2, 2, 1, 1)
+
     stats = pattern_table(seqs, tickers, labels, candidate_fn=fn, smoothing_alpha=1.0)
     s = stats[("1..", "1..")]
     assert s.count_risk == 6 and s.count_normal == 1

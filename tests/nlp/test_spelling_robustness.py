@@ -5,9 +5,9 @@ import pytest
 from financial_assistant.evaluation.perturb import (
     PERTURBATIONS,
     perturb,
+    rng_for,
     strip_diacritics,
     typo,
-    rng_for,
 )
 from financial_assistant.nlp.schema_linking.catalog import Catalog
 from financial_assistant.nlp.semantic_parser import parse

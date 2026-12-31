@@ -30,7 +30,6 @@ from financial_assistant.utils.reproducibility import (
     write_environment_manifest,
 )
 
-
 ROOT = get_project_root(Path(__file__))
 
 
@@ -49,9 +48,8 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(get_project_root(notebook), base.resolve())
 
     def test_unknown_project_is_not_guessed(self):
-        with tempfile.TemporaryDirectory() as temp:
-            with self.assertRaises(FileNotFoundError):
-                get_project_root(temp)
+        with tempfile.TemporaryDirectory() as temp, self.assertRaises(FileNotFoundError):
+            get_project_root(temp)
 
     def test_path_traversal_and_absolute_paths_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

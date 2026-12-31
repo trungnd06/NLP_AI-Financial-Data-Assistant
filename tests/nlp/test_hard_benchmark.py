@@ -9,11 +9,11 @@ import pytest
 
 from financial_assistant.evaluation.challenge import (
     VERSION,
+    digest,
+    freeze,
     questions,
     reference,
     score,
-    freeze,
-    digest,
 )
 from financial_assistant.execution.runner import encode_value
 
@@ -113,11 +113,8 @@ def test_reference_period_join_and_rank(synthetic):
     result = reference(q, synthetic)
     for r in result.itertuples():
         assert r.cfo < 0 and r.prior_net_income > 0
-        previous = (
-            synthetic["dfy"]
-            .loc[lambda d: d.ticker.eq(r.ticker) & d.year.eq(2023), "net_income"]
-            .iloc[0]
-        )
+        dfy = synthetic["dfy"]
+        previous = dfy.loc[dfy.ticker.eq(r.ticker) & dfy.year.eq(2023), "net_income"].iloc[0]
         assert r.prior_net_income == previous
     q = item("growth_ranking")
     result = reference(q, synthetic)
@@ -198,6 +195,7 @@ def test_tracked_suite_and_gold_match_frozen_hashes():
 def test_http_evaluation_serves_tracked_hard_summary(monkeypatch):
     import importlib.util
     from types import SimpleNamespace
+
     from fastapi.testclient import TestClient
 
     root = Path(__file__).resolve().parents[2]
@@ -221,6 +219,7 @@ def test_http_evaluation_serves_tracked_hard_summary(monkeypatch):
 def test_llm_provider_unavailability_is_not_scored_as_model_accuracy():
     import importlib.util
     from types import SimpleNamespace
+
     from financial_assistant.nlp.llm import LLMReply
 
     root = Path(__file__).resolve().parents[2]

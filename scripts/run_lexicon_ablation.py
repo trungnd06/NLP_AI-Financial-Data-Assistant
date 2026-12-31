@@ -27,7 +27,11 @@ from financial_assistant.utils.paths import get_project_root, project_path
 
 
 def read_jsonl(path):
-    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [
+        json.loads(line)
+        for line in Path(path).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
 
 def mcnemar(base: pd.Series, other: pd.Series) -> dict:

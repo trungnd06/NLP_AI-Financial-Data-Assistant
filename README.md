@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://ai-financial-assistant-us.onrender.com/">🌐 Mở ứng dụng</a> ·
-  <a href="https://drive.google.com/file/d/1IrTC2tkwf0Ef6sT7uLxHj-z2NYkVHut_/view?usp=drive_link">▶ Video demo</a> ·
+  <a href="https://drive.google.com/file/d/1Eg2rttxG-O17mAnYbfw5IkEZenZ0jJ4V/view?usp=drive_link">▶ Video demo</a> ·
   <a href="report+slide/report.pdf">📄 Báo cáo ACL</a> ·
   <a href="report+slide/AI_Financial_Assistant_LaTeX_INTER_v3_with_experiments.pdf">📽 Slide</a>
 </p>

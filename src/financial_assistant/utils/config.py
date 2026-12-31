@@ -3,8 +3,8 @@
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-import yaml
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
+import yaml
 
 SUPPORTED_PYTHON = ("3.10", "3.11", "3.12", "3.13")
 

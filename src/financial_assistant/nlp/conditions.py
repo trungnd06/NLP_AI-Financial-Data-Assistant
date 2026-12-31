@@ -7,7 +7,7 @@ clauses fail closed: the caller asks for clarification instead of running a subs
 import re
 
 from .frame import Condition, ConditionGroup
-from .terms import CHANGE_METRICS, metric_lexicon, mask_trend_cues
+from .terms import CHANGE_METRICS, mask_trend_cues, metric_lexicon
 
 METRIC = r"@(?P<metric>[a-z_]+)@"
 OPS = {
@@ -201,14 +201,14 @@ def extract_conditions(text: str, lexicon=None):
             None,
             "Có điều kiện chưa xác định được. Hãy nêu rõ chỉ tiêu và ngưỡng cho từng điều kiện.",
         )
-    tokens.extend("(" for _ in re.search(r"[\s(]*$", prefix)[0] if _ == "(")
-    for index, (start, end, condition) in enumerate(spans):
+    tokens.extend(char for char in re.search(r"[\s(]*$", prefix)[0] if char == "(")
+    for index, (start, _, condition) in enumerate(spans):
         if index:
             gap = tagged[spans[index - 1][1] : start]
             # Only Boolean connectors and harmless grammatical fillers may separate predicates.
             residue = CONNECTOR.sub("", gap)
             residue = re.sub(r"\b(co|la|phai|vua|nhung|dong thoi)\b", "", residue)
-            if residue.strip(" () ,"):
+            if residue.strip(" (),"):
                 return (
                     None,
                     "Chưa hiểu đầy đủ các điều kiện kết hợp. Hãy viết mỗi điều kiện với chỉ tiêu và ngưỡng rõ ràng.",

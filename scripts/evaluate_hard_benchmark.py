@@ -7,8 +7,8 @@ Use --data-root to read an existing local feature snapshot without copying raw d
 import argparse
 from datetime import datetime, timezone
 import json
-import re
 from pathlib import Path
+import re
 import subprocess
 import sys
 from types import SimpleNamespace
@@ -19,15 +19,15 @@ sys.path.insert(0, str(ROOT / "src"))
 import pandas as pd
 import yaml
 
+from financial_assistant.assistant.service import FinancialAssistant
 from financial_assistant.data.features import load_analytics
-from financial_assistant.evaluation.challenge import VERSION, TRACKS, freeze, score, digest
+from financial_assistant.evaluation.challenge import TRACKS, VERSION, digest, freeze, score
 from financial_assistant.evaluation.nlp import score_answer, summarize
 from financial_assistant.execution.runner import SandboxRunner, decode_value
 from financial_assistant.nlp.experiment import load_benchmark
 from financial_assistant.nlp.generator import METHODS, TextToPandas
 from financial_assistant.nlp.llm import load_local_env, make_llm
 from financial_assistant.nlp.schema_linking.catalog import Catalog
-from financial_assistant.assistant.service import FinancialAssistant
 
 
 class AvailableModel:

@@ -235,6 +235,7 @@ def test_missing_financial_metric_cannot_be_replaced_with_model_claim(service):
 def test_web_default_routes_all_turns_and_advertises_gemini(service, monkeypatch):
     import importlib.util
     from pathlib import Path
+
     from fastapi.testclient import TestClient
 
     spec = importlib.util.spec_from_file_location(

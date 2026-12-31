@@ -26,7 +26,7 @@
       let detail = res.statusText;
       try {
         detail = (await res.json()).detail || detail;
-      } catch (_) {
+      } catch {
         /* ignore */
       }
       throw new Error(detail);
@@ -40,13 +40,6 @@
         throw e;
       });
     return state.cache[key];
-  }
-  function toast(text) {
-    const t = document.createElement("div");
-    t.className = "toast";
-    t.textContent = text;
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3200);
   }
 
   // ------------------------------------------------------------------ formatting
@@ -228,7 +221,7 @@
         )
         .join("");
     const body = rows
-      .map((r, ri) => {
+      .map((r) => {
         const tk = cols.indexOf("ticker");
         const attrs = opts.link && tk >= 0 ? ` class="clickable" data-ticker="${esc(r[tk])}"` : "";
         return `<tr${attrs}>${opts.companyOrder ? `<td>${esc(opts.companyOrder.get(r[tk]) ?? "–")}</td>` : ""}${r.map((v, i) => `<td class="${numeric[i] ? "num" : ""} ${cols[i] === "ticker" ? "tk" : ""}">${opts.cell ? (opts.cell(cols[i], v, r, cols) ?? fmtCell(cols[i], v)) : fmtCell(cols[i], v)}</td>`).join("")}</tr>`;
@@ -286,8 +279,8 @@
       .split("\n")
       .map((line) => {
         const hash = line.indexOf("#");
-        let body = hash >= 0 ? line.slice(0, hash) : line,
-          comment = hash >= 0 ? line.slice(hash) : "";
+        const comment = hash >= 0 ? line.slice(hash) : "";
+        let body = hash >= 0 ? line.slice(0, hash) : line;
         body = body
           .replace(/(&#39;[^&]*?&#39;|&quot;.*?&quot;)/g, '<span class="st">$1</span>')
           .replace(kw, '<span class="kw">$1</span>')
@@ -848,7 +841,7 @@
           `${d.total} doanh nghiệp · chỉ tiêu kỳ ${d.period} · điểm rủi ro cho quý tới`;
         wireTable($("#co-table"), d.table, {
           link: true,
-          cell: (col, v, row, cols) => {
+          cell: (col, v) => {
             if (col === "score") {
               if (v === null) return `<span class="subtle">–</span>`;
               const [lv, tone] = riskLevel(v, state.threshold || 0.2);
@@ -1096,7 +1089,7 @@
   }
   function patternPill(pattern, words) {
     const itemset = pattern.some((t) => t.includes("."));
-    const show = (t, i) => (itemset ? tokenCompact(t.replace(/\./g, "0")) : t);
+    const show = (t) => (itemset ? tokenCompact(t.replace(/\./g, "0")) : t);
     const title = words ? ` title="${esc(words.join(" → "))}"` : "";
     return `<span class="pattern-pill"${title}>${pattern.map((t, i) => `${i ? "→" : ""}<span class="${t.includes("1") ? "hot" : ""}">${esc(show(t, i))}</span>`).join("")}</span>${itemset && words ? ` <span class="small muted">${esc(words.join(" → "))}</span>` : ""}`;
   }
@@ -1167,7 +1160,7 @@
               try {
                 const ts = JSON.parse(v).slice(-4);
                 return `<span class="pattern-pill">${ts.map((t, i) => `${i ? "→" : ""}<span class="${t.includes("1") ? "hot" : ""}">${esc(pres.kind === "itemset" ? tokenCompact(t) : t)}</span>`).join("")}</span>`;
-              } catch (_) {
+              } catch {
                 return v;
               }
             }
@@ -1309,7 +1302,7 @@
             ),
           };
         };
-        const patCell = (col, v, row) => {
+        const patCell = (col, v) => {
           if (col === "pattern")
             return Array.isArray(v[0]) ? patternPill(v[0], v[1]) : patternPill(v);
           if (col === "p_value")
@@ -1390,7 +1383,7 @@
         </div>`;
       }
       if (nlpSplits.length) {
-        legacyHtml += `<div class="filters mt"><div class="seg" id="ev-split">${nlpSplits.map((s, i) => `<button data-s="${s}" class="${s === "test" ? "active" : ""}">${{ dev: "Dev (bước 05)", test: "Test (bước 09)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)", stress_v3: "Chat v3 (29, held-out)" }[s] || s}</button>`).join("")}</div></div>
+        legacyHtml += `<div class="filters mt"><div class="seg" id="ev-split">${nlpSplits.map((s) => `<button data-s="${s}" class="${s === "test" ? "active" : ""}">${{ dev: "Dev (bước 05)", test: "Test (bước 09)", stress: "Stress v1 (36)", stress_v2: "Stress v2 (38)", stress_v3: "Chat v3 (29, held-out)" }[s] || s}</button>`).join("")}</div></div>
           <div class="grid g-main"><div class="card"><div class="card-head"><div><h3>Độ chính xác theo phương pháp</h3><p>Execution accuracy trên câu cần thực thi · overall gồm cả hành động đúng</p></div></div><div id="ev-methods"></div></div>
           <div class="card flush"><div class="card-head"><div><h3>Chi tiết</h3></div></div><div class="table-wrap short mt" id="ev-summary"></div></div></div>
           <div class="card flush mt"><div class="card-head"><div><h3>Độ chính xác theo loại truy vấn</h3><p>Tỷ lệ đúng (overall) · màu đậm hơn = đúng nhiều hơn</p></div></div><div class="table-wrap mt" id="ev-types"></div></div>`;

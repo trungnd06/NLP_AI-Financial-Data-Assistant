@@ -1,6 +1,6 @@
 """Run the old seven-bar robustness experiment on all 120 hard questions (840 offline rule runs).
 
-python scripts/run_hard_robustness.py --data-root "D:/DHCN/HK5/NLP/AI_Financial_Data_Assistant"
+python scripts/run_hard_robustness.py
 """
 
 import argparse
@@ -17,7 +17,7 @@ import pandas as pd
 import yaml
 
 from financial_assistant.data.features import load_analytics
-from financial_assistant.evaluation.challenge import VERSION, digest, score, TRACKS
+from financial_assistant.evaluation.challenge import TRACKS, VERSION, digest, score
 from financial_assistant.evaluation.hard_robustness import STYLES, freeze_variants
 from financial_assistant.execution.runner import SandboxRunner
 from financial_assistant.nlp.generator import TextToPandas
@@ -28,8 +28,8 @@ def plot(rows, output):
     import matplotlib
 
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     from matplotlib import font_manager
+    import matplotlib.pyplot as plt
 
     font = Path("C:/Windows/Fonts/arial.ttf")
     if font.is_file():

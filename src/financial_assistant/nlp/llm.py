@@ -10,11 +10,11 @@ import json
 import os
 from pathlib import Path
 import re
-import time
 import threading
+import time
+from typing import Protocol
 import urllib.error
 import urllib.request
-from typing import Protocol
 
 from .prompts import OUTPUT_SCHEMA
 

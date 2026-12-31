@@ -28,7 +28,7 @@ def env(synthetic):
         )
     )
     columns = ["revenue", "net_income", "cfo", "total_liabilities", "equity"]
-    for key, table in frames.items():
+    for table in frames.values():
         for ticker, row in values.items():
             selection = (table.ticker == ticker) & (table.year == 2024)
             table.loc[selection, columns] = row

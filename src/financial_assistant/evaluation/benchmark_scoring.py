@@ -6,8 +6,8 @@ import re
 
 import pandas as pd
 
-from .challenge import score as strict_score
 from ..execution.runner import decode_value
+from .challenge import score as strict_score
 from .nlp import close
 
 

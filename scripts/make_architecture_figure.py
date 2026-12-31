@@ -8,8 +8,8 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
+import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 INK, INK2 = "#1f2330", "#5b6170"

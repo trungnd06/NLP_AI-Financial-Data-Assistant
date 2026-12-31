@@ -80,14 +80,14 @@ def narrate(frame: dict | None, value, understood: str = "") -> str:
     cols = _metric_cols(table)
     if table.empty:
         return "Không có doanh nghiệp nào thỏa điều kiện trong kỳ được hỏi."
-    name = lambda r: (
-        f"{r['ticker']}"
-        + (
+
+    def name(r):
+        return f"{r['ticker']}" + (
             f" ({r['short_name']})"
             if "short_name" in r and isinstance(r["short_name"], str)
             else ""
         )
-    )
+
     if intent in ("lookup", "compare") and cols:
         parts = []
         for _, r in table.head(6).iterrows():

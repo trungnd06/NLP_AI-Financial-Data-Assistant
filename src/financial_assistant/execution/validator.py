@@ -292,11 +292,12 @@ def validate_code(code: str) -> ast.Module:
         elif isinstance(node, ast.arg):
             assigned.add(node.arg)
     for node in ast.walk(tree):
-        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
-            if node.id not in ALLOWED_GLOBALS | SAFE_BUILTINS | assigned:
-                raise CodeValidationError(
-                    f"Tên chưa được định nghĩa hoặc không được phép: {node.id}."
-                )
+        if (
+            isinstance(node, ast.Name)
+            and isinstance(node.ctx, ast.Load)
+            and node.id not in ALLOWED_GLOBALS | SAFE_BUILTINS | assigned
+        ):
+            raise CodeValidationError(f"Tên chưa được định nghĩa hoặc không được phép: {node.id}.")
     if "result" not in assigned:
         raise CodeValidationError("Mã phải gán kết quả cuối cùng vào biến `result`.")
     return tree

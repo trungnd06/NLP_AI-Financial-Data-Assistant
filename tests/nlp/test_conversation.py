@@ -8,8 +8,8 @@ import pytest
 
 from financial_assistant.assistant.conversation import (
     ConversationalAssistant,
-    ConversationStore,
     ConversationCapacityError,
+    ConversationStore,
 )
 from financial_assistant.execution import run_inline
 from financial_assistant.execution.runner import encode_value
@@ -184,7 +184,7 @@ def test_result_set_reference_is_not_treated_as_whole_market(chat):
     first = turn(chat, "Top 3 doanh nghiệp doanh thu cao nhất năm 2024")
     result = turn(chat, "CFO của những công ty đó?", first)
     assert result["action"] == "execute", result
-    assert set(result["frame"]["tickers"]) == set(row[0] for row in first["result"]["rows"])
+    assert set(result["frame"]["tickers"]) == {row[0] for row in first["result"]["rows"]}
     assert result["conversation"]["result_scope"]["count"] == 3
 
 
@@ -221,9 +221,8 @@ def test_ttl_eviction_and_unknown_ids_are_reported(synthetic):
 def test_busy_sessions_cannot_be_evicted():
     store = ConversationStore(max_sessions=1)
     with store.open() as (identifier, session, _):
-        with pytest.raises(ConversationCapacityError):
-            with store.open():
-                pytest.fail("Busy context was evicted")
+        with pytest.raises(ConversationCapacityError), store.open():
+            pytest.fail("Busy context was evicted")
         assert identifier in store._sessions and session.users == 1
 
 

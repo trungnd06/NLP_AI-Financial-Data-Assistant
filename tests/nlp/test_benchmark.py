@@ -8,19 +8,18 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from financial_assistant.evaluation.benchmark_scoring import read_jsonl
-from financial_assistant.evaluation.benchmark import VERSION, selected_sources, freeze
-from financial_assistant.evaluation.benchmark_scoring import normalize_period, score
+from financial_assistant.evaluation.benchmark import VERSION, freeze, selected_sources
+from financial_assistant.evaluation.benchmark_scoring import normalize_period, read_jsonl, score
 from financial_assistant.evaluation.challenge import digest
 from financial_assistant.evaluation.llm_progress import (
     Ledger,
     MeasuredClient,
-    ProviderUnavailable,
     ModelOutputError,
+    ProviderUnavailable,
     summarize_progress,
 )
-from financial_assistant.nlp.llm import LLMReply
 from financial_assistant.execution.runner import encode_value
+from financial_assistant.nlp.llm import LLMReply
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -60,6 +59,7 @@ def test_named_values_and_period_normalization_remain_strict():
 
 def test_api_serves_benchmark_and_comparison(monkeypatch):
     import importlib.util
+
     from fastapi.testclient import TestClient
 
     spec = importlib.util.spec_from_file_location("benchmark_api_test", ROOT / "app/server.py")
@@ -178,9 +178,9 @@ def row(v, correct=True):
 
 def test_ledger_resumes_without_repeating_completed_items(tmp_path):
     vs = variants()
-    l = Ledger(tmp_path, {"model": "fake"}, vs)
-    l.append(row(vs[0]))
-    l.append(row(vs[1], False))
+    ledger = Ledger(tmp_path, {"model": "fake"}, vs)
+    ledger.append(row(vs[0]))
+    ledger.append(row(vs[1], False))
     resumed = Ledger(tmp_path, {"model": "fake"}, vs)
     assert len(resumed.rows) == 2 and len(resumed.done) == 2
     resumed.append(row(vs[2]))
@@ -191,18 +191,18 @@ def test_ledger_resumes_without_repeating_completed_items(tmp_path):
 
 def test_ledger_refuses_changed_contract_or_question(tmp_path):
     vs = variants()
-    l = Ledger(tmp_path, {"model": "fake"}, vs)
+    ledger = Ledger(tmp_path, {"model": "fake"}, vs)
     with pytest.raises(ValueError, match="changed input"):
-        l.append({**row(vs[0]), "question": "different"})
+        ledger.append({**row(vs[0]), "question": "different"})
     with pytest.raises(ValueError, match="contract/source/model differs"):
         Ledger(tmp_path, {"model": "different"}, vs)
 
 
 def test_ledger_recovers_last_partial_write(tmp_path):
     vs = variants()
-    l = Ledger(tmp_path, {"model": "fake"}, vs)
-    l.append(row(vs[0]))
-    with l.path.open("ab") as f:
+    ledger = Ledger(tmp_path, {"model": "fake"}, vs)
+    ledger.append(row(vs[0]))
+    with ledger.path.open("ab") as f:
         f.write(b'{"question_id":')
     resumed = Ledger(tmp_path, {"model": "fake"}, vs)
     assert len(resumed.rows) == 1

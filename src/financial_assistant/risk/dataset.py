@@ -94,7 +94,7 @@ def build_samples(df: pd.DataFrame, config: dict) -> pd.DataFrame:
             idx = list(range(t - w + 1, t + 1))
             target = t + h
             window = g.reindex(idx)
-            seq_window = g.reindex(range(t - L + 1, t + 1)) if L > w else window
+            seq_window = g.reindex(range(t - L + 1, t + 1)) if w < L else window
             last = g.loc[t]
             target_period = _period_code(target)
             target_end = _period_end(target)
@@ -187,9 +187,10 @@ def assign_splits(samples: pd.DataFrame, config: dict) -> pd.DataFrame:
     E = pd.Timestamp(config["splits"]["evaluation_as_of"])
     s = samples.copy()
     labelled = s.y.notna()
-    known_at = lambda cutoff: (
-        labelled & s.label_available_at.notna() & (s.label_available_at < cutoff)
-    )
+
+    def known_at(cutoff):
+        return labelled & s.label_available_at.notna() & (s.label_available_at < cutoff)
+
     split = np.full(len(s), "excluded", dtype=object)
     reason = s.exclusion_reason.fillna("").to_numpy(dtype=object)
     ok = s.eligible_for_comparison.to_numpy()
@@ -246,7 +247,10 @@ def protocol_checks(s: pd.DataFrame, config: dict) -> dict:
     cohort = s.loc[s.split.isin(["train", "validation", "test"])]
     if opt["policy"] == "complete_case":
         checks["no_missing_signals_in_cohort"] = bool(
-            not cohort[[f"{c}_lag{l}" for c in SIGNAL_COLUMNS for l in range(4)]].isna().any().any()
+            not cohort[[f"{c}_lag{lag}" for c in SIGNAL_COLUMNS for lag in range(4)]]
+            .isna()
+            .any()
+            .any()
         )
     else:
         checks["history_present_in_cohort"] = bool(

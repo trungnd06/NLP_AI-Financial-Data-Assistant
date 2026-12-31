@@ -46,7 +46,7 @@ def to_scalar(value):
     return value
 
 
-def _normalize_keys(frame: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
+def _normalize_keys(frame: pd.DataFrame) -> pd.DataFrame:
     frame = frame.copy()
     if "ticker" in frame.columns:
         frame["ticker"] = frame["ticker"].astype(str).str.upper()
@@ -64,8 +64,8 @@ def score_table(pred, gold: pd.DataFrame, spec: dict, rtol, atol) -> tuple[bool,
         else:
             return False, "prediction is not a table"
     keys = [k for k in spec.get("keys", []) if k in gold.columns]
-    gold = _normalize_keys(gold, keys)
-    pred = _normalize_keys(pred, keys)
+    gold = _normalize_keys(gold)
+    pred = _normalize_keys(pred)
     if len(gold) != len(pred):
         return False, f"row count {len(pred)} != {len(gold)}"
     if not keys:
