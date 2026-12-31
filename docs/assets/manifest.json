@@ -1,0 +1,100 @@
+{
+  "description": "README visual assets; illustrations are separate from real application captures.",
+  "capture": {
+    "capture": "local application, saved financial snapshot; rule_based assistant; no Gemini calls",
+    "versions": {
+      "features": "features_519_v2",
+      "risk": "risk_519_v3",
+      "benchmark": "nlp_bench_v2"
+    },
+    "latest_period": "2025Q4",
+    "radar_companies": 519,
+    "scored": 436
+  },
+  "screenshots": [
+    "overview.png",
+    "assistant.png",
+    "company.png",
+    "risk-overview.png",
+    "radar.png",
+    "patterns.png",
+    "evaluation.png"
+  ],
+  "illustrations": {
+    "hero-3d.png": "Generated conceptual 3D illustration; no experimental data or real UI.",
+    "pipeline-3d.svg": "Code-native architecture illustration; no experimental measurements."
+  },
+  "animation": {
+    "file": "radar-zoom.gif",
+    "source": "Nine Chrome captures of actual radar zoom/reset interactions on a fixed snapshot; not inference timing."
+  },
+  "files": {
+    "assistant.png": {
+      "bytes": 221190,
+      "sha256": "fadb8c75725d7518747c2e32e2ebf1d26416f9980ce795cb3b4d1cf85dc65a4e",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "company.png": {
+      "bytes": 275392,
+      "sha256": "7362fe8f4c7d35d480efe905be21727eccfd014f1c0e508f9d309113a94d8d85",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "evaluation.png": {
+      "bytes": 209553,
+      "sha256": "a136d8c90dd883a1f16db3dbba83378b67310925e66a2b511c6ab75ffb165fd0",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "hero-3d.png": {
+      "bytes": 1699584,
+      "sha256": "591ec9709f83eb6f07071f68299bf64b7f6ecd678a3875c04ba83009c91877d0",
+      "width": 2172,
+      "height": 724,
+      "frames": 1
+    },
+    "overview.png": {
+      "bytes": 503766,
+      "sha256": "355b474d0236f854093ee5268c9672a25d8bb43820f337ea92e5d8f5e4b2e6b2",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "patterns.png": {
+      "bytes": 218790,
+      "sha256": "6fe037f456c52cc2ff1b86c5d12f6e07333dc86ca302431e83b3476a09f5fc17",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "pipeline-3d.svg": {
+      "bytes": 6459,
+      "sha256": "18e2f581e39a294f236341cda8bc438e674610f1055ad0b9c315a4deda5054f9"
+    },
+    "radar-zoom.gif": {
+      "bytes": 947442,
+      "sha256": "dcd58f50f8fda6648ee73171dca9ef0d7ce212fe4be520d52c7ca5cb5999c4b1",
+      "width": 802,
+      "height": 600,
+      "frames": 9
+    },
+    "radar.png": {
+      "bytes": 352120,
+      "sha256": "b65cae87fbd329acdfedf20cbbcddfa69a6adab474e7189286b51a0289f71a84",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    },
+    "risk-overview.png": {
+      "bytes": 363110,
+      "sha256": "e786b5f053b6a8e505673abf5e689adbef14eca2f2ff3aeb336ab2cd72ebe646",
+      "width": 1680,
+      "height": 1100,
+      "frames": 1
+    }
+  }
+}
