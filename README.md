@@ -1,8 +1,6 @@
 <div align="center">
 
-# AI Financial Data Assistant
-
-### Hỏi báo cáo tài chính bằng tiếng Việt · Kiểm chứng bằng dữ liệu
+<img src="docs/assets/readme-header.svg" width="100%" alt="AI Financial Data Assistant: hỏi báo cáo tài chính bằng tiếng Việt, kiểm chứng bằng dữ liệu" />
 
 <p>
   <a href="https://ai-financial-assistant-us.onrender.com/">🌐 Mở ứng dụng</a> ·
@@ -300,3 +298,7 @@ Dữ liệu cục bộ, khóa API, nguồn LaTeX và nguồn slide được Git 
 [Dữ liệu](docs/data_pipeline_00_02.md) · [Hội thoại](docs/conversation.md) · [Benchmark](docs/benchmark.md) · [Rủi ro v3](docs/risk_v3.md) · [Radar](docs/risk-radar.md) · [Render](docs/render-free.md)
 
 Giao diện khai thác snapshot báo cáo tài chính, không phải bảng giá thời gian thực. Cảnh báo hỗ trợ ưu tiên kiểm tra số liệu, không thay thế thẩm định hay khuyến nghị đầu tư.
+
+<p align="center">
+  <img src="docs/assets/readme-footer.svg" width="100%" alt="" />
+</p>

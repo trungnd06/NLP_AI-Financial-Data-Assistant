@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-labelledby="t d">
+  <title id="t">AI Financial Data Assistant</title>
+  <desc id="d">Hỏi báo cáo tài chính bằng tiếng Việt, kiểm chứng bằng dữ liệu</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#1e1b4b"/><stop offset=".5" stop-color="#4f46e5"/><stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="sw" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8f9" stop-opacity=".75"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></linearGradient>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="270">
+      <g class="w w2"><path d="M0 0L0 260.8L25 260.7L50 259.4L75 257.1L100 254.6L125 252.3L150 250.4L175 249.1L200 248.2L225 247.3L250 246.1L275 244.4L300 242.2L325 239.8L350 237.4L375 235.7L400 235.1L425 236.0L450 238.6L475 242.4L500 247.1L525 251.9L550 256.2L575 259.2L600 260.8L625 260.7L650 259.4L675 257.1L700 254.6L725 252.3L750 250.4L775 249.1L800 248.2L825 247.3L850 246.1L875 244.4L900 242.2L925 239.8L950 237.4L975 235.7L1000 235.1L1025 236.0L1050 238.6L1075 242.4L1100 247.1L1125 251.9L1150 256.2L1175 259.2L1200 260.8L1225 260.7L1250 259.4L1275 257.1L1300 254.6L1325 252.3L1350 250.4L1375 249.1L1400 248.2L1425 247.3L1450 246.1L1475 244.4L1500 242.2L1525 239.8L1550 237.4L1575 235.7L1600 235.1L1625 236.0L1650 238.6L1675 242.4L1700 247.1L1725 251.9L1750 256.2L1775 259.2L1800 260.8L1800 0Z" fill="#fff" fill-opacity=".35"/></g>
+      <g class="w w3"><path d="M0 0L0 235.9L25 233.7L50 231.5L75 229.5L100 228.4L125 228.5L150 230.0L175 232.9L200 236.8L225 241.2L250 245.5L275 248.9L300 251.0L325 251.7L350 251.1L375 249.5L400 247.3L425 245.0L450 243.1L475 241.6L500 240.6L525 239.8L550 238.9L575 237.6L600 235.9L625 233.7L650 231.5L675 229.5L700 228.4L725 228.5L750 230.0L775 232.9L800 236.8L825 241.2L850 245.5L875 248.9L900 251.0L925 251.7L950 251.1L975 249.5L1000 247.3L1025 245.0L1050 243.1L1075 241.6L1100 240.6L1125 239.8L1150 238.9L1175 237.6L1200 235.9L1225 233.7L1250 231.5L1275 229.5L1300 228.4L1325 228.5L1350 230.0L1375 232.9L1400 236.8L1425 241.2L1450 245.5L1475 248.9L1500 251.0L1525 251.7L1550 251.1L1575 249.5L1600 247.3L1625 245.0L1650 243.1L1675 241.6L1700 240.6L1725 239.8L1750 238.9L1775 237.6L1800 235.9L1800 0Z" fill="#fff" fill-opacity=".45"/></g>
+      <g class="w"><path d="M0 0L0 231.3L25 229.7L50 228.7L75 227.9L100 227.0L125 225.8L150 224.1L175 222.0L200 219.7L225 217.7L250 216.5L275 216.4L300 217.8L325 220.5L350 224.4L375 228.7L400 233.0L425 236.5L450 238.9L475 239.7L500 239.2L525 237.7L550 235.5L575 233.3L600 231.3L625 229.7L650 228.7L675 227.9L700 227.0L725 225.8L750 224.1L775 222.0L800 219.7L825 217.7L850 216.5L875 216.4L900 217.8L925 220.5L950 224.4L975 228.7L1000 233.0L1025 236.5L1050 238.9L1075 239.7L1100 239.2L1125 237.7L1150 235.5L1175 233.3L1200 231.3L1225 229.7L1250 228.7L1275 227.9L1300 227.0L1325 225.8L1350 224.1L1375 222.0L1400 219.7L1425 217.7L1450 216.5L1475 216.4L1500 217.8L1525 220.5L1550 224.4L1575 228.7L1600 233.0L1625 236.5L1650 238.9L1675 239.7L1700 239.2L1725 237.7L1750 235.5L1775 233.3L1800 231.3L1800 0Z" fill="#fff"/></g>
+    </mask>
+  </defs>
+  <style>
+    .w{animation:slide 14s linear infinite}
+    .w2{animation-duration:20s;animation-direction:reverse}
+    .w3{animation-duration:9s}
+    @keyframes slide{to{transform:translateX(-600px)}}
+    .pulse{stroke-dasharray:.07 .93;animation:run 5s linear infinite}
+    @keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    .c{animation:bob 3.6s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-7px)}}
+    .s{animation:spin 6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .b{animation:blink 3s ease-in-out infinite}
+    @keyframes blink{50%{opacity:.25}}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;text-anchor:middle;fill:#fff}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <g mask="url(#m)">
+  <rect width="1200" height="270" fill="url(#bg)"/>
+  <path d="M0 30H1200M0 70H1200M0 110H1200M0 150H1200M0 190H1200M0 230H1200M40 0V270M100 0V270M160 0V270M220 0V270M280 0V270M340 0V270M400 0V270M460 0V270M520 0V270M580 0V270M640 0V270M700 0V270M760 0V270M820 0V270M880 0V270M940 0V270M1000 0V270M1060 0V270M1120 0V270M1180 0V270" stroke="#fff" stroke-opacity=".06"/>
+  <g opacity=".9">
+    <g class="c" style="animation-delay:0.00s"><path d="M58 129V157" stroke="#fb7185" stroke-width="2"/><rect x="52" y="138" width="12" height="10" rx="2" fill="#fb7185"/></g>
+    <g class="c" style="animation-delay:-0.35s"><path d="M80 125V157" stroke="#34d399" stroke-width="2"/><rect x="74" y="134" width="12" height="14" rx="2" fill="#34d399"/></g>
+    <g class="c" style="animation-delay:-0.70s"><path d="M102 97V143" stroke="#34d399" stroke-width="2"/><rect x="96" y="106" width="12" height="28" rx="2" fill="#34d399"/></g>
+    <g class="c" style="animation-delay:-1.05s"><path d="M124 81V115" stroke="#34d399" stroke-width="2"/><rect x="118" y="90" width="12" height="16" rx="2" fill="#34d399"/></g>
+    <g class="c" style="animation-delay:-1.40s"><path d="M146 81V119" stroke="#fb7185" stroke-width="2"/><rect x="140" y="90" width="12" height="19" rx="2" fill="#fb7185"/></g>
+    <g class="c" style="animation-delay:-1.75s"><path d="M168 71V119" stroke="#34d399" stroke-width="2"/><rect x="162" y="80" width="12" height="29" rx="2" fill="#34d399"/></g>
+    <g class="c" style="animation-delay:-2.10s"><path d="M190 47V89" stroke="#34d399" stroke-width="2"/><rect x="184" y="56" width="12" height="24" rx="2" fill="#34d399"/></g>
+    <g class="c" style="animation-delay:-2.45s"><path d="M212 18V65" stroke="#34d399" stroke-width="2"/><rect x="206" y="27" width="12" height="29" rx="2" fill="#34d399"/></g>
+  </g>
+  <g transform="translate(1088 92)">
+    <g fill="none" stroke="#a5f3fc" stroke-opacity=".45"><circle r="74"/><circle r="50"/><circle r="26"/><path d="M-74 0H74M0 -74V74"/></g>
+    <path class="s" d="M0 0L74 0A74 74 0 0 0 47.6 -56.7Z" fill="url(#sw)"/>
+    <circle class="b" style="animation-delay:0s" cx="-34" cy="-22" r="4" fill="#34d399"/><circle class="b" style="animation-delay:-1s" cx="22" cy="-44" r="4" fill="#fbbf24"/><circle class="b" style="animation-delay:-2s" cx="44" cy="14" r="5" fill="#fb7185"/><circle class="b" style="animation-delay:-3s" cx="-14" cy="38" r="4" fill="#34d399"/><circle class="b" style="animation-delay:-1.6s" cx="8" cy="14" r="3.5" fill="#fbbf24"/>
+  </g>
+  <path d="M0 206L50 202L102 203L155 202L207 203L260 198L312 200L364 182L417 189L469 196L521 189L574 192L626 176L679 181L731 176L783 179L836 178L888 167L940 169L993 169L1045 179L1098 174L1150 162L1200 164" fill="none" stroke="#67e8f9" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="pulse" pathLength="1" d="M0 206L50 202L102 203L155 202L207 203L260 198L312 200L364 182L417 189L469 196L521 189L574 192L626 176L679 181L731 176L783 179L836 178L888 167L940 169L993 169L1045 179L1098 174L1150 162L1200 164" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="92" font-size="50" font-weight="700">AI Financial Data Assistant</text>
+  <text x="600" y="132" font-size="21" fill-opacity=".92">Hỏi báo cáo tài chính bằng tiếng Việt · Kiểm chứng bằng dữ liệu</text>
+</svg>
