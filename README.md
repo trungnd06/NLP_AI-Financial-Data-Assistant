@@ -31,7 +31,7 @@ Lịch sử 8 quý của doanh nghiệp → mỗi quý 6 tín hiệu (1/0/x = th
 | Ablation | B1 − P0 = **+0,117** [+0,018; +0,227]; mô hình chọn trên validation là B2 (0,373) nhưng trên test các khối mẫu tuần tự (B2/B3/C1/B4) **không cải thiện** so với B1 (KTC chứa 0) |
 | Vì sao C1/B4 = B1 | Cấu hình tốt nhất trên validation giữ **0 mẫu** nên trùng B1. Phân tích hậu kiểm buộc giữ ≥ 1 mẫu (`scripts/run_risk_sensitivity.py`): C1 với 7 mẫu đạt PR-AUC **0,308**, Δ = +0,080 [−0,010; +0,132] (gợi ý nhưng chưa có ý nghĩa thống kê); B4 kém hơn vì 15/17 ngành không đủ ca dương để khai phá riêng |
 
-Sau khi bỏ các số 0 giả, CFO quý thiếu ở 31% doanh nghiệp–quý (nguồn không có LCTT, đặc biệt 2023Q3 và 2025Q2), nên số cửa sổ đủ tín hiệu giảm mạnh so với `risk_519_v1` (1.069 → 297 mẫu test); kết quả v1 dựa trên CFO bị làm sai nên đã bị loại khỏi repo. Kết quả rủi ro là **backtest hồi cứu**: ngày khả dụng ước tính bằng hạn công bố luật định (+45 ngày), không phải ngày công bố thật. Con số 100% trên test của benchmark sinh từ khuôn mẫu là cận trên; bộ câu viết tay cho ước lượng thực tế hơn. Chi tiết: tab **Đánh giá** trong web app, [notebook 09](notebooks/09_final_evaluation.ipynb), `reports/paper/tables/`.
+Sau khi bỏ các số 0 giả, CFO quý thiếu ở 31% doanh nghiệp–quý (nguồn không có LCTT, đặc biệt 2023Q3 và 2025Q2), nên số cửa sổ đủ tín hiệu giảm mạnh so với `risk_519_v1` (1.069 → 297 mẫu test); kết quả v1 dựa trên CFO bị làm sai nên đã bị loại khỏi repo. Kết quả rủi ro là **backtest hồi cứu**: ngày khả dụng ước tính bằng hạn công bố luật định (+45 ngày), không phải ngày công bố thật. Con số 100% trên test của benchmark sinh từ khuôn mẫu là cận trên; bộ câu viết tay cho ước lượng thực tế hơn. Chi tiết: tab **Đánh giá** trong web app, [notebook 09](notebooks/09_final_evaluation.ipynb), [tài liệu đánh giá rủi ro](docs/risk_v3.md).
 
 ## Benchmark và đối chiếu Gemini
 
@@ -106,10 +106,9 @@ python scripts/analyze_nlp.py                                     # McNemar–Ho
 python scripts/run_lexicon_ablation.py                            # ablation từ điển (không cần LLM)
 python scripts/export_report.py                                   # bước 11: hình + bảng LaTeX
 python scripts/make_architecture_figure.py                        # sơ đồ kiến trúc
-python scripts/package_reports.py                                 # gói báo cáo + slide cho Overleaf
 ```
 
-Báo cáo ACL (`reports/paper/main.tex`), [slide mới nhất (32 trang)](reports/slides_ipbeja/AI_Financial_Assistant_LaTeX_INTER_v3_benchmark_updated.pdf) và kịch bản video (`reports/demo/demo_script.md`): xem [hướng dẫn slide](reports/slides_ipbeja/README.md) và [hướng dẫn báo cáo](reports/paper/README.md). Nguồn Beamer 20 trang cũ được giữ để tham khảo.
+Báo cáo [PDF theo mẫu ACL](report+slide/report.pdf) và [slide thuyết trình](report+slide/AI_Financial_Assistant_LaTeX_INTER_v3_with_experiments.pdf) được lưu trong `report+slide/`. Kết quả đánh giá phục vụ web nằm trong `reports/benchmark/` và `reports/benchmarks/`.
 
 Hoặc dùng `make all` (xem [Makefile](Makefile)). Kiểm thử: `python -m pytest -q`; chạy lại toàn bộ notebook 00–13 bằng kernel mới (01–02 offline, chặn HTTP): `python scripts/check_notebooks.py`.
 
@@ -208,7 +207,7 @@ Các phương pháp benchmark cũ có thể dùng `rule_based`/`hybrid` khi thi�
 | 10 | [10_assistant_demo](notebooks/10_assistant_demo.ipynb) | Service hoàn chỉnh (dùng chung với web app) | — |
 | 11 | [11_report_export](notebooks/11_report_export.ipynb) | Hình PDF/PNG, bảng LaTeX, `results_summary.json` | `reports/` |
 
-Bước 00–02 (môi trường, thu thập, chuẩn hóa) được mô tả chi tiết trong [docs/data_pipeline_00_02.md](docs/data_pipeline_00_02.md). Kế hoạch tổng thể và tiêu chí hoàn thành: [pipeline.md](pipeline.md); yêu cầu nộp bài: [de_bai.md](de_bai.md).
+Bước 00–02 (môi trường, thu thập, chuẩn hóa) được mô tả chi tiết trong [docs/data_pipeline_00_02.md](docs/data_pipeline_00_02.md). Kế hoạch tổng thể và tiêu chí hoàn thành: [pipeline.md](pipeline.md).
 
 ## Dữ liệu và mẫu nghiên cứu
 
